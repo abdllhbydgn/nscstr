@@ -493,6 +493,13 @@
                 <div class="relative rounded-3xl overflow-hidden shadow-2xl group border border-slate-100">
                     <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1000&q=80" alt="Kahire / Cairo" loading="lazy" class="w-full h-[360px] md:h-[520px] object-cover group-hover:scale-105 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+                    <button type="button" id="invVideoBtn" class="absolute inset-0 flex flex-col items-center justify-center gap-4 text-white focus:outline-none" aria-label="Video">
+                        <span class="relative w-24 h-24 md:w-28 md:h-28 rounded-full bg-brand-600 shadow-2xl shadow-brand-600/50 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <span class="absolute inset-0 rounded-full bg-brand-500 animate-ping opacity-30"></span>
+                            <i class="fa-solid fa-play text-3xl md:text-4xl relative ms-1"></i>
+                        </span>
+                        <span class="bg-slate-950/70 backdrop-blur-md px-4 py-2 rounded-full text-sm font-bold tracking-wide border border-white/15"><i class="fa-brands fa-youtube text-red-500 me-1.5"></i><span data-i18n="inv_video">Tanıtım videosunu izleyin · 1 dk</span></span>
+                    </button>
                 </div>
                 <div class="absolute -bottom-6 -right-2 md:-right-4 bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-2xl border border-slate-100 animate-float max-w-xs">
                     <div class="flex items-center gap-4">
@@ -1168,6 +1175,7 @@
                 inv_card_d: "Tekstil ve diğer sektörlerde Mısır'da fabrika kurmak isteyenlere yer seçimi, kuruluş, fabrika kurulumu, işe alım ve müşteri denetimlerine hazır açılış desteği.",
                 inv_card_btn: "Yatırımcı bölümünü inceleyin",
                 inv_more: "Süreci inceleyin",
+                inv_video: "Tanıtım videosunu izleyin · 1 dk",
                 logo_l1: "SÜRDÜREBİLİRLİK, DENETİM",
                 logo_l2: "VE YATIRIM DANIŞMANLIĞI"
             },
@@ -1267,6 +1275,7 @@
                 inv_card_d: "For companies planning a factory in Egypt in textiles and other sectors: site selection, company setup, factory installation, hiring and an audit-ready opening.",
                 inv_card_btn: "Explore the investor section",
                 inv_more: "View the process",
+                inv_video: "Watch the video · 1 min",
                 logo_l1: "SUSTAINABILITY, AUDIT",
                 logo_l2: "& INVESTMENT CONSULTING"
             },
@@ -1366,6 +1375,7 @@
                 inv_card_d: "للشركات الراغبة في إنشاء مصنع في مصر في قطاع النسيج وغيره: اختيار الموقع، والتأسيس، وإنشاء المصنع، والتوظيف، وافتتاح جاهز لتدقيقات العملاء.",
                 inv_card_btn: "تعرّف على قسم المستثمرين",
                 inv_more: "اطّلع على المراحل",
+                inv_video: "شاهدوا الفيديو التعريفي · دقيقة واحدة",
                 logo_l1: "استشارات الاستدامة",
                 logo_l2: "والتدقيق والاستثمار"
             }
@@ -1544,6 +1554,30 @@
         window.addEventListener('load', fit);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
         window.addEventListener('resize', fit);
+    })();
+    </script>
+    <!-- Yatırımcı tanıtım videosu penceresi -->
+    <div id="invVideoModal" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 md:p-10 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="relative w-full max-w-5xl">
+            <button type="button" id="invVideoClose" class="absolute -top-12 right-0 md:-right-2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition" aria-label="Close"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl bg-black border border-white/10" id="invVideoBox"></div>
+        </div>
+    </div>
+    <script>
+    // Yatırımcı videosu: tıklayınca YouTube penceresi açılır, kapatınca durur
+    (function () {
+        const ID = '1pZpVmBcxz0';
+        const m = document.getElementById('invVideoModal'), box = document.getElementById('invVideoBox');
+        function ac() {
+            const hl = window._lang || 'tr';
+            box.innerHTML = '<iframe class="absolute inset-0 w-full h-full" src="https://www.youtube-nocookie.com/embed/' + ID + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl=' + hl + '" title="NSCS" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+            m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow = 'hidden';
+        }
+        function kapat() { box.innerHTML = ''; m.classList.add('hidden'); m.classList.remove('flex'); document.body.style.overflow = ''; }
+        document.getElementById('invVideoBtn').addEventListener('click', ac);
+        document.getElementById('invVideoClose').addEventListener('click', kapat);
+        m.addEventListener('click', e => { if (e.target === m) kapat(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.classList.contains('hidden')) kapat(); });
     })();
     </script>
 </body>
