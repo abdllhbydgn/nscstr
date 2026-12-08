@@ -436,6 +436,23 @@
                     </div>
                 </div>
 
+
+                <a href="#yatirimci" class="md:col-span-2 lg:col-span-3 bg-slate-800/80 border border-brand-500/40 rounded-3xl overflow-hidden hover:border-brand-500 transition-all duration-300 group grid md:grid-cols-5">
+                    <div class="md:col-span-2 h-56 md:h-full min-h-[14rem] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=900&q=80" alt="Mısır / Egypt" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-l rtl:md:bg-gradient-to-r from-slate-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 start-4 bg-brand-600 text-white text-xs font-bold px-3 py-1 rounded-full" data-i18n="inv_tag">Yatırımcılar İçin</span>
+                    </div>
+                    <div class="md:col-span-3 p-6 md:p-10 flex flex-col justify-center">
+                        <h3 class="text-2xl md:text-3xl font-black text-white mb-3 group-hover:text-brand-400 transition" data-i18n="inv_title">Mısır'da Yatırım Danışmanlığı</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5" data-i18n="inv_card_d">Tekstil ve diğer sektörlerde Mısır'da fabrika kurmak isteyenlere yer seçimi, kuruluş, fabrika kurulumu, işe alım ve müşteri denetimlerine hazır açılış desteği.</p>
+                        <span class="inline-flex items-center text-sm font-bold text-brand-400 group-hover:text-brand-300 gap-2">
+                            <span data-i18n="inv_card_btn">Yatırımcı bölümünü inceleyin</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+
             </div>
         </div>
     </section>
@@ -464,106 +481,182 @@
     @media (prefers-reduced-motion: reduce) { #referanslar .grid > div, #referanslar .grid > div * { animation:none !important; } #referanslar .grid > div { opacity:1; transform:none; } }
     </style>
     <!-- Yatırımcı Section / Investor section -->
-    <section id="yatirimci" class="py-24 bg-white relative overflow-hidden scroll-mt-24">
-        <div class="absolute -top-32 -left-32 w-96 h-96 bg-brand-100 rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+    <section id="yatirimci" class="py-24 bg-white overflow-hidden scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl group border border-slate-100">
+                    <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1000&q=80" alt="Kahire / Cairo" loading="lazy" class="w-full h-[360px] md:h-[520px] object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+                </div>
+                <div class="absolute -bottom-6 -right-2 md:-right-4 bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-2xl border border-slate-100 animate-float max-w-xs">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center text-2xl"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider" data-i18n="inv_badge_t">Kahire merkezli</p>
+                            <p class="text-sm font-extrabold text-slate-900" data-i18n="inv_badge_d">Sahada, yerinde destek</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <span class="text-brand-600 font-bold text-xs uppercase tracking-widest bg-brand-50 px-3 py-1.5 rounded-md" data-i18n="inv_tag">Yatırımcılar İçin</span>
+                <h2 class="text-3xl md:text-5xl font-black text-slate-900 leading-tight" data-i18n="inv_title">Mısır'da Yatırım Danışmanlığı</h2>
+                <p class="text-slate-600 leading-relaxed text-base" data-i18n="inv_subtitle">Tekstil, hazır giyim ve diğer sektörlerde Mısır'da üretim kurmak isteyen yatırımcılara; yer seçiminden fabrikanın müşteri denetimlerine hazır açılmasına kadar sahada, Kahire'den destek veriyoruz.</p>
+                <h3 class="text-lg font-extrabold text-slate-900 pt-2 flex items-center gap-2"><i class="fa-solid fa-earth-africa text-brand-600"></i><span data-i18n="inv_why_title">Neden Mısır?</span></h3>
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 shrink-0 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center"><i class="fa-solid fa-flag"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm" data-i18n="inv_why1_t">Avrupa'ya gümrüksüz erişim</h4>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed" data-i18n="inv_why1_d">AB–Mısır Ortaklık Anlaşması ile sanayi ürünlerinde AB pazarına gümrük vergisi olmadan ihracat.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 shrink-0 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center"><i class="fa-solid fa-ship"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm" data-i18n="inv_why2_t">ABD için QIZ avantajı</h4>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed" data-i18n="inv_why2_d">Nitelikli Sanayi Bölgeleri (QIZ) kapsamında, şartları sağlayan ürünler ABD'ye gümrüksüz girer.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 shrink-0 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center"><i class="fa-solid fa-handshake"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm" data-i18n="inv_why3_t">Türkiye ile serbest ticaret</h4>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed" data-i18n="inv_why3_d">Türkiye–Mısır Serbest Ticaret Anlaşması; yüzlerce Türk tekstil firması Mısır'da üretim yapıyor.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 shrink-0 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center"><i class="fa-solid fa-industry"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm" data-i18n="inv_why4_t">Serbest bölgeler ve SCZONE</h4>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed" data-i18n="inv_why4_d">Süveyş Kanalı Ekonomik Bölgesi, serbest bölgeler ve Afrika pazarlarına (COMESA, AfCFTA) yakınlık.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <a href="#teklif" data-offer data-service="10" class="bg-brand-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm text-center hover:bg-brand-700 transition shadow-xl shadow-brand-600/30" data-i18n="inv_cta_btn">Ön Görüşme Talep Edin</a>
+                    <a href="https://wa.me/201206403742" target="_blank" rel="noopener" class="border border-slate-200 bg-slate-50 text-slate-800 px-7 py-3.5 rounded-xl font-bold text-sm text-center hover:bg-slate-100 transition inline-flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-lg text-emerald-600"></i><span data-i18n="inv_cta_wa">WhatsApp ile yazın</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Yatırımcı hizmetleri / Investor services -->
+    <section id="yatirim-hizmetleri" class="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-brand-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="relative max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-brand-600 font-bold text-xs uppercase tracking-widest bg-brand-50 px-4 py-1.5 rounded-full border border-brand-100" data-i18n="inv_tag">Yatırımcılar İçin</span>
-                <h2 class="text-3xl md:text-5xl font-black text-slate-900 mt-4 leading-tight" data-i18n="inv_title">Mısır'da Yatırım Danışmanlığı</h2>
-                <p class="text-slate-600 mt-4 text-base leading-relaxed" data-i18n="inv_subtitle">Tekstil, hazır giyim ve diğer sektörlerde Mısır'da üretim kurmak isteyen yatırımcılara; yer seçiminden fabrikanın müşteri denetimlerine hazır açılmasına kadar sahada, Kahire'den destek veriyoruz.</p>
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-500 font-bold text-xs uppercase tracking-widest bg-brand-500/10 px-4 py-1.5 rounded-full border border-brand-500/20" data-i18n="inv_tag">Yatırımcılar İçin</span>
+                <h2 class="text-3xl md:text-5xl font-black text-white mt-4" data-i18n="inv_serv_title">Yatırımcılara Sunduğumuz Hizmetler</h2>
+                <p class="text-slate-400 mt-4 text-base" data-i18n="inv_serv_sub">Fikir aşamasından denetime hazır üretime kadar her adımda yanınızdayız.</p>
             </div>
 
-            <!-- Neden Mısır -->
-            <div class="bg-slate-900 rounded-3xl p-6 md:p-10 mb-16 text-white">
-                <h3 class="text-xl md:text-2xl font-extrabold mb-6 flex items-center gap-3"><i class="fa-solid fa-earth-africa text-brand-500"></i><span data-i18n="inv_why_title">Neden Mısır?</span></h3>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-5">
-                        <i class="fa-solid fa-flag text-brand-500 text-xl"></i>
-                        <h4 class="font-bold mt-3 text-sm" data-i18n="inv_why1_t">Avrupa'ya gümrüksüz erişim</h4>
-                        <p class="text-slate-400 text-xs mt-2 leading-relaxed" data-i18n="inv_why1_d">AB–Mısır Ortaklık Anlaşması ile sanayi ürünlerinde AB pazarına gümrük vergisi olmadan ihracat.</p>
-                    </div>
-                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-5">
-                        <i class="fa-solid fa-ship text-brand-500 text-xl"></i>
-                        <h4 class="font-bold mt-3 text-sm" data-i18n="inv_why2_t">ABD için QIZ avantajı</h4>
-                        <p class="text-slate-400 text-xs mt-2 leading-relaxed" data-i18n="inv_why2_d">Nitelikli Sanayi Bölgeleri (QIZ) kapsamında, şartları sağlayan ürünler ABD'ye gümrüksüz girer.</p>
-                    </div>
-                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-5">
-                        <i class="fa-solid fa-handshake text-brand-500 text-xl"></i>
-                        <h4 class="font-bold mt-3 text-sm" data-i18n="inv_why3_t">Türkiye ile serbest ticaret</h4>
-                        <p class="text-slate-400 text-xs mt-2 leading-relaxed" data-i18n="inv_why3_d">Türkiye–Mısır Serbest Ticaret Anlaşması; yüzlerce Türk tekstil firması Mısır'da üretim yapıyor.</p>
-                    </div>
-                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-5">
-                        <i class="fa-solid fa-industry text-brand-500 text-xl"></i>
-                        <h4 class="font-bold mt-3 text-sm" data-i18n="inv_why4_t">Serbest bölgeler ve SCZONE</h4>
-                        <p class="text-slate-400 text-xs mt-2 leading-relaxed" data-i18n="inv_why4_d">Süveyş Kanalı Ekonomik Bölgesi, serbest bölgeler ve Afrika pazarlarına (COMESA, AfCFTA) yakınlık.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Hizmetler -->
-            <h3 class="text-2xl md:text-3xl font-black text-slate-900 mb-8 text-center" data-i18n="inv_serv_title">Yatırımcılara Sunduğumuz Hizmetler</h3>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="inv-card bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-brand-500 hover:-translate-y-1 transition">
-                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl"><i class="fa-solid fa-map-location-dot"></i></div>
-                    <h4 class="font-extrabold text-slate-900 mt-4" data-i18n="inv_s1_t">Ön Fizibilite ve Yer Seçimi</h4>
-                    <p class="text-slate-500 text-xs mt-2 leading-relaxed" data-i18n="inv_s1_d">Kahire çevresi (10th of Ramadan, Obour, 6 Ekim), İskenderiye–Borg El Arab, SCZONE, Port Said ve Ain Sokhna karşılaştırması; arsa veya hazır bina, maliyet kalemleri.</p>
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-3xl p-6 hover:border-brand-500 transition-all duration-300 group flex flex-col">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-500 flex items-center justify-center text-xl group-hover:bg-brand-600 group-hover:text-white transition"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <span class="text-3xl font-black text-slate-700 group-hover:text-brand-500/40 transition">01</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mt-5 mb-2 group-hover:text-brand-400 transition" data-i18n="inv_s1_t">Ön Fizibilite ve Yer Seçimi</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed" data-i18n="inv_s1_d">Kahire çevresi (10th of Ramadan, Obour, 6 Ekim), İskenderiye–Borg El Arab, SCZONE, Port Said ve Ain Sokhna karşılaştırması; arsa veya hazır bina, maliyet kalemleri.</p>
                 </div>
-                <div class="inv-card bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-brand-500 hover:-translate-y-1 transition">
-                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl"><i class="fa-solid fa-file-signature"></i></div>
-                    <h4 class="font-extrabold text-slate-900 mt-4" data-i18n="inv_s2_t">Kuruluş ve İzin Süreçleri</h4>
-                    <p class="text-slate-500 text-xs mt-2 leading-relaxed" data-i18n="inv_s2_d">Şirket kuruluşu, serbest bölge ve yatırım teşviki başvurularında yol haritası ve süreç takibi; hukuki ve mali işlemler lisanslı yerel avukat ve mali müşavirlerle yürütülür.</p>
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-3xl p-6 hover:border-brand-500 transition-all duration-300 group flex flex-col">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-500 flex items-center justify-center text-xl group-hover:bg-brand-600 group-hover:text-white transition"><i class="fa-solid fa-file-signature"></i></div>
+                        <span class="text-3xl font-black text-slate-700 group-hover:text-brand-500/40 transition">02</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mt-5 mb-2 group-hover:text-brand-400 transition" data-i18n="inv_s2_t">Kuruluş ve İzin Süreçleri</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed" data-i18n="inv_s2_d">Şirket kuruluşu, serbest bölge ve yatırım teşviki başvurularında yol haritası ve süreç takibi; hukuki ve mali işlemler lisanslı yerel avukat ve mali müşavirlerle yürütülür.</p>
                 </div>
-                <div class="inv-card bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-brand-500 hover:-translate-y-1 transition">
-                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl"><i class="fa-solid fa-gears"></i></div>
-                    <h4 class="font-extrabold text-slate-900 mt-4" data-i18n="inv_s3_t">Fabrika Kurulumu</h4>
-                    <p class="text-slate-500 text-xs mt-2 leading-relaxed" data-i18n="inv_s3_d">Tesis yerleşimi, makine ve hat planı, üretim akışı, kalite kontrol noktaları ve yalın üretim düzeni.</p>
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-3xl p-6 hover:border-brand-500 transition-all duration-300 group flex flex-col">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-500 flex items-center justify-center text-xl group-hover:bg-brand-600 group-hover:text-white transition"><i class="fa-solid fa-gears"></i></div>
+                        <span class="text-3xl font-black text-slate-700 group-hover:text-brand-500/40 transition">03</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mt-5 mb-2 group-hover:text-brand-400 transition" data-i18n="inv_s3_t">Fabrika Kurulumu</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed" data-i18n="inv_s3_d">Tesis yerleşimi, makine ve hat planı, üretim akışı, kalite kontrol noktaları ve yalın üretim düzeni.</p>
                 </div>
-                <div class="inv-card bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-brand-500 hover:-translate-y-1 transition">
-                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl"><i class="fa-solid fa-users-gear"></i></div>
-                    <h4 class="font-extrabold text-slate-900 mt-4" data-i18n="inv_s4_t">İnsan Kaynakları ve Organizasyon</h4>
-                    <p class="text-slate-500 text-xs mt-2 leading-relaxed" data-i18n="inv_s4_d">Organizasyon şeması, işe alım planı, yerel çalışma mevzuatına uygun İK süreçleri ve Arapça–Türkçe eğitim programları.</p>
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-3xl p-6 hover:border-brand-500 transition-all duration-300 group flex flex-col">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-500 flex items-center justify-center text-xl group-hover:bg-brand-600 group-hover:text-white transition"><i class="fa-solid fa-users-gear"></i></div>
+                        <span class="text-3xl font-black text-slate-700 group-hover:text-brand-500/40 transition">04</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mt-5 mb-2 group-hover:text-brand-400 transition" data-i18n="inv_s4_t">İnsan Kaynakları ve Organizasyon</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed" data-i18n="inv_s4_d">Organizasyon şeması, işe alım planı, yerel çalışma mevzuatına uygun İK süreçleri ve Arapça–Türkçe eğitim programları.</p>
                 </div>
-                <div class="inv-card bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-brand-500 hover:-translate-y-1 transition">
-                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl"><i class="fa-solid fa-clipboard-check"></i></div>
-                    <h4 class="font-extrabold text-slate-900 mt-4" data-i18n="inv_s5_t">Müşteri Denetimlerine Hazırlık</h4>
-                    <p class="text-slate-500 text-xs mt-2 leading-relaxed" data-i18n="inv_s5_d">Inditex, Sedex/SMETA, BSCI, Higg FEM, GOTS/GRS/OCS ve ISO gereklilikleri fabrika açılmadan kurulur; ilk denetime hazır başlarsınız.</p>
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-3xl p-6 hover:border-brand-500 transition-all duration-300 group flex flex-col">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-500 flex items-center justify-center text-xl group-hover:bg-brand-600 group-hover:text-white transition"><i class="fa-solid fa-clipboard-check"></i></div>
+                        <span class="text-3xl font-black text-slate-700 group-hover:text-brand-500/40 transition">05</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mt-5 mb-2 group-hover:text-brand-400 transition" data-i18n="inv_s5_t">Müşteri Denetimlerine Hazırlık</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed" data-i18n="inv_s5_d">Inditex, Sedex/SMETA, BSCI, Higg FEM, GOTS/GRS/OCS ve ISO gereklilikleri fabrika açılmadan kurulur; ilk denetime hazır başlarsınız.</p>
                 </div>
-                <div class="inv-card bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-brand-500 hover:-translate-y-1 transition">
-                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl"><i class="fa-solid fa-helmet-safety"></i></div>
-                    <h4 class="font-extrabold text-slate-900 mt-4" data-i18n="inv_s6_t">İSG, Çevre ve Kimyasal Yönetimi</h4>
-                    <p class="text-slate-500 text-xs mt-2 leading-relaxed" data-i18n="inv_s6_d">Mısır mevzuatına uygun iş sağlığı ve güvenliği, çevre izinleri, atık su ve ZDHC uyumlu kimyasal yönetimi.</p>
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-3xl p-6 hover:border-brand-500 transition-all duration-300 group flex flex-col">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-500 flex items-center justify-center text-xl group-hover:bg-brand-600 group-hover:text-white transition"><i class="fa-solid fa-helmet-safety"></i></div>
+                        <span class="text-3xl font-black text-slate-700 group-hover:text-brand-500/40 transition">06</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mt-5 mb-2 group-hover:text-brand-400 transition" data-i18n="inv_s6_t">İSG, Çevre ve Kimyasal Yönetimi</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed" data-i18n="inv_s6_d">Mısır mevzuatına uygun iş sağlığı ve güvenliği, çevre izinleri, atık su ve ZDHC uyumlu kimyasal yönetimi.</p>
                 </div>
-                <div class="inv-card bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-brand-500 hover:-translate-y-1 transition">
-                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl"><i class="fa-solid fa-truck-fast"></i></div>
-                    <h4 class="font-extrabold text-slate-900 mt-4" data-i18n="inv_s7_t">Tedarik Zinciri ve Yerel Ağ</h4>
-                    <p class="text-slate-500 text-xs mt-2 leading-relaxed" data-i18n="inv_s7_d">Kumaş, aksesuar, ambalaj ve lojistik tedarikçilerinin bulunması; Mısır'daki Türk üreticilerle bağlantı.</p>
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-3xl p-6 hover:border-brand-500 transition-all duration-300 group flex flex-col">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-500 flex items-center justify-center text-xl group-hover:bg-brand-600 group-hover:text-white transition"><i class="fa-solid fa-truck-fast"></i></div>
+                        <span class="text-3xl font-black text-slate-700 group-hover:text-brand-500/40 transition">07</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mt-5 mb-2 group-hover:text-brand-400 transition" data-i18n="inv_s7_t">Tedarik Zinciri ve Yerel Ağ</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed" data-i18n="inv_s7_d">Kumaş, aksesuar, ambalaj ve lojistik tedarikçilerinin bulunması; Mısır'daki Türk üreticilerle bağlantı.</p>
                 </div>
-                <div class="inv-card bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-brand-500 hover:-translate-y-1 transition">
-                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center text-xl"><i class="fa-solid fa-chart-pie"></i></div>
-                    <h4 class="font-extrabold text-slate-900 mt-4" data-i18n="inv_s8_t">Açılış Sonrası Yönetim Desteği</h4>
-                    <p class="text-slate-500 text-xs mt-2 leading-relaxed" data-i18n="inv_s8_d">Kalite sistemi, iç denetim, performans göstergeleri ve NSCS Portal ile dijital takip.</p>
+                <div class="bg-slate-800/80 border border-slate-700/60 rounded-3xl p-6 hover:border-brand-500 transition-all duration-300 group flex flex-col">
+                    <div class="flex items-center justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-500 flex items-center justify-center text-xl group-hover:bg-brand-600 group-hover:text-white transition"><i class="fa-solid fa-chart-pie"></i></div>
+                        <span class="text-3xl font-black text-slate-700 group-hover:text-brand-500/40 transition">08</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mt-5 mb-2 group-hover:text-brand-400 transition" data-i18n="inv_s8_t">Açılış Sonrası Yönetim Desteği</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed" data-i18n="inv_s8_d">Kalite sistemi, iç denetim, performans göstergeleri ve NSCS Portal ile dijital takip.</p>
                 </div>
             </div>
 
-            <!-- Süreç -->
-            <h3 class="text-2xl md:text-3xl font-black text-slate-900 mt-20 mb-8 text-center" data-i18n="inv_steps_title">Nasıl Çalışıyoruz?</h3>
-            <ol class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <li class="relative bg-slate-50 border border-slate-200 rounded-2xl p-5"><span class="absolute -top-3 start-5 w-8 h-8 rounded-full bg-brand-600 text-white text-sm font-black flex items-center justify-center shadow">1</span><h4 class="font-bold text-slate-900 text-sm mt-3" data-i18n="inv_p1_t">Ücretsiz Ön Görüşme</h4><p class="text-slate-500 text-xs mt-1.5 leading-relaxed" data-i18n="inv_p1_d">Ürününüzü, kapasitenizi ve hedef pazarınızı dinleriz.</p></li>
-                <li class="relative bg-slate-50 border border-slate-200 rounded-2xl p-5"><span class="absolute -top-3 start-5 w-8 h-8 rounded-full bg-brand-600 text-white text-sm font-black flex items-center justify-center shadow">2</span><h4 class="font-bold text-slate-900 text-sm mt-3" data-i18n="inv_p2_t">Fizibilite Raporu</h4><p class="text-slate-500 text-xs mt-1.5 leading-relaxed" data-i18n="inv_p2_d">Bölge seçenekleri, maliyet kalemleri ve zaman planı.</p></li>
-                <li class="relative bg-slate-50 border border-slate-200 rounded-2xl p-5"><span class="absolute -top-3 start-5 w-8 h-8 rounded-full bg-brand-600 text-white text-sm font-black flex items-center justify-center shadow">3</span><h4 class="font-bold text-slate-900 text-sm mt-3" data-i18n="inv_p3_t">Kuruluş ve İzinler</h4><p class="text-slate-500 text-xs mt-1.5 leading-relaxed" data-i18n="inv_p3_d">Şirket, tesis ve izin süreçlerinin takibi.</p></li>
-                <li class="relative bg-slate-50 border border-slate-200 rounded-2xl p-5"><span class="absolute -top-3 start-5 w-8 h-8 rounded-full bg-brand-600 text-white text-sm font-black flex items-center justify-center shadow">4</span><h4 class="font-bold text-slate-900 text-sm mt-3" data-i18n="inv_p4_t">Kurulum ve İşe Alım</h4><p class="text-slate-500 text-xs mt-1.5 leading-relaxed" data-i18n="inv_p4_d">Hat kurulumu, ekip ve eğitimler.</p></li>
-                <li class="relative bg-slate-50 border border-slate-200 rounded-2xl p-5"><span class="absolute -top-3 start-5 w-8 h-8 rounded-full bg-brand-600 text-white text-sm font-black flex items-center justify-center shadow">5</span><h4 class="font-bold text-slate-900 text-sm mt-3" data-i18n="inv_p5_t">Denetime Hazır Açılış</h4><p class="text-slate-500 text-xs mt-1.5 leading-relaxed" data-i18n="inv_p5_d">Müşteri denetimine hazır üretim ve sürekli destek.</p></li>
-            </ol>
+            <h3 class="text-2xl md:text-3xl font-black text-white mt-24 mb-12 text-center" data-i18n="inv_steps_title">Nasıl Çalışıyoruz?</h3>
+            <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-4">
+                <div class="hidden lg:block absolute top-7 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-brand-600/20 via-brand-500 to-brand-600/20"></div>
+                <div class="relative text-center px-2">
+                    <span class="relative z-10 mx-auto w-14 h-14 rounded-2xl bg-brand-600 text-white text-lg font-black flex items-center justify-center shadow-lg shadow-brand-600/30">1</span>
+                    <h4 class="font-bold text-white text-sm mt-4" data-i18n="inv_p1_t">Ücretsiz Ön Görüşme</h4>
+                    <p class="text-slate-400 text-xs mt-1.5 leading-relaxed" data-i18n="inv_p1_d">Ürününüzü, kapasitenizi ve hedef pazarınızı dinleriz.</p>
+                </div>
+                <div class="relative text-center px-2">
+                    <span class="relative z-10 mx-auto w-14 h-14 rounded-2xl bg-brand-600 text-white text-lg font-black flex items-center justify-center shadow-lg shadow-brand-600/30">2</span>
+                    <h4 class="font-bold text-white text-sm mt-4" data-i18n="inv_p2_t">Fizibilite Raporu</h4>
+                    <p class="text-slate-400 text-xs mt-1.5 leading-relaxed" data-i18n="inv_p2_d">Bölge seçenekleri, maliyet kalemleri ve zaman planı.</p>
+                </div>
+                <div class="relative text-center px-2">
+                    <span class="relative z-10 mx-auto w-14 h-14 rounded-2xl bg-brand-600 text-white text-lg font-black flex items-center justify-center shadow-lg shadow-brand-600/30">3</span>
+                    <h4 class="font-bold text-white text-sm mt-4" data-i18n="inv_p3_t">Kuruluş ve İzinler</h4>
+                    <p class="text-slate-400 text-xs mt-1.5 leading-relaxed" data-i18n="inv_p3_d">Şirket, tesis ve izin süreçlerinin takibi.</p>
+                </div>
+                <div class="relative text-center px-2">
+                    <span class="relative z-10 mx-auto w-14 h-14 rounded-2xl bg-brand-600 text-white text-lg font-black flex items-center justify-center shadow-lg shadow-brand-600/30">4</span>
+                    <h4 class="font-bold text-white text-sm mt-4" data-i18n="inv_p4_t">Kurulum ve İşe Alım</h4>
+                    <p class="text-slate-400 text-xs mt-1.5 leading-relaxed" data-i18n="inv_p4_d">Hat kurulumu, ekip ve eğitimler.</p>
+                </div>
+                <div class="relative text-center px-2">
+                    <span class="relative z-10 mx-auto w-14 h-14 rounded-2xl bg-brand-600 text-white text-lg font-black flex items-center justify-center shadow-lg shadow-brand-600/30">5</span>
+                    <h4 class="font-bold text-white text-sm mt-4" data-i18n="inv_p5_t">Denetime Hazır Açılış</h4>
+                    <p class="text-slate-400 text-xs mt-1.5 leading-relaxed" data-i18n="inv_p5_d">Müşteri denetimine hazır üretim ve sürekli destek.</p>
+                </div>
+            </div>
 
-            <!-- Çağrı -->
-            <div class="mt-16 bg-gradient-to-r from-brand-600 to-brand-700 rounded-3xl p-8 md:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-2xl shadow-brand-600/30">
+            <div class="mt-20 bg-slate-950/80 border border-slate-800 rounded-3xl p-8 md:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-2xl">
                 <div class="text-center lg:text-start">
-                    <h3 class="text-2xl md:text-3xl font-black" data-i18n="inv_cta_title">Mısır'da yatırımı planlıyor musunuz?</h3>
-                    <p class="text-brand-100 mt-2 text-sm" data-i18n="inv_cta_desc">İlk görüşme ücretsizdir. Projenizi anlatın, size uygun yol haritasını birlikte çıkaralım.</p>
+                    <h3 class="text-2xl md:text-3xl font-black text-white" data-i18n="inv_cta_title">Mısır'da yatırımı planlıyor musunuz?</h3>
+                    <p class="text-slate-400 mt-2 text-sm" data-i18n="inv_cta_desc">İlk görüşme ücretsizdir. Projenizi anlatın, size uygun yol haritasını birlikte çıkaralım.</p>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-                    <a href="#teklif" data-offer data-service="10" class="bg-white text-brand-700 px-6 py-3.5 rounded-xl font-extrabold text-sm text-center hover:bg-brand-50 transition" data-i18n="inv_cta_btn">Ön Görüşme Talep Edin</a>
-                    <a href="https://wa.me/201206403742" target="_blank" rel="noopener" class="bg-slate-900 text-white px-6 py-3.5 rounded-xl font-extrabold text-sm text-center hover:bg-slate-800 transition inline-flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-lg"></i><span data-i18n="inv_cta_wa">WhatsApp ile yazın</span></a>
+                    <a href="#teklif" data-offer data-service="10" class="bg-brand-600 text-white px-7 py-4 rounded-xl font-bold text-sm text-center hover:bg-brand-700 transition shadow-xl shadow-brand-600/30" data-i18n="inv_cta_btn">Ön Görüşme Talep Edin</a>
+                    <a href="https://wa.me/201206403742" target="_blank" rel="noopener" class="border border-slate-700 bg-slate-900/60 text-slate-200 px-7 py-4 rounded-xl font-bold text-sm text-center hover:bg-slate-800 transition inline-flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i><span data-i18n="inv_cta_wa">WhatsApp ile yazın</span></a>
                 </div>
             </div>
         </div>
@@ -1013,7 +1106,12 @@
                 inv_cta_title: "Mısır'da yatırımı planlıyor musunuz?",
                 inv_cta_desc: "İlk görüşme ücretsizdir. Projenizi anlatın, size uygun yol haritasını birlikte çıkaralım.",
                 inv_cta_btn: "Ön Görüşme Talep Edin",
-                inv_cta_wa: "WhatsApp ile yazın"
+                inv_cta_wa: "WhatsApp ile yazın",
+                inv_serv_sub: "Fikir aşamasından denetime hazır üretime kadar her adımda yanınızdayız.",
+                inv_badge_t: "Kahire merkezli",
+                inv_badge_d: "Sahada, yerinde destek",
+                inv_card_d: "Tekstil ve diğer sektörlerde Mısır'da fabrika kurmak isteyenlere yer seçimi, kuruluş, fabrika kurulumu, işe alım ve müşteri denetimlerine hazır açılış desteği.",
+                inv_card_btn: "Yatırımcı bölümünü inceleyin"
             },
             en: {
                 logo_slogan: "Sustainability & Auditing",
@@ -1104,7 +1202,12 @@
                 inv_cta_title: "Planning to invest in Egypt?",
                 inv_cta_desc: "The first meeting is free. Tell us about your project and we will draw up the right roadmap together.",
                 inv_cta_btn: "Request a Meeting",
-                inv_cta_wa: "Message us on WhatsApp"
+                inv_cta_wa: "Message us on WhatsApp",
+                inv_serv_sub: "We are with you at every step, from the first idea to audit-ready production.",
+                inv_badge_t: "Based in Cairo",
+                inv_badge_d: "On-site, hands-on support",
+                inv_card_d: "For companies planning a factory in Egypt in textiles and other sectors: site selection, company setup, factory installation, hiring and an audit-ready opening.",
+                inv_card_btn: "Explore the investor section"
             },
             ar: {
                 logo_slogan: "الاستدامة والتدقيق",
@@ -1195,7 +1298,12 @@
                 inv_cta_title: "هل تخطط للاستثمار في مصر؟",
                 inv_cta_desc: "اللقاء الأول مجاني. حدّثنا عن مشروعك ولنرسم معًا خارطة الطريق المناسبة.",
                 inv_cta_btn: "اطلب لقاءً أوليًا",
-                inv_cta_wa: "راسلنا على واتساب"
+                inv_cta_wa: "راسلنا على واتساب",
+                inv_serv_sub: "نرافقك في كل خطوة، من الفكرة الأولى حتى إنتاج جاهز للتدقيق.",
+                inv_badge_t: "مقرّنا القاهرة",
+                inv_badge_d: "دعم ميداني في الموقع",
+                inv_card_d: "للشركات الراغبة في إنشاء مصنع في مصر في قطاع النسيج وغيره: اختيار الموقع، والتأسيس، وإنشاء المصنع، والتوظيف، وافتتاح جاهز لتدقيقات العملاء.",
+                inv_card_btn: "تعرّف على قسم المستثمرين"
             }
         };
 
