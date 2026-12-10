@@ -1222,11 +1222,44 @@ async function formSil(){
 function kopyala(t,b){const yaz=b.textContent;const ok=()=>{b.textContent=T('Kopyalandı ✓');setTimeout(()=>b.textContent=yaz,1200)};
   const eski=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok();};
   navigator.clipboard?navigator.clipboard.writeText(t).then(ok,eski):eski();}
-function csv(l,s){
+// gercek Excel dosyasi (.xlsx): sutunlar genis, her firma tek satir, bos sutunlar yazilmaz
+function zip(dosyalar){
+  const enc=new TextEncoder(),yerel=[],dizin=[];let yer=0;
+  const bayt=(n,v)=>Array.from({length:n},(_,i)=>(v>>>(8*i))&255),tablo=new Uint32Array(256);
+  for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;tablo[i]=c>>>0;}
+  for(const [ad,metin] of dosyalar){
+    const a=enc.encode(ad),v=enc.encode(metin);let c=0xffffffff;for(const x of v)c=tablo[(c^x)&255]^(c>>>8);c=(c^0xffffffff)>>>0;
+    const ortak=[...bayt(2,20),...bayt(2,0x800),...bayt(2,0),...bayt(2,0),...bayt(2,0x21),...bayt(4,c),...bayt(4,v.length),...bayt(4,v.length),...bayt(2,a.length),...bayt(2,0)];
+    const bas=new Uint8Array([...bayt(4,0x04034b50),...ortak]);yerel.push(bas,a,v);
+    dizin.push(new Uint8Array([...bayt(4,0x02014b50),...bayt(2,20),...ortak,...bayt(2,0),...bayt(2,0),...bayt(2,0),...bayt(4,0),...bayt(4,yer)]),a);
+    yer+=bas.length+a.length+v.length;
+  }
+  const db=dizin.reduce((s,x)=>s+x.length,0),n=dosyalar.length;
+  return new Blob([...yerel,...dizin,new Uint8Array([...bayt(4,0x06054b50),...bayt(4,0),...bayt(2,n),...bayt(2,n),...bayt(4,db),...bayt(4,yer),...bayt(2,0)])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function excel(l,s){
   const A=[['ad','Firma'],['alt','Ana firma'],['yetkili','Yetkili'],['mail','E-posta'],['tel','Telefon'],['sektor','Sektör'],['sehir','Şehir'],['adres','Adres'],['web','Web'],['urun','Ürün grubu'],['musteriler','Çalıştığı firmalar'],['kapasite','Toplam kapasite'],['ayrilan','Bize ayrılan kapasite'],['teknik','Teknik denetim'],['sosyal','Sosyal denetim'],['gorusme','Son görüşme tarihi'],['aranacak','Tekrar arama tarihi'],['gorusmeNotu','Görüşme notu']]
     .concat(s!=='misir'?[['durum','Durum'],['yer',"Mısır'da yer"],['merkez','Türkiye merkezi'],['kaynak','Kaynak'],['not','Not'],['kontrol','Kontrol']]:[['not','Not']]);
-  const h=v=>{v=String(v||'');if(/^[=+\-@0]/.test(v)||/^[\d\s]+$/.test(v))v='\t'+v;return '"'+v.replace(/"/g,'""')+'"';};
-  return '﻿'+[A.map(a=>h(T(a[1]))),...l.map(f=>A.map(a=>h(['sektor','sehir','durum'].includes(a[0])?TV(f[a[0]]):f[a[0]])))].map(r=>r.join(';')).join('\r\n');
+  const tek=v=>String(v??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/\s*[\r\n]+\s*/g,' / ').trim().slice(0,32000);
+  const satir=l.map(f=>A.map(a=>tek(['sektor','sehir','durum'].includes(a[0])?TV(f[a[0]]):f[a[0]])));
+  const dolu=A.map((a,i)=>i).filter(i=>satir.some(r=>r[i]));
+  const EN={ad:32,alt:30,yetkili:34,mail:36,tel:26,sektor:26,sehir:20,adres:55,web:34,urun:70,musteriler:40,merkez:55,kaynak:30,not:40,gorusmeNotu:40};
+  const x=v=>v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const harf=n=>{let r='';for(n++;n;n=Math.floor((n-1)/26))r=String.fromCharCode(65+(n-1)%26)+r;return r;};
+  const hucre=(v,c,r,st)=>v?'<c r="'+harf(c)+r+'" t="inlineStr" s="'+st+'"><is><t xml:space="preserve">'+x(v)+'</t></is></c>':'';
+  const baslik=dolu.map(i=>tek(T(A[i][1])));
+  const veri=['<row r="1" ht="22" customHeight="1">'+baslik.map((v,c)=>hucre(v,c,1,1)).join('')+'</row>'].concat(satir.map((r,n)=>'<row r="'+(n+2)+'">'+dolu.map((i,c)=>hucre(r[i],c,n+2,0)).join('')+'</row>')).join('');
+  const aralik='A1:'+harf(Math.max(dolu.length-1,0))+(satir.length+1);
+  const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',P='http://schemas.openxmlformats.org/package/2006/relationships',M='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const ad=String(T({turk:'Türk Firmaları',misir:'Mısır Firmaları',acente:'Acenteler',hepsi:'Tümü'}[s]||s)).replace(/[\[\]:*?\/\\]/g,' ').slice(0,31);
+  return zip([
+    ['[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+M+'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+M+'worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="'+M+'styles+xml"/></Types>'],
+    ['_rels/.rels',X+'<Relationships xmlns="'+P+'"><Relationship Id="rId1" Type="'+R+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',X+'<workbook xmlns="'+NS+'" xmlns:r="'+R+'"><sheets><sheet name="'+x(ad)+'" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels',X+'<Relationships xmlns="'+P+'"><Relationship Id="rId1" Type="'+R+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+R+'/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml',X+'<styleSheet xmlns="'+NS+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FF0C2F38"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="medium"><color rgb="FFFF7F00"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="49" fontId="1" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf></cellXfs></styleSheet>'],
+    ['xl/worksheets/sheet1.xml',X+'<worksheet xmlns="'+NS+'"><sheetViews><sheetView workbookViewId="0"'+(DIL==='ar'?' rightToLeft="1"':'')+'><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>'+dolu.map((i,c)=>'<col min="'+(c+1)+'" max="'+(c+1)+'" width="'+(EN[A[i][0]]||22)+'" customWidth="1"/>').join('')+'</cols><sheetData>'+veri+'</sheetData>'+(dolu.length?'<autoFilter ref="'+aralik+'"/>':'')+'</worksheet>']
+  ]);
 }
 
 /* ---------- internette yeni firma taraması (haftada bir ve düğmeyle) ---------- */
@@ -1354,7 +1387,7 @@ document.addEventListener('click',async e=>{
   if(t.dataset.yon){const i=gorunen.indexOf(secili)+Number(t.dataset.yon);if(gorunen[i])sec(i);return;}
   if(t.id==='kopya')return kopyala([...new Set(gorunen.map(f=>f.mail).filter(Boolean))].join('; '),t);
   if(t.id==='yazdir')return window.print();
-  if(t.id==='aktar'){const s=aramada?'hepsi':sayfa;return indir(s+'_firmalari.csv','text/csv;charset=utf-8',csv(gorunen,s));}
+  if(t.id==='aktar'){const s=aramada?'hepsi':sayfa;return indir(s+'_firmalari.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',excel(gorunen,s));}
 });
 document.addEventListener('keydown',e=>{
   if(!D){if(e.key==='Enter')giris();return;}
