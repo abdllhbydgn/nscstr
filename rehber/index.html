@@ -1471,6 +1471,7 @@ body.uye{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}bo
 body.uye img{-webkit-user-drag:none}
 body.uye .dugme .btn,body.uye #liste a[href]:not(#altbant a),body.uye #kartortu a[href],body.uye #ortu a[href]{pointer-events:none;cursor:default}
 @media print{body.uye{display:none!important}}
+nav #uk_cik{margin-top:auto;flex:none;background:var(--t);color:#fff;font-weight:700;justify-content:center}nav #uk_cik:hover{background:var(--t)}
 @media(max-width:900px){#kart .tek .btn{font-size:11.5px;padding:6px 8px}}
 #filigran{position:fixed;inset:0;pointer-events:none;z-index:2147483000}`;
 document.head.appendChild(css);
@@ -1588,10 +1589,12 @@ function pasifDugmeler(){
 const KART=[['Kaynağı aç','Open source','فتح المصدر'],['PDF indir','Download PDF','تنزيل PDF'],['E-posta ile gönder','Send by e-mail','إرسال بالبريد'],['✎ Düzenle','✎ Edit','✎ تعديل']];
 const pasifKart=()=>KART.map(a=>'<button type="button" class="btn a uk_kp" tabindex="-1" aria-disabled="true">'+a[dn()]+'</button>').join('');
 function ustDugme(uyeMi){
-  const yer=document.querySelector('#ust .diller');if(!yer)return;
-  const c=document.createElement('button');c.type='button';c.className='btn';c.id='uk_cik';yer.after(c);
-  let y=null;if(!uyeMi){y=document.createElement('a');y.className='btn';y.href='yonetim.html';y.style.textDecoration='none';c.after(y);}
-  const yaz=()=>{c.textContent=m('cikis');if(y)y.textContent='🔒 '+m('yonetim');};
+  // uyede cikis sol altta (yoneticideki gibi), digerlerinde ust cubukta
+  const yer=document.querySelector(uyeMi?'nav':'#ust .diller');if(!yer)return;
+  const c=document.createElement('button');c.type='button';c.id='uk_cik';let y=null;
+  if(uyeMi){c.innerHTML='⏻ <em></em>';yer.appendChild(c);}
+  else{c.className='btn';yer.after(c);y=document.createElement('a');y.className='btn';y.href='yonetim.html';y.style.textDecoration='none';c.after(y);}
+  const yaz=()=>{(c.querySelector('em')||c).textContent=m('cikis');c.title=m('cikis');if(y)y.textContent='🔒 '+m('yonetim');};
   yaz();document.addEventListener('click',e=>{if(e.target.closest?.('[data-dil]'))setTimeout(yaz);});
 }
 async function kilitAc(k64,prof){
@@ -1638,7 +1641,7 @@ document.addEventListener('click',async e=>{
   else if(id==='uk_tekrar'){auth.languageCode=DIL;try{await kullanici.sendEmailVerification();goster('dogrula',['gonderildi',true]);}catch(h){goster('dogrula',[hataAdi(h)]);}}
 });
 // cikis: kapida da, ust cubukta da ayni dugme
-document.addEventListener('click',e=>{if(e.target.id==='uk_cik')auth.signOut().then(()=>location.reload());});
+document.addEventListener('click',e=>{if(e.target.closest?.('#uk_cik'))auth.signOut().then(()=>location.reload());});
 
 goster('yukleniyor');
 const yukle=d=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='/nscsportal/lib/firebase-'+d+'-compat.js';s.onload=ok;s.onerror=no;document.head.appendChild(s);});
