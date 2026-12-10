@@ -1337,7 +1337,7 @@ document.addEventListener('click',async e=>{
   if(t.id==='sil')return formSil();
   if(t.dataset.ac!==undefined){const b=bulunan[t.dataset.ac];formKapat();git(b.l);const i=gorunen.indexOf(b.f);if(i>=0)sec(i);return;}
   if(t.id==='duzenle')return formAc(secili);
-  if(t.id==='pdf'||t.id==='eposta'){const f=secili,ic=$('#icnot').checked;t.disabled=true;try{await (t.id==='pdf'?pdfIndir:epostaGonder)(f,ic);}catch(x){bildir(T('PDF hazırlanamadı.'),true);}t.disabled=false;return;}
+  if(t.id==='pdf'||t.id==='eposta'){const f=secili,ic=!!$('#icnot')?.checked;t.disabled=true;try{await (t.id==='pdf'?pdfIndir:epostaGonder)(f,ic);}catch(x){bildir(T('PDF hazırlanamadı.'),true);}t.disabled=false;return;}
   if(t.dataset.k!==undefined&&t.closest('#kat')){const k=t.dataset.k;git('hepsi');grupF=k;return ciz();}
   if(t.classList.contains('bar')||t.classList.contains('bar-li')){git(t.dataset.g||'hepsi');if(t.dataset.u)grupF=t.dataset.u;else if(t.dataset.m)musF=t.dataset.m;else sehirF=t.dataset.q;return ciz();}
   if(t.dataset.sehir){sehirF='';return ciz();}
@@ -1590,6 +1590,8 @@ const M={
  kurulum:['Kurulum bekliyor: Firebase güvenlik kuralı henüz eklenmemiş.','Setup pending: the Firebase security rule has not been added yet.','بانتظار الإعداد: لم تتم إضافة قاعدة الأمان بعد.'],
  anahtarVar:['Veri anahtarı kurulu ✓','Data key is installed ✓','مفتاح البيانات مثبت ✓'],anahtarYok:['Veri anahtarı kurulu değil. uyelik-anahtari.txt dosyasını seçin.','Data key is missing. Choose the file uyelik-anahtari.txt.','مفتاح البيانات غير مثبت. اختر الملف uyelik-anahtari.txt.'],
  sec:['Anahtar dosyasını seç','Choose key file','اختر ملف المفتاح'],kotu:['Bu dosya anahtar dosyası değil.','This is not the key file.','هذا ليس ملف المفتاح.'],
+ ozAc:['Özellikleri aç','Unlock features','فتح الميزات'],ozKapat:['Özellikleri kapat','Lock features','قفل الميزات'],ozAcik:['Özellikler açık','Unlocked','الميزات مفعلة'],
+ ozSor:['Ödemeyi aldınız mı? Bu üye listeyi indirebilecek.','Have you received the payment? This member will be able to download the list.','هل استلمت المبلغ؟ سيتمكن هذا العضو من تنزيل القائمة.'],
  emin:['Bu üyelik kaydı silinsin mi?','Delete this membership record?','هل تريد حذف سجل العضوية هذا؟'],oldu:['Yapılamadı: yetki yok.','Failed: no permission.','فشل: لا توجد صلاحية.']
 };
 const m=k=>M[k][DIL==='en'?1:DIL==='ar'?2:0];
@@ -1608,7 +1610,7 @@ function ciz2(){
   etiket();if(!pencere)return;
   const ad={pending:m('bekliyor'),approved:m('onayli'),disabled:m('kapali')},sira={pending:0,approved:1,disabled:2};
   pencere.innerHTML=`<div class="k"><h2>${m('uyeler')}</h2>${durum==='kurulum'?`<div class="an">${m('kurulum')}</div>`:`<div class="an"><span>${anahtar?m('anahtarVar'):m('anahtarYok')}</span><label><button type="button" data-ul="sec" class="${anahtar?'':'o'}">${m('sec')}</button><input type="file" id="ul_dosya" accept=".txt" hidden></label></div>`
-  +(liste.length?[...liste].sort((a,b)=>sira[a.status]-sira[b.status]).map(x=>`<div class="s"><div><b>${esc(x.ad||'—')}</b><span class="r ${x.status}">${ad[x.status]||''}</span><br>${esc(x.firma||'')}${x.firma?' · ':''}<span dir="ltr">${esc(x.tel||'')}</span><br><span dir="ltr">${esc(x.email||'')}</span></div><div>${x.status==='approved'?`<button type="button" data-ul="kapat" data-id="${esc(x.id)}">${m('kapat')}</button>`:`<button type="button" class="o" data-ul="onayla" data-id="${esc(x.id)}">${m('onayla')}</button>`}${x.status==='pending'?` <button type="button" data-ul="kapat" data-id="${esc(x.id)}">${m('reddet')}</button>`:x.status==='disabled'?` <button type="button" data-ul="sil" data-id="${esc(x.id)}">${m('sil')}</button>`:''}</div></div>`).join(''):`<p>${m('yok')}</p>`)}<p style="text-align:end"><button type="button" data-ul="cik">${m('cik')}</button></p></div>`;
+  +(liste.length?[...liste].sort((a,b)=>sira[a.status]-sira[b.status]).map(x=>`<div class="s"><div><b>${esc(x.ad||'—')}</b><span class="r ${x.status}">${ad[x.status]||''}</span>${x.status==='approved'&&x.ozellik?`<span class="r approved">${m('ozAcik')}</span>`:''}<br>${esc(x.firma||'')}${x.firma?' · ':''}<span dir="ltr">${esc(x.tel||'')}</span><br><span dir="ltr">${esc(x.email||'')}</span></div><div>${x.status==='approved'?`<button type="button" ${x.ozellik?'':'class="o"'} data-ul="${x.ozellik?'oz0':'oz1'}" data-id="${esc(x.id)}">${m(x.ozellik?'ozKapat':'ozAc')}</button> <button type="button" data-ul="kapat" data-id="${esc(x.id)}">${m('kapat')}</button>`:`<button type="button" class="o" data-ul="onayla" data-id="${esc(x.id)}">${m('onayla')}</button>`}${x.status==='pending'?` <button type="button" data-ul="kapat" data-id="${esc(x.id)}">${m('reddet')}</button>`:x.status==='disabled'?` <button type="button" data-ul="sil" data-id="${esc(x.id)}">${m('sil')}</button>`:''}</div></div>`).join(''):`<p>${m('yok')}</p>`)}<p style="text-align:end"><button type="button" data-ul="cik">${m('cik')}</button></p></div>`;
 }
 async function anahtarBak(){try{const s=await db.collection('fr_config').doc('anahtar').get();anahtar=s.exists?s.data().k:null;}catch(e){anahtar=null;}ciz2();}
 function ac(){pencere=document.createElement('div');pencere.id='ul';document.body.appendChild(pencere);ciz2();anahtarBak();}
@@ -1630,7 +1632,9 @@ document.addEventListener('click',async e=>{
   if(is==='sec')return $('#ul_dosya').click();
   try{
     if(is==='onayla')await ref.update({status:'approved'});
-    else if(is==='kapat')await ref.update({status:'disabled'});
+    else if(is==='kapat')await ref.update({status:'disabled',ozellik:false});
+    else if(is==='oz1'){if(confirm(m('ozSor')))await ref.update({ozellik:true});}
+    else if(is==='oz0')await ref.update({ozellik:false});
     else if(is==='sil'&&confirm(m('emin')))await ref.delete();
   }catch(h){alert(m('oldu'));}
 },true);
