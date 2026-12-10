@@ -302,6 +302,8 @@ nav #kilit:hover{background:var(--t)}
 #panel .hero button:nth-child(5){background:#0c2f38}
 @media(max-width:1200px){#panel .hero,#panel .mini{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .hero button:nth-child(5),#panel .mini button:nth-child(5){grid-column:span 2}}
 @media(max-width:900px){#kart .tek{flex-wrap:wrap}#kart .tek .btn{flex:1 1 44%}}
+/* bilgisayarda ust dugmeler tek sirada dursun; yer darsa yazi dugme icinde ikiye bolunur */
+@media(min-width:1100px){header{flex-wrap:nowrap;gap:6px;padding:12px 14px}header h2{font-size:17px;white-space:nowrap;margin-right:2px}header .btn{font-size:12px;padding:8px 8px;min-width:0;line-height:1.25}header #ara{flex:1 1 60px;width:60px;min-width:60px}}
 /* telefonda ust dugmeler kucuk olsun, liste gorunsun */
 @media(max-width:900px){header{gap:6px;padding:10px 12px}header .btn,#ust .btn{font-size:11px;padding:5px 8px;border-radius:8px}header #yeni{margin-inline-start:0}#cipler{gap:5px;padding:8px 12px 0;font-size:11px}#cipler .cip{font-size:11px;padding:3px 8px}}
 /* telefon ve tablet: ☰ ile açılan menü */
@@ -1468,7 +1470,7 @@ $('#logo2').onclick=$('nav h1').onclick=()=>{$('nav button[data-s=panel]').click
   function cubukCiz(){
     cubuk.textContent='';
     const n=Object.values(deg).filter(e=>e.del).length;
-    for(const [id,ad,once,sonra,is] of [['y_silinen','Silinenler','🗑 ',' ('+n+')',silinenler],['y_yukle','Dosya yükle','⬆ ','',()=>dosya.click()]]){
+    for(const [id,ad,once,sonra,is] of [['y_silinen','Silinenler','🗑 ',' ('+n+')',silinenler]]){
       const b=document.createElement('button');b.type='button';b.className='btn';b.id=id;const s=document.createElement('span');s.dataset.t=ad;s.textContent=T(ad);b.append(once,s,sonra);b.onclick=is;cubuk.appendChild(b);}
   }
 

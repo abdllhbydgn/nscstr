@@ -302,6 +302,8 @@ nav #kilit:hover{background:var(--t)}
 #panel .hero button:nth-child(5){background:#0c2f38}
 @media(max-width:1200px){#panel .hero,#panel .mini{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .hero button:nth-child(5),#panel .mini button:nth-child(5){grid-column:span 2}}
 @media(max-width:900px){#kart .tek{flex-wrap:wrap}#kart .tek .btn{flex:1 1 44%}}
+/* bilgisayarda ust dugmeler tek sirada dursun; yer darsa yazi dugme icinde ikiye bolunur */
+@media(min-width:1100px){header{flex-wrap:nowrap;gap:6px;padding:12px 14px}header h2{font-size:17px;white-space:nowrap;margin-right:2px}header .btn{font-size:12px;padding:8px 8px;min-width:0;line-height:1.25}header #ara{flex:1 1 60px;width:60px;min-width:60px}}
 /* telefonda ust dugmeler kucuk olsun, liste gorunsun */
 @media(max-width:900px){header{gap:6px;padding:10px 12px}header .btn,#ust .btn{font-size:11px;padding:5px 8px;border-radius:8px}header #yeni{margin-inline-start:0}#cipler{gap:5px;padding:8px 12px 0;font-size:11px}#cipler .cip{font-size:11px;padding:3px 8px}}
 /* telefon ve tablet: ☰ ile açılan menü */
@@ -1044,7 +1046,7 @@ function kart(){
   const rozet=gruplar(f).map(g=>`<span class="rozet">${T(g)}</span>`).join('');
   k.innerHTML=`<div class="bas"><b>${T('FİRMA KARTI')}</b><span>${sira+1} / ${gorunen.length}</span><button class="btn" data-yon="-1">${T('‹ Önceki')}</button><button class="btn" data-yon="1">${T('Sonraki ›')}</button><button class="btn" data-kapat="1">${T('✕ Kapat')}</button></div><div class="ic">
   <div class="kunye">${avatar(f,'buyuk')}<div><h3>${esc(f.ad)}</h3><div class="alt">${esc(T(f.alt))}</div>${rozet}</div>${bayrak(f)}</div>
-  <div class="dugme tek">${f.mail?`<a class="btn a" href="mailto:${esc(f.mail)}">${T('Firmaya mail yaz')}</a>`:''}${tel?`<button class="btn a" data-k="${esc(tel)}">${T('Telefonu kopyala')}</button>`:''}${f.mail?`<button class="btn a" data-k="${esc(f.mail)}">${T('Maili kopyala')}</button>`:''}${bag(T('Web sitesi'),web)}${window.DUZEN?`<button class="btn y" id="duzenle">✎ ${T('Düzenle')}</button>`:''}</div>${bolum(T('ÜRETİM VE İŞ ALANI'),URETIM(f))}${bolum(T('İLETİŞİM'),ALAN(f))}${window.TAM?bolum(T('KAPASİTE, DENETİM VE NOTLAR (İÇ BİLGİ)'),IC_URETIM(f).concat(IC_ALAN(f))):''}</div>`;
+  <div class="dugme tek">${f.mail?`<a class="btn a" href="mailto:${esc(f.mail)}">${T('Firmaya mail yaz')}</a>`:''}${tel?`<button class="btn a" data-k="${esc(tel)}">${T('Telefonu kopyala')}</button>`:''}${f.mail?`<button class="btn a" data-k="${esc(f.mail)}">${T('Maili kopyala')}</button>`:''}${bag(T('Web sitesi'),web)}${window.pasifKart?window.pasifKart():''}${window.DUZEN?`<button class="btn y" id="duzenle">✎ ${T('Düzenle')}</button>`:''}</div>${bolum(T('ÜRETİM VE İŞ ALANI'),URETIM(f))}${bolum(T('İLETİŞİM'),ALAN(f))}${window.TAM?bolum(T('KAPASİTE, DENETİM VE NOTLAR (İÇ BİLGİ)'),IC_URETIM(f).concat(IC_ALAN(f))):''}</div>`;
   k.scrollTop=0;
 }
 
@@ -1469,6 +1471,7 @@ body.uye{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}bo
 body.uye img{-webkit-user-drag:none}
 body.uye .dugme .btn,body.uye #liste a[href]:not(#altbant a),body.uye #kartortu a[href],body.uye #ortu a[href]{pointer-events:none;cursor:default}
 @media print{body.uye{display:none!important}}
+@media(max-width:900px){#kart .tek .btn{font-size:11.5px;padding:6px 8px}}
 #filigran{position:fixed;inset:0;pointer-events:none;z-index:2147483000}`;
 document.head.appendChild(css);
 
@@ -1569,7 +1572,7 @@ function koru(eposta){
   const f=document.createElement('div');f.id='filigran';f.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';document.body.appendChild(f);
 }
 // yonetici dugmeleri uyede de gorunur ama calismaz: bunlar kimligi ve islevi olmayan kopyalardir
-const PASIF=[['🗑 ','Silinenler','Deleted','المحذوفات'],['⬆ ','Dosya yükle','Upload file','رفع ملف'],['+ ','Yeni kayıt','New record','سجل جديد','y'],['⟳ ','Yenile','Refresh','تحديث'],
+const PASIF=[['🗑 ','Silinenler','Deleted','المحذوفات'],['+ ','Yeni kayıt','New record','سجل جديد','y'],['⟳ ','Yenile','Refresh','تحديث'],
   ['','Mailleri kopyala','Copy e-mails','نسخ عناوين البريد','l'],['',"Excel'e aktar",'Export to Excel','تصدير إلى Excel','l'],['','Listeyi yazdır','Print list','طباعة القائمة','l']];
 function pasifDugmeler(){
   const yer=$('#yeni')?.parentNode;if(!yer)return;
@@ -1581,6 +1584,9 @@ function pasifDugmeler(){
   const yaz=()=>[...k.children].forEach((b,i)=>b.textContent=PASIF[i][0]+PASIF[i][1+dn()]);
   yaz();document.addEventListener('click',e=>{if(e.target.closest?.('[data-dil]'))setTimeout(yaz);});
 }
+// firma kartindaki yonetici dugmeleri de uyede gorunur ama calismaz
+const KART=[['Kaynağı aç','Open source','فتح المصدر'],['PDF indir','Download PDF','تنزيل PDF'],['E-posta ile gönder','Send by e-mail','إرسال بالبريد'],['✎ Düzenle','✎ Edit','✎ تعديل']];
+const pasifKart=()=>KART.map(a=>'<button type="button" class="btn a uk_kp" tabindex="-1" aria-disabled="true">'+a[dn()]+'</button>').join('');
 function ustDugme(uyeMi){
   const yer=document.querySelector('#ust .diller');if(!yer)return;
   const c=document.createElement('button');c.type='button';c.className='btn';c.id='uk_cik';yer.after(c);
@@ -1595,7 +1601,7 @@ async function kilitAc(k64,prof){
   if(ICERDE){Object.assign(SOZLUK,p.sozluk||{});coz2('logolar.sifreli',k).then(window.logoEkle).catch(()=>{});return;}
   const uyeMi=prof?.status==='approved';
   window.rehberAc(p);kapi.remove();kapi=null;
-  ustDugme(uyeMi);if(uyeMi){koru(kullanici.email);pasifDugmeler();}
+  ustDugme(uyeMi);if(uyeMi){koru(kullanici.email);pasifDugmeler();window.pasifKart=pasifKart;}
   coz2('logolar.sifreli',k).then(window.logoEkle).catch(()=>{});
 }
 async function dene(){
