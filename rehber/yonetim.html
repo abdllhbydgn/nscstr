@@ -1385,7 +1385,7 @@ document.addEventListener('click',async e=>{
   if(t.dataset.yon){const i=gorunen.indexOf(secili)+Number(t.dataset.yon);if(gorunen[i])sec(i);return;}
   if(t.id==='kopya')return kopyala([...new Set(gorunen.map(f=>f.mail).filter(Boolean))].join('; '),t);
   if(t.id==='yazdir')return window.print();
-  if(t.id==='aktar'){const s=aramada?'hepsi':sayfa;return indir(s+'_firmalari.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',excel(gorunen,s));}
+  if(t.id==='aktar'){const f=grupF||musF||sehirF,s=aramada?'hepsi':f?String(f).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim():sayfa;return indir(s+'_firmalari.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',excel(gorunen,s));}
 });
 document.addEventListener('keydown',e=>{
   if(!D){if(e.key==='Enter')giris();return;}
