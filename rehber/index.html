@@ -1439,11 +1439,12 @@ const M={
  kayitli:['Bu e-posta zaten kayıtlı. Giriş yap sekmesinden girin.','This e-mail is already registered. Use Sign in.','هذا البريد مسجل بالفعل. استخدم تسجيل الدخول.'],yanlis:['E-posta veya şifre hatalı.','Wrong e-mail or password.','البريد أو كلمة المرور غير صحيحة.'],
  dBaslik:['Destek gerektiren özellik','Supporter feature','ميزة تتطلب الدعم'],dOnce:['Bu özellik için','For this feature, please support the site with','لاستخدام هذه الميزة، يرجى دعم الموقع بمبلغ'],dSonra:['siteye destek olunuz.','',''],
  dTes:['Desteğiniz için teşekkür ederiz.','Thank you for your support.','شكراً لدعمكم.'],dPosta:['E-posta gönder','Send e-mail','إرسال بريد'],dKopya:['E-posta adresini kopyala','Copy e-mail address','نسخ عنوان البريد'],dOldu:['Kopyalandı ✓','Copied ✓','تم النسخ ✓'],dKapat:['Kapat','Close','إغلاق'],dKonu:['Firma Rehberi desteği','Company Directory support','دعم دليل الشركات'],
+ dAc:['Özellikleri aç','Unlock features','فتح الميزات'],dBekle:['İsteğiniz gönderildi. Ödemeniz onaylanınca açılacak.','Request sent. It opens once your payment is confirmed.','تم إرسال طلبك. سيتم الفتح بعد تأكيد الدفع.'],dHata:['İstek gönderilemedi. Lütfen e-posta ile yazın.','The request could not be sent. Please e-mail us.','تعذر إرسال الطلب. يرجى مراسلتنا بالبريد.'],
  gecersiz:['E-posta adresi geçersiz.','Invalid e-mail address.','البريد الإلكتروني غير صالح.'],cok:['Çok fazla deneme yapıldı. Biraz bekleyin.','Too many attempts. Please wait a moment.','محاولات كثيرة. انتظر قليلاً.'],
  gitti:['Şifre sıfırlama bağlantısı e-postanıza gönderildi.','A password reset link was sent to your e-mail.','تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك.'],once:['Önce e-posta adresinizi yazın.','Type your e-mail address first.','اكتب بريدك الإلكتروني أولاً.'],gonderildi:['Bağlantı gönderildi.','Link sent.','تم إرسال الرابط.']
 };
 const dn=()=>DIL==='en'?1:DIL==='ar'?2:0,m=k=>M[k][dn()];
-let acik=false,destek=null,auth,db,kullanici=null,ekran='yukleniyor',acildi=false,izle=null,mesaj=null,logoU='';
+let acik=false,istekVar=false,destek=null,auth,db,kullanici=null,ekran='yukleniyor',acildi=false,izle=null,mesaj=null,logoU='';
 
 const css=document.createElement('style');css.textContent=`
 #uk{position:fixed;inset:0;z-index:100000;display:flex;background:#f1f5f6;color:#0d2b33;overflow:auto;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
@@ -1481,7 +1482,8 @@ body.acik #kopya:not([style*="none"]),body.acik #aktar:not([style*="none"]),body
 #uk_destek p b{display:block;font-size:40px;font-weight:800;color:#000;margin:4px 0;line-height:1.2;direction:ltr}#uk_destek p span{display:block;margin-top:8px;font-weight:700;color:#124e5c}
 #uk_destek .ps{background:#f1f5f6;border:1px dashed #b9ced3;border-radius:12px;padding:11px 8px;font-weight:700;font-size:14.5px;margin:12px 0 4px;overflow-wrap:anywhere}
 #uk_destek .dg{display:block;width:100%;border-radius:11px;font:700 15px 'Segoe UI';padding:12px;margin-top:10px;border:1px solid #cfdee2;background:#fff;color:#124e5c;cursor:pointer}
-#uk_destek .dg.t{background:#ff7f00;border-color:#ff7f00;color:#fff}#uk_destek .kp{margin-top:12px;border:0;background:none;color:#6a868e;font:600 13px 'Segoe UI';cursor:pointer}
+#uk_destek .dg.t{background:#ff7f00;border-color:#ff7f00;color:#fff}#uk_destek .dg.i{background:#124e5c;border-color:#124e5c;color:#fff}#uk_destek .dg:disabled{opacity:.6}
+#uk_destek .bk{margin-top:10px;background:#fff2e2;color:#9a4b00;border-radius:11px;padding:11px 10px;font-size:13.5px;font-weight:700;line-height:1.45}#uk_destek .kp{margin-top:12px;border:0;background:none;color:#6a868e;font:600 13px 'Segoe UI';cursor:pointer}
 @media(max-width:600px){#uk_destek .kt{max-width:310px}#uk_destek p{font-size:14.5px}#uk_destek p b{font-size:34px}#uk_destek .ps{font-size:12.5px}}
 @media print{body.uye:not(.acik){display:none!important}}
 nav #uk_cik{margin-top:auto;flex:none;background:var(--t);color:#fff;font-weight:700;justify-content:center}nav #uk_cik:hover{background:var(--t)}
@@ -1591,8 +1593,12 @@ const POSTA='abdullah.baydogan@nscstr.com';
 function destekKapat(){destek?.remove();destek=null;}
 function destekAc(){
   destekKapat();destek=document.createElement('div');destek.id='uk_destek';destek.dir=DIL==='ar'?'rtl':'ltr';
-  destek.innerHTML=`<div class="kt" role="dialog" aria-modal="true"><div class="bs"><div class="kl">🔒</div><h2>${m('dBaslik')}</h2></div><div class="ig"><p>${m('dOnce')}<b>5 USD</b>${m('dSonra')}<span>${m('dTes')}</span></p><div class="ps" dir="ltr">${POSTA}</div><button type="button" class="dg t" data-d="posta">✉ ${m('dPosta')}</button><button type="button" class="dg" data-d="kopya">${m('dKopya')}</button><button type="button" class="kp" data-d="kapat">${m('dKapat')}</button></div></div>`;
+  destek.innerHTML=`<div class="kt" role="dialog" aria-modal="true"><div class="bs"><div class="kl">🔒</div><h2>${m('dBaslik')}</h2></div><div class="ig"><p>${m('dOnce')}<b>5 USD</b>${m('dSonra')}<span>${m('dTes')}</span></p><div class="ps" dir="ltr">${POSTA}</div><button type="button" class="dg t" data-d="posta">✉ ${m('dPosta')}</button><button type="button" class="dg" data-d="kopya">${m('dKopya')}</button>${istekVar?`<div class="bk" role="status">${m('dBekle')}</div>`:`<button type="button" class="dg i" data-d="istek">🔓 ${m('dAc')}</button>`}<button type="button" class="kp" data-d="kapat">${m('dKapat')}</button></div></div>`;
   destek.addEventListener('click',e=>{e.stopPropagation();const b=e.target,d=b.dataset.d;if(b===destek||d==='kapat')return destekKapat();
+    // uye yalniz "istek" alanini yazabilir; acma karari yoneticinin
+    if(d==='istek'){b.disabled=true;db.collection('fr_users').doc(kullanici.uid).update({istek:zaman()}).then(
+      ()=>{istekVar=true;b.outerHTML='<div class="bk" role="status">'+m('dBekle')+'</div>';},
+      ()=>{b.outerHTML='<div class="bk" role="status">'+m('dHata')+'</div>';});}
     if(d==='posta')location.href='mailto:'+POSTA+'?subject='+encodeURIComponent(m('dKonu'));
     if(d==='kopya')navigator.clipboard?.writeText(POSTA).then(()=>b.textContent=m('dOldu'),()=>{});});
   document.body.appendChild(destek);
@@ -1631,7 +1637,7 @@ async function kilitAc(k64,prof){
   acildi=true;
   if(ICERDE){Object.assign(SOZLUK,p.sozluk||{});coz2('logolar.sifreli',k).then(window.logoEkle).catch(()=>{});return;}
   const uyeMi=prof?.status==='approved';
-  acik=uyeMi&&prof.ozellik===true;document.body.classList.toggle('acik',acik);
+  acik=uyeMi&&prof.ozellik===true;istekVar=!!prof?.istek;document.body.classList.toggle('acik',acik);
   window.rehberAc(p);kapi.remove();kapi=null;
   ustDugme(uyeMi);if(uyeMi){koru(kullanici.email);pasifDugmeler();window.pasifKart=pasifKart;}
   coz2('logolar.sifreli',k).then(window.logoEkle).catch(()=>{});
@@ -1657,7 +1663,7 @@ async function dene0(){
   }
   await kilitAc(anahtar,prof);
   // uyeligi kapatilan kisinin acik sayfasi da kapanir
-  if(prof?.status==='approved'&&!ICERDE)izle=ref.onSnapshot(s=>{const d=s.data();if(d?.status!=='approved'||!!d.ozellik!==acik)location.reload();},()=>{});
+  if(prof?.status==='approved'&&!ICERDE)izle=ref.onSnapshot(s=>{const d=s.data();if(d?.status!=='approved'||!!d.ozellik!==acik)return location.reload();istekVar=!!d.istek;},()=>{});
 }
 document.addEventListener('submit',e=>{if(e.target.id!=='uk_f')return;e.preventDefault();ekran==='uye'?uyeOl():girisYap();});
 document.addEventListener('click',async e=>{
