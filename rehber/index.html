@@ -1295,10 +1295,11 @@ function zip(dosyalar){
 function excel(l,s){
   const A=[['ad','Firma'],['alt','Ana firma'],['yetkili','Yetkili'],['mail','E-posta'],['tel','Telefon'],['sektor','Sektör'],['sehir','Şehir'],['adres','Adres'],['web','Web'],['urun','Ürün grubu'],['musteriler','Çalıştığı firmalar'],['kapasite','Toplam kapasite'],['ayrilan','Bize ayrılan kapasite'],['teknik','Teknik denetim'],['sosyal','Sosyal denetim'],['gorusme','Son görüşme tarihi'],['aranacak','Tekrar arama tarihi'],['gorusmeNotu','Görüşme notu']]
     .concat(s!=='misir'?[['durum','Durum'],['yer',"Mısır'da yer"],['merkez','Türkiye merkezi'],['kaynak','Kaynak'],['not','Not'],['kontrol','Kontrol']]:[['not','Not']]);
+  const FU=window.FR_UYE;if(FU)A.push(['lisans','Lisans / Licensed to']); // uye indirmesi: her satira uyenin adi yazilir (paylasilirsa kaynagi belli olur)
   const tek=v=>String(v??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/\s*[\r\n]+\s*/g,' / ').trim().slice(0,32000);
-  const satir=l.map(f=>A.map(a=>tek(['sektor','sehir','durum'].includes(a[0])?TV(f[a[0]]):a[0]==='mail'?f.mailm||f.mail:f[a[0]])));
+  const satir=l.map(f=>A.map(a=>tek(['sektor','sehir','durum'].includes(a[0])?TV(f[a[0]]):a[0]==='lisans'?FU.email+' · '+(FU.firma||FU.ad)+' · '+new Date().toISOString().slice(0,10):a[0]==='mail'?f.mailm||f.mail:f[a[0]])));
   const dolu=A.map((a,i)=>i).filter(i=>satir.some(r=>r[i]));
-  const EN={ad:32,alt:30,yetkili:34,mail:36,tel:26,sektor:26,sehir:20,adres:55,web:34,urun:70,musteriler:40,merkez:55,kaynak:30,not:40,gorusmeNotu:40};
+  const EN={lisans:50,ad:32,alt:30,yetkili:34,mail:36,tel:26,sektor:26,sehir:20,adres:55,web:34,urun:70,musteriler:40,merkez:55,kaynak:30,not:40,gorusmeNotu:40};
   const x=v=>v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const harf=n=>{let r='';for(n++;n;n=Math.floor((n-1)/26))r=String.fromCharCode(65+(n-1)%26)+r;return r;};
   const hucre=(v,c,r,st)=>v?'<c r="'+harf(c)+r+'" t="inlineStr" s="'+st+'"><is><t xml:space="preserve">'+x(v)+'</t></is></c>':'';
@@ -1442,7 +1443,7 @@ document.addEventListener('click',async e=>{
   if(t.dataset.yon){const i=gorunen.indexOf(secili)+Number(t.dataset.yon);if(gorunen[i])sec(i);return;}
   if(t.id==='kopya')return kopyala([...new Set(gorunen.map(f=>f.mail).filter(Boolean))].join('; '),t);
   if(t.id==='yazdir')return window.print();
-  if(t.id==='aktar'){const f=grupF||musF||sehirF,s=aramada?'hepsi':f?String(f).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim():sayfa;return indir(s+'_firmalari.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',excel(gorunen,s));}
+  if(t.id==='aktar'){const f=grupF||musF||sehirF,s=aramada?'hepsi':f?String(f).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim():sayfa;return indir(s+'_firmalari'+(window.FR_UYE?'_'+String(FR_UYE.email).split('@')[0].replace(/[^\w.-]+/g,'_'):'')+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',excel(gorunen,s));}
 });
 document.addEventListener('keydown',e=>{
   if(!D){if(e.key==='Enter')giris();return;}
@@ -1528,6 +1529,7 @@ const M={
  dBaslik:['Destek gerektiren özellik','Supporter feature','ميزة تتطلب الدعم'],dOnce:['Bu özellik için','For this feature, please support the site with','لاستخدام هذه الميزة، يرجى دعم الموقع بمبلغ'],dSonra:['siteye destek olunuz.','',''],
  dTes:['Desteğiniz için teşekkür ederiz.','Thank you for your support.','شكراً لدعمكم.'],dPosta:['E-posta gönder','Send e-mail','إرسال بريد'],dKopya:['E-posta adresini kopyala','Copy e-mail address','نسخ عنوان البريد'],dOldu:['Kopyalandı ✓','Copied ✓','تم النسخ ✓'],dKapat:['Kapat','Close','إغلاق'],dKonu:['Firma Rehberi desteği','Company Directory support','دعم دليل الشركات'],
  dBanka:['Banka','Bank','البنك'],dSahip:['Hesap sahibi','Account holder','صاحب الحساب'],dTl:["TL IBAN kopyala",'Copy TL IBAN','نسخ آيبان TL'],dUsd:["USD IBAN kopyala",'Copy USD IBAN','نسخ آيبان USD'],
+ digerYer:['Hesabınız başka bir cihazda açıldı. Bir hesap aynı anda yalnız bir cihazda kullanılabilir; bu oturum kapatıldı.','Your account was opened on another device. An account can be used on one device at a time; this session was closed.','تم فتح حسابك على جهاز آخر. يمكن استخدام الحساب على جهاز واحد فقط في نفس الوقت، وتم إغلاق هذه الجلسة.'],
  dAc:['Özellikleri aç','Unlock features','فتح الميزات'],dBekle:['İsteğiniz gönderildi. Ödemeniz onaylanınca açılacak.','Request sent. It opens once your payment is confirmed.','تم إرسال طلبك. سيتم الفتح بعد تأكيد الدفع.'],dHata:['İstek gönderilemedi. Lütfen e-posta ile yazın.','The request could not be sent. Please e-mail us.','تعذر إرسال الطلب. يرجى مراسلتنا بالبريد.'],
  gecersiz:['E-posta adresi geçersiz.','Invalid e-mail address.','البريد الإلكتروني غير صالح.'],cok:['Çok fazla deneme yapıldı. Biraz bekleyin.','Too many attempts. Please wait a moment.','محاولات كثيرة. انتظر قليلاً.'],
  gitti:['Şifre sıfırlama bağlantısı e-postanıza gönderildi.','A password reset link was sent to your e-mail.','تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك.'],once:['Önce e-posta adresinizi yazın.','Type your e-mail address first.','اكتب بريدك الإلكتروني أولاً.'],gonderildi:['Bağlantı gönderildi.','Link sent.','تم إرسال الرابط.']
@@ -1749,6 +1751,20 @@ async function kilitAc(k64,prof,ek){
   ustDugme(uyeMi);if(uyeMi){koru(kullanici.email);pasifDugmeler();window.pasifKart=pasifKart;}
   coz2('logolar.sifreli',k).then(window.logoEkle).catch(()=>{});
 }
+// ---- tek cihaz / tek oturum: ayni hesapla baska cihazdan girilince eski oturum kapanir; giris kaydi tutulur ----
+const cid=()=>{try{let v=localStorage.getItem('fr_cihaz');if(!v){v=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('fr_cihaz',v);}return v;}catch(e){return 'x'+Math.random().toString(16).slice(2,12);}};
+const cihazAdi=()=>{const t=navigator.userAgent;return (/Edg\//.test(t)?'Edge':/OPR\//.test(t)?'Opera':/Chrome\//.test(t)?'Chrome':/Firefox\//.test(t)?'Firefox':/Safari\//.test(t)?'Safari':'?')+' · '+(/Windows/.test(t)?'Windows':/Android/.test(t)?'Android':/iPhone|iPad/.test(t)?'iOS':/Mac OS/.test(t)?'Mac':/Linux/.test(t)?'Linux':'?');};
+let oturumTamam=false;
+async function oturumKur(ref,prof){
+  try{
+    const id=cid(),simdi=new Date().toISOString(),o=prof.oturum||{},g=(Array.isArray(prof.girisler)?prof.girisler:[]).filter(x=>x&&x.t).slice(-19);
+    const son=g.length?Date.parse(g[g.length-1].t):0;
+    if(o.id===id&&Date.now()-son<6*3600*1000){oturumTamam=true;return;}
+    g.push({t:simdi,c:id,u:cihazAdi()});
+    await ref.update({oturum:{id,t:simdi,u:cihazAdi()},girisler:g});
+    oturumTamam=true;
+  }catch(e){oturumTamam=false;} // kural henuz yayinda degilse sayfa eskisi gibi calisir
+}
 async function dene(){
   if(deneniyor||acildi)return;
   deneniyor=true;try{await dene0();}finally{deneniyor=false;}
@@ -1769,8 +1785,9 @@ async function dene0(){
     return;
   }
   await kilitAc(anahtar,prof,ek);
+  if(prof?.status==='approved'&&!ICERDE){window.FR_UYE={ad:prof.ad||'',firma:prof.firma||'',email:u.email||''};await oturumKur(ref,prof);}
   // uyeligi kapatilan kisinin acik sayfasi da kapanir
-  if(prof?.status==='approved'&&!ICERDE)izle=ref.onSnapshot(s=>{const d=s.data();if(d?.status!=='approved'||!!d.ozellik!==acik)return location.reload();istekVar=!!d.istek;},()=>{});
+  if(prof?.status==='approved'&&!ICERDE)izle=ref.onSnapshot(s=>{const d=s.data();if(d?.status!=='approved'||!!d.ozellik!==acik)return location.reload();if(oturumTamam&&d.oturum&&d.oturum.id&&d.oturum.id!==cid()){oturumTamam=false;try{alert(m('digerYer'));}catch(e){}return auth.signOut().then(()=>location.reload());}istekVar=!!d.istek;},()=>{});
 }
 document.addEventListener('submit',e=>{if(e.target.id!=='uk_f')return;e.preventDefault();ekran==='uye'?uyeOl():girisYap();});
 document.addEventListener('click',async e=>{
