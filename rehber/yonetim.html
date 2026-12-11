@@ -1042,7 +1042,17 @@ const adres=v=>(String(v||'').match(/https?:\/\/[^\s;,"'<>()|]+/)||[''])[0];
 // yetkililer: her kisi ayri satir (satir sonu, ")Ad" diye yapismis yazim, parantez disinda ; / ve iki ad arasindaki tire)
 const yetkiliBol=v=>{
   const iki=x=>x.trim().split(/\s+/).length>1,cikan=[];
-  for(const s of String(v||'').replace(/\)(?=\p{Lu})/gu,')\n').split('\n')){
+  // ")Ad" bitisikse hep, ") Ad Soyad" bosluklu ise oncesi en az iki kelimelik ad olunca yeni kisi ("AD (lakap) SOYAD" bolunmez)
+  const satirlar=[];
+  for(const s of String(v||'').split('\n')){
+    let bas=0;
+    for(const x of s.matchAll(/\)[ \t\u00a0]*(?=\p{Lu})/gu)){
+      const son=x.index+x[0].length;
+      if(x[0].length===1||(iki(s.slice(bas,x.index+1).split('(')[0])&&/^\p{Lu}[\p{L}.'-]*[ \t]+\p{Lu}/u.test(s.slice(son)))){satirlar.push(s.slice(bas,x.index+1));bas=son;}
+    }
+    satirlar.push(s.slice(bas));
+  }
+  for(const s of satirlar){
     const m=s.replace(/\((?:[^()]|\([^()]*\))*\)/g,p=>'#'.repeat(p.length));let bas=0;
     for(const x of m.matchAll(/;|\/| [-–] /g)){
       const sol=s.slice(bas,x.index),son=x.index+x[0].length,sag=m.slice(son).split(/[#;\/]/)[0];
