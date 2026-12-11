@@ -987,7 +987,7 @@ function liste(){
   if(siraF==='kapasite')gorunen.sort((a,b)=>kapasiteSayi(b)-kapasiteSayi(a));
   $('#say').textContent=gorunen.length+' '+T('firma');
   if(!gorunen.includes(secili))secili=null;
-  $('#liste').innerHTML=gorunen.map((f,i)=>`<div class="satir ${f===secili?'on':''}" data-i="${i}"><div class="kim">${avatar(f)}<div><b>${bayrak(f)}${esc(f.ad)}</b><span>${esc(T(f.alt)||CV(f.urun)||CV(f.sektor))}</span></div></div><div><span>${esc(CVY(f.yetkili))}</span><span>${esc(f.mail)}</span></div><div><span>${esc(CV(f.sehir))}</span><span class="mus">${esc(musListe(f).slice(0,3).map(T).join(' · '))}</span></div><em class="ac">${T('Firma Kartı')}</em></div>`).join('')||`<div class="satir">${T('Sonuç yok')}</div>`;
+  $('#liste').innerHTML=gorunen.map((f,i)=>`<div class="satir ${f===secili?'on':''}" data-i="${i}"><div class="kim">${avatar(f)}<div><b>${bayrak(f)}${esc(kisaUnvan(f.ad))}</b><span>${esc(kisaUnvan(T(f.alt))||CV(f.urun)||CV(f.sektor))}</span></div></div><div><span>${esc(CVY(f.yetkili))}</span><span>${esc(f.mail)}</span></div><div><span>${esc(CV(f.sehir))}</span><span class="mus">${esc(musListe(f).slice(0,3).map(T).join(' · '))}</span></div><em class="ac">${T('Firma Kartı')}</em></div>`).join('')||`<div class="satir">${T('Sonuç yok')}</div>`;
   altKur($('#liste'));
   kart();
 }
@@ -1047,6 +1047,10 @@ function panel(){
 const adres=v=>(String(v||'').match(/https?:\/\/[^\s;,"'<>()|]+/)||[''])[0];
 // web, telefon ve e-posta: kayitta tek metin durur, formda ana satir + 3 ek satir, kartta her biri ayri satir
 // yetkililer: her kisi ayri satir (satir sonu, ")Ad" diye yapismis yazim, parantez disinda ; / ve iki ad arasindaki tire)
+// uzun resmi unvan ekranda standart kisaltmayla gosterilir; kayit ve arama degismez
+const KISALT=[['ANON[İIiı]M\\s+Ş[İIiı]RKET[İIiı]','A.Ş.','A.Ş.'],['L[İIiı]M[İIiı]TED\\s+Ş[İIiı]RKET[İIiı]','LTD. ŞTİ.','Ltd. Şti.'],['SANAY[İIiı]{1,2}','SAN.','San.'],['T[İIiı]CARET','TİC.','Tic.'],['[İIiı]THALAT','İTH.','İth.'],['[İIiı]HRACAT','İHR.','İhr.'],['PAZARLAMA','PAZ.','Paz.']].map(([k,b,k2])=>[new RegExp('(?<!\\p{L})'+k+'(?!\\p{L})','giu'),b,k2]);
+const kisaUnvan=v=>{const s=String(v||'');if(!/L[İIiı]M[İIiı]TED\s+Ş[İIiı]RKET|ANON[İIiı]M\s+Ş[İIiı]RKET|A\.Ş|SANAY[İIiı]+\s+(VE\s+)?T[İIiı]CARET/iu.test(s))return s;
+  return KISALT.reduce((t,[r,buyuk,kucuk])=>t.replace(r,m=>m===m.toLocaleUpperCase('tr')?buyuk:kucuk),s);};
 const yetkiliBol=v=>{
   const iki=x=>x.trim().split(/\s+/).length>1,cikan=[];
   // ")Ad" bitisikse hep, ") Ad Soyad" bosluklu ise oncesi en az iki kelimelik ad olunca yeni kisi ("AD (lakap) SOYAD" bolunmez)
@@ -1089,7 +1093,7 @@ function kart(){
   const bolum=(ad,l)=>l.some(x=>x[1])?`<h4>${ad}</h4><dl>${l.map(kutu).join('')}</dl>`:'';
   const rozet=gruplar(f).map(g=>`<span class="rozet">${T(g)}</span>`).join('');
   k.innerHTML=`<div class="bas"><b>${T('FİRMA KARTI')}</b><span>${sira+1} / ${gorunen.length}</span><button class="btn" data-yon="-1">${T('‹ Önceki')}</button><button class="btn" data-yon="1">${T('Sonraki ›')}</button><button class="btn" data-kapat="1">${T('✕ Kapat')}</button></div><div class="ic">
-  <div class="kunye">${avatar(f,'buyuk')}<div><h3>${esc(f.ad)}</h3><div class="alt">${esc(T(f.alt))}</div>${rozet}</div>${bayrak(f)}</div>
+  <div class="kunye">${avatar(f,'buyuk')}<div><h3>${esc(kisaUnvan(f.ad))}</h3><div class="alt">${esc(kisaUnvan(T(f.alt)))}</div>${rozet}</div>${bayrak(f)}</div>
   <div class="dugme tek">${f.mail?`<a class="btn a" href="mailto:${esc(f.mail)}">${T('Firmaya mail yaz')}</a>`:''}${tel?`<button class="btn a" data-k="${esc(tel)}">${T('Telefonu kopyala')}</button>`:''}${f.mail?`<button class="btn a" data-k="${esc(f.mail)}">${T('Maili kopyala')}</button>`:''}${bag(T('Web sitesi'),web)}${window.pasifKart?window.pasifKart():''}${window.DUZEN?`<button class="btn y" id="duzenle">✎ ${T('Düzenle')}</button>`:''}</div>${bolum(T('ÜRETİM VE İŞ ALANI'),URETIM(f))}${bolum(T('İLETİŞİM'),ALAN(f))}${window.TAM?bolum(T('KAPASİTE, DENETİM VE NOTLAR (İÇ BİLGİ)'),IC_URETIM(f).concat(IC_ALAN(f))):''}</div>`;
   k.scrollTop=0;
 }
