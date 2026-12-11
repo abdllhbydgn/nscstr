@@ -1511,7 +1511,7 @@ const M={
  kayitli:['Bu e-posta zaten kayıtlı. Giriş yap sekmesinden girin.','This e-mail is already registered. Use Sign in.','هذا البريد مسجل بالفعل. استخدم تسجيل الدخول.'],yanlis:['E-posta veya şifre hatalı.','Wrong e-mail or password.','البريد أو كلمة المرور غير صحيحة.'],
  dBaslik:['Destek gerektiren özellik','Supporter feature','ميزة تتطلب الدعم'],dOnce:['Bu özellik için','For this feature, please support the site with','لاستخدام هذه الميزة، يرجى دعم الموقع بمبلغ'],dSonra:['siteye destek olunuz.','',''],
  dTes:['Desteğiniz için teşekkür ederiz.','Thank you for your support.','شكراً لدعمكم.'],dPosta:['E-posta gönder','Send e-mail','إرسال بريد'],dKopya:['E-posta adresini kopyala','Copy e-mail address','نسخ عنوان البريد'],dOldu:['Kopyalandı ✓','Copied ✓','تم النسخ ✓'],dKapat:['Kapat','Close','إغلاق'],dKonu:['Firma Rehberi desteği','Company Directory support','دعم دليل الشركات'],
- dBanka:['Banka','Bank','البنك'],dSahip:['Hesap sahibi','Account holder','صاحب الحساب'],dIban:["IBAN'ı kopyala",'Copy IBAN','نسخ رقم الآيبان'],
+ dBanka:['Banka','Bank','البنك'],dSahip:['Hesap sahibi','Account holder','صاحب الحساب'],dTl:["TL IBAN kopyala",'Copy TL IBAN','نسخ آيبان TL'],dUsd:["USD IBAN kopyala",'Copy USD IBAN','نسخ آيبان USD'],
  dAc:['Özellikleri aç','Unlock features','فتح الميزات'],dBekle:['İsteğiniz gönderildi. Ödemeniz onaylanınca açılacak.','Request sent. It opens once your payment is confirmed.','تم إرسال طلبك. سيتم الفتح بعد تأكيد الدفع.'],dHata:['İstek gönderilemedi. Lütfen e-posta ile yazın.','The request could not be sent. Please e-mail us.','تعذر إرسال الطلب. يرجى مراسلتنا بالبريد.'],
  gecersiz:['E-posta adresi geçersiz.','Invalid e-mail address.','البريد الإلكتروني غير صالح.'],cok:['Çok fazla deneme yapıldı. Biraz bekleyin.','Too many attempts. Please wait a moment.','محاولات كثيرة. انتظر قليلاً.'],
  gitti:['Şifre sıfırlama bağlantısı e-postanıza gönderildi.','A password reset link was sent to your e-mail.','تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك.'],once:['Önce e-posta adresinizi yazın.','Type your e-mail address first.','اكتب بريدك الإلكتروني أولاً.'],gonderildi:['Bağlantı gönderildi.','Link sent.','تم إرسال الرابط.']
@@ -1680,7 +1680,8 @@ function destekKapat(){destek?.remove();destek=null;}
 function destekAc(){
   destekKapat();destek=document.createElement('div');destek.id='uk_destek';destek.dir=DIL==='ar'?'rtl':'ltr';
   // banka bilgisi sifreli pakette gelir; sayfada metin secilemedigi icin kopyalama dugmesi var
-  const banka=odeme?`<div class="ps ib">${[['dBanka',odeme.banka],['dSahip',odeme.ad]].filter(x=>x[1]).map(x=>`<div><small>${m(x[0])}</small>${esc(x[1])}</div>`).join('')}<div><small>IBAN</small><span dir="ltr">${esc(odeme.iban.replace(/(.{4})/g,'$1 ').trim())}</span></div></div><button type="button" class="dg" data-d="iban">${m('dIban')}</button>`:'';
+  const ibanlar=odeme?[['TL IBAN',odeme.iban,'iban','dTl'],['USD IBAN',odeme.usd,'usd','dUsd']].filter(x=>x[1]):[];
+  const banka=odeme?`<div class="ps ib">${[['dBanka',odeme.banka],['dSahip',odeme.ad]].filter(x=>x[1]).map(x=>`<div><small>${m(x[0])}</small>${esc(x[1])}</div>`).join('')}${ibanlar.map(x=>`<div><small>${x[0]}</small><span dir="ltr">${esc(x[1].replace(/(.{4})/g,'$1 ').trim())}</span></div>`).join('')}</div><div style="display:flex;gap:8px">${ibanlar.map(x=>`<button type="button" class="dg" data-d="${x[2]}">${m(x[3])}</button>`).join('')}</div>`:'';
   destek.innerHTML=`<div class="kt" role="dialog" aria-modal="true"><div class="bs"><div class="kl">🔒</div><h2>${m('dBaslik')}</h2></div><div class="ig"><p>${m('dOnce')}<b>5 USD</b>${m('dSonra')}<span>${m('dTes')}</span></p>${banka}<div class="ps" dir="ltr">${POSTA}</div><button type="button" class="dg t" data-d="posta">✉ ${m('dPosta')}</button><button type="button" class="dg" data-d="kopya">${m('dKopya')}</button>${istekVar?`<div class="bk" role="status">${m('dBekle')}</div>`:`<button type="button" class="dg i" data-d="istek">🔓 ${m('dAc')}</button>`}<button type="button" class="kp" data-d="kapat">${m('dKapat')}</button></div></div>`;
   destek.addEventListener('click',e=>{e.stopPropagation();const b=e.target,d=b.dataset.d;if(b===destek||d==='kapat')return destekKapat();
     // uye yalniz "istek" alanini yazabilir; acma karari yoneticinin
@@ -1688,7 +1689,7 @@ function destekAc(){
       ()=>{istekVar=true;b.outerHTML='<div class="bk" role="status">'+m('dBekle')+'</div>';},
       ()=>{b.outerHTML='<div class="bk" role="status">'+m('dHata')+'</div>';});}
     if(d==='posta')location.href='mailto:'+POSTA+'?subject='+encodeURIComponent(m('dKonu'));
-    if(d==='kopya'||d==='iban')navigator.clipboard?.writeText(d==='iban'?odeme.iban:POSTA).then(()=>b.textContent=m('dOldu'),()=>{});});
+    if(d==='kopya'||d==='iban'||d==='usd')navigator.clipboard?.writeText(d==='iban'?odeme.iban:d==='usd'?odeme.usd:POSTA).then(()=>b.textContent=m('dOldu'),()=>{});});
   document.body.appendChild(destek);
 }
 // yonetici dugmeleri uyede de gorunur ama calismaz: bunlar kimligi ve islevi olmayan kopyalardir
@@ -1726,7 +1727,7 @@ async function kilitAc(k64,prof,ek){
   acildi=true;
   if(ICERDE){Object.assign(SOZLUK,p.sozluk||{});coz2('logolar.sifreli',k).then(window.logoEkle).catch(()=>{});return;}
   const uyeMi=prof?.status==='approved';
-  odeme=p.odeme?.iban?p.odeme:null;
+  odeme=p.odeme?.iban||p.odeme?.usd?p.odeme:null;
   acik=uyeMi&&prof.ozellik===true;istekVar=!!prof?.istek;document.body.classList.toggle('acik',acik);
   window.rehberAc(p);kapi.remove();kapi=null;
   ustDugme(uyeMi);if(uyeMi){koru(kullanici.email);pasifDugmeler();window.pasifKart=pasifKart;}
