@@ -1710,7 +1710,7 @@ const M={
  ozAc:['Özellikleri aç','Unlock features','فتح الميزات'],ozKapat:['Özellikleri kapat','Lock features','قفل الميزات'],ozAcik:['Özellikler açık','Unlocked','الميزات مفعلة'],
  ozSor:['Ödemeyi aldınız mı? Bu üye listeyi indirebilecek.','Have you received the payment? This member will be able to download the list.','هل استلمت المبلغ؟ سيتمكن هذا العضو من تنزيل القائمة.'],
  istedi:['Açma istedi','Asked to unlock','طلب الفتح'],ozRed:['İsteği reddet','Reject request','رفض الطلب'],
- emin:['Bu üyelik kaydı silinsin mi?','Delete this membership record?','هل تريد حذف سجل العضوية هذا؟'],oldu:['Yapılamadı: yetki yok.','Failed: no permission.','فشل: لا توجد صلاحية.']
+ emin:['Bu üyelik kaydı silinsin mi?','Delete this membership record?','هل تريد حذف سجل العضوية هذا؟'],toplam:['Toplam','Total','الإجمالي'],yeni:['yeni','new','جديد'],oldu:['Yapılamadı: yetki yok.','Failed: no permission.','فشل: لا توجد صلاحية.']
 };
 const m=k=>M[k][DIL==='en'?1:DIL==='ar'?2:0];
 let db=null,liste=[],durum='',anahtar=null,birak=null,dugme=null,pencere=null;
@@ -1721,15 +1721,20 @@ const css=document.createElement('style');css.textContent=`
 #ul .s{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1px solid #e2ecee;padding:12px 0}
 #ul .s div:first-child{min-width:0;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}#ul .r{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:2px 9px;margin-inline-start:6px;background:#fff2e2;color:#c25e00}
 #ul .r.approved{background:#e4f6ea;color:#15803d}#ul .r.disabled{background:#fdecec;color:#b42318}
-#ul button{border:1px solid #cfdee2;background:#fff;color:#124e5c;border-radius:9px;padding:8px 12px;font:700 13px 'Segoe UI';cursor:pointer}#ul button.o{background:#ff7f00;border-color:#ff7f00;color:#fff}`;
+#ul button{border:1px solid #cfdee2;background:#fff;color:#124e5c;border-radius:9px;padding:8px 12px;font:700 13px 'Segoe UI';cursor:pointer}#ul button.o{background:#ff7f00;border-color:#ff7f00;color:#fff}
+.ul-n{display:inline-block;min-width:22px;padding:0 8px;margin-inline-start:6px;border-radius:20px;background:#fff;color:#0c2f38;font:800 13px/22px 'Segoe UI';text-align:center;vertical-align:middle}
+.ul-n.k{background:#e30a17;color:#fff}
+#ul .oz{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}#ul .oz span{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;background:#0c2f38;color:#fff}
+#ul .oz b{display:inline-block;min-width:22px;padding:0 7px;border-radius:20px;background:#fff;color:#0c2f38;font:800 14px/22px 'Segoe UI';text-align:center}
+#ul .oz .p{background:#c25e00}#ul .oz .a{background:#15803d}#ul .oz .c{background:#b42318}`;
 document.head.appendChild(css);
 // onay bekleyen basvurular + ozellik acma istekleri
 const isteyen=x=>x.status==='approved'&&!!x.istek&&!x.ozellik;
-const etiket=()=>{if(dugme){const n=liste.filter(x=>x.status==='pending'||isteyen(x)).length;dugme.textContent='👥 '+m('uyeler')+(n?' ('+n+')':'');dugme.classList.toggle('y',!!n);}};
+const etiket=()=>{if(dugme){const n=liste.filter(x=>x.status==='pending'||isteyen(x)).length;dugme.innerHTML='👥 '+m('uyeler')+'<span class=\"ul-n\">'+liste.length+'</span>'+(n?'<span class=\"ul-n k\">'+n+' '+m('yeni')+'</span>':'');dugme.classList.toggle('y',!!n);}};
 function ciz2(){
   etiket();if(!pencere)return;
   const ad={pending:m('bekliyor'),approved:m('onayli'),disabled:m('kapali')},sira={pending:0,approved:1,disabled:2};
-  pencere.innerHTML=`<div class="k"><h2>${m('uyeler')}</h2>${durum==='kurulum'?`<div class="an">${m('kurulum')}</div>`:`<div class="an"><span>${anahtar?m('anahtarVar'):m('anahtarYok')}</span><label><button type="button" data-ul="sec" class="${anahtar?'':'o'}">${m('sec')}</button><input type="file" id="ul_dosya" accept=".txt" hidden></label></div>`
+  pencere.innerHTML=`<div class="k"><h2>${m('uyeler')}</h2><div class="oz"><span>${m('toplam')} <b>${liste.length}</b></span><span class="p">${m('bekliyor')} <b>${liste.filter(x=>x.status==='pending').length}</b></span><span class="a">${m('onayli')} <b>${liste.filter(x=>x.status==='approved').length}</b></span><span class="c">${m('kapali')} <b>${liste.filter(x=>x.status==='disabled').length}</b></span></div>${durum==='kurulum'?`<div class="an">${m('kurulum')}</div>`:`<div class="an"><span>${anahtar?m('anahtarVar'):m('anahtarYok')}</span><label><button type="button" data-ul="sec" class="${anahtar?'':'o'}">${m('sec')}</button><input type="file" id="ul_dosya" accept=".txt" hidden></label></div>`
   +(liste.length?[...liste].sort((a,b)=>(isteyen(a)?-1:sira[a.status])-(isteyen(b)?-1:sira[b.status])).map(x=>`<div class="s"><div><b>${esc(x.ad||'—')}</b><span class="r ${x.status}">${ad[x.status]||''}</span>${x.status==='approved'&&x.ozellik?`<span class="r approved">${m('ozAcik')}</span>`:''}${isteyen(x)?`<span class="r">${m('istedi')}</span>`:''}<br>${esc(kisaUnvan(x.firma))}${x.firma?' · ':''}<span dir="ltr">${esc(x.tel||'')}</span><br><span dir="ltr">${esc(x.email||'')}</span></div><div>${x.status==='approved'?`<button type="button" ${x.ozellik?'':'class="o"'} data-ul="${x.ozellik?'oz0':'oz1'}" data-id="${esc(x.id)}">${m(x.ozellik?'ozKapat':'ozAc')}</button> ${isteyen(x)?`<button type="button" data-ul="ozRed" data-id="${esc(x.id)}">${m('ozRed')}</button> `:''}<button type="button" data-ul="kapat" data-id="${esc(x.id)}">${m('kapat')}</button>`:`<button type="button" class="o" data-ul="onayla" data-id="${esc(x.id)}">${m('onayla')}</button>`}${x.status==='pending'?` <button type="button" data-ul="kapat" data-id="${esc(x.id)}">${m('reddet')}</button>`:x.status==='disabled'?` <button type="button" data-ul="sil" data-id="${esc(x.id)}">${m('sil')}</button>`:''}</div></div>`).join(''):`<p>${m('yok')}</p>`)}<p style="text-align:end"><button type="button" data-ul="cik">${m('cik')}</button></p></div>`;
 }
 async function anahtarBak(){try{const s=await db.collection('fr_config').doc('anahtar').get();anahtar=s.exists?s.data().k:null;}catch(e){anahtar=null;}ciz2();}
