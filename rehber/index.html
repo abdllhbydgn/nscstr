@@ -114,6 +114,8 @@ select.cip{outline:none}
 .alanlar{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
 .alanlar label{display:block;font-size:12px;color:var(--soft)}
 .alanlar .tam{grid-column:1/-1}
+/* form acikken yukari oku Kaydet dugmesinin ustune binmesin */
+body:has(#ortu[style*="flex"]) #yukari{display:none!important}
 #form{min-width:0}
 @media(max-width:640px){#form{width:100%;padding:14px}.alanlar{grid-template-columns:minmax(0,1fr)}.alanlar>*{min-width:0}.turler{grid-template-columns:minmax(0,1fr)}.logo-satir{flex-wrap:wrap}}
 .alanlar input,.alanlar select,.alanlar textarea{display:block;width:100%;margin-top:3px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;outline:none;background:#fff}
@@ -1032,16 +1034,22 @@ function panel(){
 
 /* ---------- firma kartı ---------- */
 const adres=v=>(String(v||'').match(/https?:\/\/[^\s;,"'<>()|]+/)||[''])[0];
+// web, telefon ve e-posta: kayitta tek metin durur, formda ana satir + 3 ek satir, kartta her biri ayri satir
+const COKLU={mailm:[/\s*(?:[;,\n]|\s\/\s)\s*|(?<=\.[a-z]{2,})\s+(?=\S+@)/i,'; '],tel:[/\s*(?:[;,\n]|\s\/\s|\sve\s)\s*/,' / '],web:[/\s*(?:[;,|\n]|\s\/\s)\s*|\s+(?=https?:\/\/|www\.)/i,'; ']};
+const parcala=(a,v)=>String(v||'').split(COKLU[a][0]).filter(Boolean);
+const EK=[1,2,3];
 const URETIM=f=>[[T('Üretim türü'),turler(f).map(T).join(DIL==='ar'?'، ':', ')],[T('İş türü'),CV(f.isturu)],[T('Ürün grubu / yaptığı iş'),urunYazi(f)],[T('Çalışan sayısı'),CV(f.calisan)],[T('Makine / hat sayısı'),CV(f.makine)],[T('Sertifikalar'),CV(f.sertifika)]];
 const IC_URETIM=f=>[[T('Çalıştığı firmalar'),musListe(f).map(T).join(', ')],[T('İlişki başlangıcı'),f.baslangic],[T('Sipariş durumu'),TV(f.siparis)],[T('Aylık toplam kapasite (adet)'),f.kapasite],[T('Bize ayrılan aylık kapasite (adet)'),f.ayrilan],[T('Teknik denetim puanı'),T(f.teknik)],[T('Sosyal denetim puanı'),T(f.sosyal)],[T('Denetim notu'),f.denetimnotu],[T('QDMS eğitimi'),TV(f.qdms)],[T('Yıkama'),TV(f.yikama)],[T('Serbest bölge'),TV(f.serbest)],[T('Metal dedektör'),TV(f.metal)],[T('Merch grubu'),f.merch],[T('Kalite çıkış planı'),f.cikis]];
-const ALAN=f=>[[T('Yetkili'),CVY(f.yetkili)],[T('E-posta'),CV(f.mailm||f.mail)],[T('Telefon'),CV(f.tel)],[T('Sektör'),CV(f.sektor)],[T('Şehir'),CV(f.sehir)],[T('Adres'),CV(f.adres)],[T("Mısır'da yer"),CV(f.yer)],[T('Türkiye merkezi'),CV(f.merkez)],[T('Durum'),CV(f.durum)],[T('Web'),f.web]];
+const ALAN=f=>[[T('Yetkili'),CVY(f.yetkili)],[T('E-posta'),CV(parcala('mailm',f.mailm||f.mail).join('\n'))],[T('Telefon'),CV(parcala('tel',f.tel).join('\n'))],[T('Sektör'),CV(f.sektor)],[T('Şehir'),CV(f.sehir)],[T('Adres'),CV(f.adres)],[T("Mısır'da yer"),CV(f.yer)],[T('Türkiye merkezi'),CV(f.merkez)],[T('Durum'),CV(f.durum)],[T('Web'),parcala('web',f.web).join('\n')]];
 const IC_ALAN=f=>[[T('Güven'),TV(f.guven)],[T('Kaynak'),T(f.kaynak)],[T('Not'),T(f.not)],[T('Kontrol'),T(f.kontrol)],[T('Otomatik eklenme tarihi'),f.otomatik?String(f.otomatik).split('-').reverse().join('.'):'']];
 function kart(){
   const f=secili,k=$('#kart');$('#kartortu').style.display=f?'flex':'none';if(!f)return;
   const tel=(String(f.tel||'').match(/\+?\d[\d\s\-]{6,}\d/)||[''])[0];
-  const al=([b,v])=>v?`<dt>${esc(b)}</dt><dd>${web&&v===f.web?`<a href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(v)}</a>`:bagla(v)}</dd>`:'';
+  const al=([b,v])=>v?`<dt>${esc(b)}</dt><dd>${b===T('Web')?v.split('\n').map(webBag).join('\n'):bagla(v)}</dd>`:'';
   const bag=(m,u)=>u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${m}</a>`:'';
-  const web=adres(f.web)||(/^[\w\-]+(\.[\w\-]+)+(\/\S*)?$/.test(f.web||'')?'https://'+f.web:'');
+  const webAdresi=p=>adres(p)||(/^[\w\-]+(\.[\w\-]+)+(\/\S*)?$/.test(p||'')?'https://'+p:'');
+  const web=webAdresi(parcala('web',f.web)[0]);
+  const webBag=p=>webAdresi(p)?`<a href="${esc(webAdresi(p))}" target="_blank" rel="noopener noreferrer">${esc(p)}</a>`:esc(p);
   const sira=gorunen.indexOf(f);
   const kutu=([b,v])=>v?`<div class="${String(v).length>70?'tam':''}">${al([b,v])}</div>`:'';
   const bolum=(ad,l)=>l.some(x=>x[1])?`<h4>${ad}</h4><dl>${l.map(kutu).join('')}</dl>`:'';
@@ -1161,7 +1169,7 @@ function benzerler(g,haric){
 }
 
 /* ---------- yeni kayıt / düzenleme ---------- */
-const FORM=[['ad','Firma adı *','tam'],['alt','Ana firma / Türkiye merkezi unvanı','tam'],['yetkili','Yetkili'],['mailm','E-posta'],['tel','Telefon'],['web','Web sitesi'],['sektor','Sektör'],['sehir','Şehir'],['adres','Adres','tam'],['durum','Durum'],['tur','Üretim türü (hiçbiri seçilmezse addan tahmin edilir)','tam'],['isturu','İş türü (ör. Dokuma, Örme, Denim, Triko)','tam'],['urun','Ürün grubu / yaptığı iş (ör. denim pantolon, örme tişört)','tam'],['kapasite','Aylık toplam kapasite (adet)'],['ayrilan','Bize ayrılan aylık kapasite (adet)'],['calisan','Çalışan sayısı'],['makine','Makine / hat sayısı'],['sertifika','Sertifikalar (OEKO-TEX, GOTS, BSCI…)'],['musteriler','Kimlere çalışıyor (virgülle: TEMA, Elsiwa, LC Waikiki)','tam'],['not','Not','tam']];
+const FORM=[['ad','Firma adı *','tam'],['alt','Ana firma / Türkiye merkezi unvanı','tam'],['yetkili','Yetkili','tam'],['mailm','E-posta'],['tel','Telefon'],['web','Web sitesi','tam'],['sektor','Sektör'],['sehir','Şehir'],['adres','Adres','tam'],['durum','Durum'],['tur','Üretim türü (hiçbiri seçilmezse addan tahmin edilir)','tam'],['isturu','İş türü (ör. Dokuma, Örme, Denim, Triko)','tam'],['urun','Ürün grubu / yaptığı iş (ör. denim pantolon, örme tişört)','tam'],['kapasite','Aylık toplam kapasite (adet)'],['ayrilan','Bize ayrılan aylık kapasite (adet)'],['calisan','Çalışan sayısı'],['makine','Makine / hat sayısı'],['sertifika','Sertifikalar (OEKO-TEX, GOTS, BSCI…)'],['musteriler','Kimlere çalışıyor (virgülle: TEMA, Elsiwa, LC Waikiki)','tam'],['not','Not','tam']];
 let duzenlenen=null,onayVerildi=false,bulunan=[],silOnay=false,formLogo='';
 function logoOniz(){$('#logo_oniz').innerHTML=avatar({ad:$('#f_ad').value,logo:formLogo},'buyuk');$('#logo_sil').style.display=formLogo?'':'none';}
 async function logoOku(dosya){
@@ -1173,13 +1181,18 @@ async function logoOku(dosya){
   c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(adr);
   formLogo=c.toDataURL('image/png');logoOniz();
 }
+function cokluAlan(a,ad,c,f){
+  const p=parcala(a,f?(a==='mailm'?f.mailm||f.mail:f[a]):'');if(p.length>4)p.splice(3,p.length,p.slice(3).join(COKLU[a][1]));
+  const girdi=(id,v,ek='')=>`<input id="${id}" autocomplete="off" value="${esc(v)}" ${ek}>`;
+  return `<div class="${c||''}"><label>${T(ad)}${girdi('f_'+a,p[0])}</label>${EK.map(i=>`<label>${girdi('f_'+a+'_'+i,p[i],`aria-label="${esc(T(ad))} ${i+1}"`)}</label>`).join('')}</div>`;
+}
 function formAc(f){
   duzenlenen=f||null;onayVerildi=false;silOnay=false;bulunan=[];formLogo=f?.logo||'';
   const l=f?listeAdi(f):(sayfa==='acente'?'acente':sayfa==='misir'||sayfa==='hepsi'?'misir':'turk');
   const oneri=a=>[...new Set(D.turk.concat(D.misir).map(x=>x[a]).filter(Boolean))].sort().slice(0,200).map(v=>`<option value="${esc(v)}">`).join('');
   $('#form').innerHTML=`<h3>${T(f?'Kaydı düzenle':'Yeni firma kaydı')}</h3><div class="alanlar">
   <label class="tam">${T('Liste')}<select id="f_liste" ${f?'disabled':''}>${Object.entries(LISTE).map(([k,v])=>`<option value="${k}" ${k===l?'selected':''}>${T(v)}</option>`).join('')}</select></label>
-  ${FORM.map(([a,ad,c])=>a==='tur'?`<div class="tam"><label>${T(ad)}</label><div class="turler">${KONF.concat(KMS).map(t=>`<label class="onay"><input type="checkbox" name="f_tur" value="${esc(t)}" ${String(f?.tur||'').includes(t)?'checked':''}> ${esc(T(t))}</label>`).join('')}</div></div>`:`<label class="${c||''}">${T(ad)}${a==='not'?`<textarea id="f_${a}" rows="2">${esc(f?.[a])}</textarea>`:`<input id="f_${a}" autocomplete="off" value="${esc(f?(a==='mailm'?f.mailm||f.mail:f[a]):'')}" ${a==='sektor'||a==='sehir'?`list="o_${a}"`:''}>`}</label>${a==='ad'?'<div id="uyari" class="tam"></div>':''}`).join('')}
+  ${FORM.map(([a,ad,c])=>a==='tur'?`<div class="tam"><label>${T(ad)}</label><div class="turler">${KONF.concat(KMS).map(t=>`<label class="onay"><input type="checkbox" name="f_tur" value="${esc(t)}" ${String(f?.tur||'').includes(t)?'checked':''}> ${esc(T(t))}</label>`).join('')}</div></div>`:COKLU[a]?cokluAlan(a,ad,c,f):`<label class="${c||''}">${T(ad)}${a==='not'?`<textarea id="f_${a}" rows="2">${esc(f?.[a])}</textarea>`:`<input id="f_${a}" autocomplete="off" value="${esc(f?f[a]:'')}" ${a==='sektor'||a==='sehir'?`list="o_${a}"`:''}>`}</label>${a==='ad'?'<div id="uyari" class="tam"></div>':''}`).join('')}
   <label class="onay tam"><input type="checkbox" id="f_tekstil" ${f?.tekstil?'checked':''}> ${T('Tekstil firması')}</label>
   <div class="tam"><label>${T('Firma logosu (bilgisayarından resim seç)')}</label><div class="logo-satir"><span id="logo_oniz"></span><input type="file" id="f_logo" accept="image/*"><button class="btn" id="logo_sil">${T('Logoyu kaldır')}</button></div></div></div>
   <datalist id="o_sektor">${oneri('sektor')}</datalist><datalist id="o_sehir">${oneri('sehir')}</datalist>
@@ -1188,7 +1201,7 @@ function formAc(f){
   if(f)kontrol();
 }
 const formKapat=()=>{$('#ortu').style.display='none';duzenlenen=null;};
-const formVeri=()=>{const g={};for(const [a] of FORM)g[a]=a==='tur'?[...document.querySelectorAll('input[name=f_tur]:checked')].map(x=>x.value).join(', ')||(duzenlenen?.tur==='-'?'-':''):$('#f_'+a).value.trim();g.tekstil=$('#f_tekstil').checked;g.logo=formLogo;g.mail=mailler(g.mailm)[0]?(g.mailm.match(MAIL)||[''])[0]:'';return g;};
+const formVeri=()=>{const g={};for(const [a] of FORM)g[a]=a==='tur'?[...document.querySelectorAll('input[name=f_tur]:checked')].map(x=>x.value).join(', ')||(duzenlenen?.tur==='-'?'-':''):COKLU[a]?[a,...EK.map(i=>a+'_'+i)].map(x=>$('#f_'+x).value.trim()).filter(Boolean).join(COKLU[a][1]):$('#f_'+a).value.trim();g.tekstil=$('#f_tekstil').checked;g.logo=formLogo;g.mail=mailler(g.mailm)[0]?(g.mailm.match(MAIL)||[''])[0]:'';return g;};
 function kontrol(){
   onayVerildi=false;
   const g=formVeri();bulunan=benzerler(g,duzenlenen);
@@ -1243,7 +1256,7 @@ function excel(l,s){
   const A=[['ad','Firma'],['alt','Ana firma'],['yetkili','Yetkili'],['mail','E-posta'],['tel','Telefon'],['sektor','Sektör'],['sehir','Şehir'],['adres','Adres'],['web','Web'],['urun','Ürün grubu'],['musteriler','Çalıştığı firmalar'],['kapasite','Toplam kapasite'],['ayrilan','Bize ayrılan kapasite'],['teknik','Teknik denetim'],['sosyal','Sosyal denetim'],['gorusme','Son görüşme tarihi'],['aranacak','Tekrar arama tarihi'],['gorusmeNotu','Görüşme notu']]
     .concat(s!=='misir'?[['durum','Durum'],['yer',"Mısır'da yer"],['merkez','Türkiye merkezi'],['kaynak','Kaynak'],['not','Not'],['kontrol','Kontrol']]:[['not','Not']]);
   const tek=v=>String(v??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/\s*[\r\n]+\s*/g,' / ').trim().slice(0,32000);
-  const satir=l.map(f=>A.map(a=>tek(['sektor','sehir','durum'].includes(a[0])?TV(f[a[0]]):f[a[0]])));
+  const satir=l.map(f=>A.map(a=>tek(['sektor','sehir','durum'].includes(a[0])?TV(f[a[0]]):a[0]==='mail'?f.mailm||f.mail:f[a[0]])));
   const dolu=A.map((a,i)=>i).filter(i=>satir.some(r=>r[i]));
   const EN={ad:32,alt:30,yetkili:34,mail:36,tel:26,sektor:26,sehir:20,adres:55,web:34,urun:70,musteriler:40,merkez:55,kaynak:30,not:40,gorusmeNotu:40};
   const x=v=>v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1409,7 +1422,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='ara'){if(!!e.target.value.trim()!==aramada)ciz();else liste();}
-  else if(['f_ad','f_mailm','f_tel'].includes(e.target.id))kontrol();
+  else if(['f_ad','f_mailm','f_tel'].includes(e.target.id.replace(/_\d$/,'')))kontrol();
 });
 // pencere acilirken ekrani kapla (Edge zaten aciksa --start-maximized uygulanmiyor)
 
