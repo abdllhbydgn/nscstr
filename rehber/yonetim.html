@@ -1636,7 +1636,7 @@ $('#logo2').onclick=$('nav h1').onclick=()=>{$('nav button[data-s=panel]').click
   taraAc=()=>{};
   taraBaslat=async()=>{
     const b=$('#tara');b.disabled=true;
-    try{await sdk();ana=await anaOku()||ana;deg=await degOku();pub=await acikOku()||pub;tazele();bildir(T('Liste yenilendi.'));uyeyeGonder(false);}
+    try{await sdk();ana=await anaOku()||ana;deg=await degOku();pub=await acikOku()||pub;tazele();logoIs=logoYukle();bildir(T('Liste yenilendi.'));uyeyeGonder(false);}
     catch(e){bildir(T('Bağlanılamadı. İnterneti kontrol edin.'),true);}
     b.disabled=false;
   };
