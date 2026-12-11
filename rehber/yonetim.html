@@ -1712,10 +1712,11 @@ const M={
  ozAc:['Özellikleri aç','Unlock features','فتح الميزات'],ozKapat:['Özellikleri kapat','Lock features','قفل الميزات'],ozAcik:['Özellikler açık','Unlocked','الميزات مفعلة'],
  ozSor:['Ödemeyi aldınız mı? Bu üye listeyi indirebilecek.','Have you received the payment? This member will be able to download the list.','هل استلمت المبلغ؟ سيتمكن هذا العضو من تنزيل القائمة.'],
  istedi:['Açma istedi','Asked to unlock','طلب الفتح'],ozRed:['İsteği reddet','Reject request','رفض الطلب'],
+ odeme:['Ödeme yapan','Paid','دفعوا'],odemeBilgi:['Alınan tutar ve para birimi (örn. 50 USD):','Amount received and currency (e.g. 50 USD):','المبلغ المستلم والعملة (مثال: 50 USD):'],odemeGir:['Ödeme bilgisi gir','Enter payment info','إدخال بيانات الدفع'],odemeYok:['ödeme bilgisi girilmemiş','no payment info','لا توجد بيانات دفع'],
  emin:['Bu üyelik kaydı silinsin mi?','Delete this membership record?','هل تريد حذف سجل العضوية هذا؟'],toplam:['Toplam','Total','الإجمالي'],yeni:['yeni','new','جديد'],oldu:['Yapılamadı: yetki yok.','Failed: no permission.','فشل: لا توجد صلاحية.']
 };
 const m=k=>M[k][DIL==='en'?1:DIL==='ar'?2:0];
-let db=null,liste=[],durum='',anahtar=null,birak=null,dugme=null,pencere=null;
+let suz='all',db=null,liste=[],durum='',anahtar=null,birak=null,dugme=null,pencere=null;
 const css=document.createElement('style');css.textContent=`
 #ul{position:fixed;inset:0;z-index:100000;background:rgba(12,47,56,.55);display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto}
 #ul .k{background:#fff;color:#0d2b33;border-radius:16px;width:100%;max-width:720px;padding:20px}
@@ -1728,16 +1729,20 @@ const css=document.createElement('style');css.textContent=`
 .ul-n.k{background:#e30a17;color:#fff}
 #ul .oz{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}#ul .oz span{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:700;background:#0c2f38;color:#fff}
 #ul .oz b{display:inline-block;min-width:22px;padding:0 7px;border-radius:20px;background:#fff;color:#0c2f38;font:800 14px/22px 'Segoe UI';text-align:center}
-#ul .oz .p{background:#c25e00}#ul .oz .a{background:#15803d}#ul .oz .c{background:#b42318}`;
+#ul .oz button{border:0;border-radius:20px;padding:4px 12px;font-size:13px;color:#fff;background:#0c2f38;display:inline-flex;align-items:center;gap:6px;cursor:pointer;opacity:.78;font-weight:700}#ul .oz button.on{opacity:1;box-shadow:0 0 0 3px #ffb266}#ul .oz .g{background:#a16207}#ul .pay{display:inline-block;margin-top:2px;font-size:12.5px;font-weight:700;color:#a16207}#ul .p{background:#c25e00}#ul .oz .p{background:#c25e00}#ul .oz .a{background:#15803d}#ul .oz .c{background:#b42318}`;
 document.head.appendChild(css);
 // onay bekleyen basvurular + ozellik acma istekleri
+const odedi=x=>x.status==='approved'&&!!x.ozellik;
+const suzOk=x=>suz==='all'||(suz==='paid'?odedi(x):x.status===suz);
+const tarihYaz=t=>{const p=String(t||'').slice(0,10).split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:'';};
+const odemeSatir=x=>odedi(x)?`<br><span class="pay">💰 ${x.odeme&&(x.odeme.tarih||x.odeme.tutar)?esc([tarihYaz(x.odeme.tarih),x.odeme.tutar].filter(Boolean).join(' · ')):m('odemeYok')}</span>`:'';
 const isteyen=x=>x.status==='approved'&&!!x.istek&&!x.ozellik;
 const etiket=()=>{if(dugme){const n=liste.filter(x=>x.status==='pending'||isteyen(x)).length;dugme.innerHTML='👥 '+m('uyeler')+'<span class=\"ul-n\">'+liste.length+'</span>'+(n?'<span class=\"ul-n k\">'+n+' '+m('yeni')+'</span>':'');dugme.classList.toggle('y',!!n);}};
 function ciz2(){
   etiket();if(!pencere)return;
   const ad={pending:m('bekliyor'),approved:m('onayli'),disabled:m('kapali')},sira={pending:0,approved:1,disabled:2};
-  pencere.innerHTML=`<div class="k"><h2>${m('uyeler')}</h2><div class="oz"><span>${m('toplam')} <b>${liste.length}</b></span><span class="p">${m('bekliyor')} <b>${liste.filter(x=>x.status==='pending').length}</b></span><span class="a">${m('onayli')} <b>${liste.filter(x=>x.status==='approved').length}</b></span><span class="c">${m('kapali')} <b>${liste.filter(x=>x.status==='disabled').length}</b></span></div>${durum==='kurulum'?`<div class="an">${m('kurulum')}</div>`:`<div class="an"><span>${anahtar?m('anahtarVar'):m('anahtarYok')}</span><label><button type="button" data-ul="sec" class="${anahtar?'':'o'}">${m('sec')}</button><input type="file" id="ul_dosya" accept=".txt" hidden></label></div>`
-  +(liste.length?[...liste].sort((a,b)=>(isteyen(a)?-1:sira[a.status])-(isteyen(b)?-1:sira[b.status])).map(x=>`<div class="s"><div><b>${esc(x.ad||'—')}</b><span class="r ${x.status}">${ad[x.status]||''}</span>${x.status==='approved'&&x.ozellik?`<span class="r approved">${m('ozAcik')}</span>`:''}${isteyen(x)?`<span class="r">${m('istedi')}</span>`:''}<br>${esc(kisaUnvan(x.firma))}${x.firma?' · ':''}<span dir="ltr">${esc(x.tel||'')}</span><br><span dir="ltr">${esc(x.email||'')}</span></div><div>${x.status==='approved'?`<button type="button" ${x.ozellik?'':'class="o"'} data-ul="${x.ozellik?'oz0':'oz1'}" data-id="${esc(x.id)}">${m(x.ozellik?'ozKapat':'ozAc')}</button> ${isteyen(x)?`<button type="button" data-ul="ozRed" data-id="${esc(x.id)}">${m('ozRed')}</button> `:''}<button type="button" data-ul="kapat" data-id="${esc(x.id)}">${m('kapat')}</button>`:`<button type="button" class="o" data-ul="onayla" data-id="${esc(x.id)}">${m('onayla')}</button>`}${x.status==='pending'?` <button type="button" data-ul="kapat" data-id="${esc(x.id)}">${m('reddet')}</button>`:x.status==='disabled'?` <button type="button" data-ul="sil" data-id="${esc(x.id)}">${m('sil')}</button>`:''}</div></div>`).join(''):`<p>${m('yok')}</p>`)}<p style="text-align:end"><button type="button" data-ul="cik">${m('cik')}</button></p></div>`;
+  pencere.innerHTML=`<div class="k"><h2>${m('uyeler')}</h2><div class="oz"><button type="button" data-ul="f_all" class="${suz==='all'?'on':''}">${m('toplam')} <b>${liste.length}</b></button><button type="button" data-ul="f_pending" class="p ${suz==='pending'?'on':''}">${m('bekliyor')} <b>${liste.filter(x=>x.status==='pending').length}</b></button><button type="button" data-ul="f_approved" class="a ${suz==='approved'?'on':''}">${m('onayli')} <b>${liste.filter(x=>x.status==='approved').length}</b></button><button type="button" data-ul="f_paid" class="g ${suz==='paid'?'on':''}">💰 ${m('odeme')} <b>${liste.filter(odedi).length}</b></button><button type="button" data-ul="f_disabled" class="c ${suz==='disabled'?'on':''}">${m('kapali')} <b>${liste.filter(x=>x.status==='disabled').length}</b></button></div>${durum==='kurulum'?`<div class="an">${m('kurulum')}</div>`:`<div class="an"><span>${anahtar?m('anahtarVar'):m('anahtarYok')}</span><label><button type="button" data-ul="sec" class="${anahtar?'':'o'}">${m('sec')}</button><input type="file" id="ul_dosya" accept=".txt" hidden></label></div>`
+  +(liste.length?[...liste].filter(suzOk).sort((a,b)=>(isteyen(a)?-1:sira[a.status])-(isteyen(b)?-1:sira[b.status])).map(x=>`<div class="s"><div><b>${esc(x.ad||'—')}</b><span class="r ${x.status}">${ad[x.status]||''}</span>${x.status==='approved'&&x.ozellik?`<span class="r approved">${m('ozAcik')}</span>`:''}${isteyen(x)?`<span class="r">${m('istedi')}</span>`:''}<br>${esc(kisaUnvan(x.firma))}${x.firma?' · ':''}<span dir="ltr">${esc(x.tel||'')}</span><br><span dir="ltr">${esc(x.email||'')}</span>${odemeSatir(x)}</div><div>${x.status==='approved'?`<button type="button" ${x.ozellik?'':'class="o"'} data-ul="${x.ozellik?'oz0':'oz1'}" data-id="${esc(x.id)}">${m(x.ozellik?'ozKapat':'ozAc')}</button> ${odedi(x)?`<button type="button" data-ul="odemeGir" data-id="${esc(x.id)}">${m('odemeGir')}</button> `:''}${isteyen(x)?`<button type="button" data-ul="ozRed" data-id="${esc(x.id)}">${m('ozRed')}</button> `:''}<button type="button" data-ul="kapat" data-id="${esc(x.id)}">${m('kapat')}</button>`:`<button type="button" class="o" data-ul="onayla" data-id="${esc(x.id)}">${m('onayla')}</button>`}${x.status==='pending'?` <button type="button" data-ul="kapat" data-id="${esc(x.id)}">${m('reddet')}</button>`:x.status==='disabled'?` <button type="button" data-ul="sil" data-id="${esc(x.id)}">${m('sil')}</button>`:''}</div></div>`).join(''):`<p>${m('yok')}</p>`)}<p style="text-align:end"><button type="button" data-ul="cik">${m('cik')}</button></p></div>`;
 }
 async function anahtarBak(){try{const s=await db.collection('fr_config').doc('anahtar').get();anahtar=s.exists?s.data().k:null;}catch(e){anahtar=null;}ciz2();}
 function ac(){pencere=document.createElement('div');pencere.id='ul';document.body.appendChild(pencere);ciz2();anahtarBak();}
@@ -1754,13 +1759,16 @@ document.addEventListener('click',async e=>{
   if(pencere&&e.target===pencere){pencere.remove();pencere=null;return;}
   const t=e.target.closest?.('[data-ul]');if(!t)return;
   e.stopPropagation();
-  const is=t.dataset.ul,ref=t.dataset.id&&db.collection('fr_users').doc(t.dataset.id);
+  const is=t.dataset.ul;
+  if(is.startsWith('f_')){suz=is.slice(2);ciz2();return;}
+  const ref=t.dataset.id&&db.collection('fr_users').doc(t.dataset.id);
   if(is==='cik'){pencere.remove();pencere=null;return;}
   if(is==='sec')return $('#ul_dosya').click();
   try{
     if(is==='onayla')await ref.update({status:'approved'});
     else if(is==='kapat')await ref.update({status:'disabled',ozellik:false,istek:false});
-    else if(is==='oz1'){if(confirm(m('ozSor')))await ref.update({ozellik:true,istek:false});}
+    else if(is==='oz1'){if(confirm(m('ozSor'))){const t0=prompt(m('odemeBilgi'),'');if(t0!==null)await ref.update({ozellik:true,istek:false,odeme:{tarih:new Date().toISOString().slice(0,10),tutar:t0.trim()}});}}
+    else if(is==='odemeGir'){const o=(liste.find(x=>x.id===t.dataset.id)||{}).odeme||{},t0=prompt(m('odemeBilgi'),o.tutar||'');if(t0!==null)await ref.update({odeme:{tarih:o.tarih||new Date().toISOString().slice(0,10),tutar:t0.trim()}});}
     else if(is==='ozRed')await ref.update({istek:false});
     else if(is==='oz0')await ref.update({ozellik:false,istek:false});
     else if(is==='sil'&&confirm(m('emin')))await ref.delete();
