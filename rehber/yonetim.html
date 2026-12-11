@@ -1039,12 +1039,25 @@ function panel(){
 /* ---------- firma kartı ---------- */
 const adres=v=>(String(v||'').match(/https?:\/\/[^\s;,"'<>()|]+/)||[''])[0];
 // web, telefon ve e-posta: kayitta tek metin durur, formda ana satir + 3 ek satir, kartta her biri ayri satir
-const COKLU={mailm:[/\s*(?:[;,\n]|\s\/\s)\s*|(?<=\.[a-z]{2,})\s+(?=\S+@)/i,'; '],tel:[/\s*(?:[;,\n]|\s\/\s|\sve\s)\s*/,' / '],web:[/\s*(?:[;,|\n]|\s\/\s)\s*|\s+(?=https?:\/\/|www\.)/i,'; ']};
-const parcala=(a,v)=>String(v||'').split(COKLU[a][0]).filter(Boolean);
+// yetkililer: her kisi ayri satir (satir sonu, ")Ad" diye yapismis yazim, parantez disinda ; / ve iki ad arasindaki tire)
+const yetkiliBol=v=>{
+  const iki=x=>x.trim().split(/\s+/).length>1,cikan=[];
+  for(const s of String(v||'').replace(/\)(?=\p{Lu})/gu,')\n').split('\n')){
+    const m=s.replace(/\((?:[^()]|\([^()]*\))*\)/g,p=>'#'.repeat(p.length));let bas=0;
+    for(const x of m.matchAll(/;|\/| [-–] /g)){
+      const sol=s.slice(bas,x.index),son=x.index+x[0].length,sag=m.slice(son).split(/[#;\/]/)[0];
+      if(x[0]===';'||(iki(sol)&&iki(sag)&&(x[0]==='/'||m.slice(son).includes('#')))){cikan.push(sol);bas=son;}
+    }
+    cikan.push(s.slice(bas));
+  }
+  return cikan.map(x=>x.trim()).filter(Boolean);
+};
+const COKLU={yetkili:[null,'\n'],mailm:[/\s*(?:[;,\n]|\s\/\s)\s*|(?<=\.[a-z]{2,})\s+(?=\S+@)/i,'; '],tel:[/\s*(?:[;,\n]|\s\/\s|\sve\s)\s*/,' / '],web:[/\s*(?:[;,|\n]|\s\/\s)\s*|\s+(?=https?:\/\/|www\.)/i,'; ']};
+const parcala=(a,v)=>a==='yetkili'?yetkiliBol(v):String(v||'').split(COKLU[a][0]).filter(Boolean);
 const EK=[1,2,3];
 const URETIM=f=>[[T('Üretim türü'),turler(f).map(T).join(DIL==='ar'?'، ':', ')],[T('İş türü'),CV(f.isturu)],[T('Ürün grubu / yaptığı iş'),urunYazi(f)],[T('Çalışan sayısı'),CV(f.calisan)],[T('Makine / hat sayısı'),CV(f.makine)],[T('Sertifikalar'),CV(f.sertifika)]];
 const IC_URETIM=f=>[[T('Çalıştığı firmalar'),musListe(f).map(T).join(', ')],[T('İlişki başlangıcı'),f.baslangic],[T('Sipariş durumu'),TV(f.siparis)],[T('Aylık toplam kapasite (adet)'),f.kapasite],[T('Bize ayrılan aylık kapasite (adet)'),f.ayrilan],[T('Teknik denetim puanı'),T(f.teknik)],[T('Sosyal denetim puanı'),T(f.sosyal)],[T('Denetim notu'),f.denetimnotu],[T('QDMS eğitimi'),TV(f.qdms)],[T('Yıkama'),TV(f.yikama)],[T('Serbest bölge'),TV(f.serbest)],[T('Metal dedektör'),TV(f.metal)],[T('Merch grubu'),f.merch],[T('Kalite çıkış planı'),f.cikis]];
-const ALAN=f=>[[T('Yetkili'),CVY(f.yetkili)],[T('E-posta'),CV(parcala('mailm',f.mailm||f.mail).join('\n'))],[T('Telefon'),CV(parcala('tel',f.tel).join('\n'))],[T('Sektör'),CV(f.sektor)],[T('Şehir'),CV(f.sehir)],[T('Adres'),CV(f.adres)],[T("Mısır'da yer"),CV(f.yer)],[T('Türkiye merkezi'),CV(f.merkez)],[T('Durum'),CV(f.durum)],[T('Web'),parcala('web',f.web).join('\n')]];
+const ALAN=f=>[[T('Yetkili'),CVY(parcala('yetkili',f.yetkili).join('\n'))],[T('E-posta'),CV(parcala('mailm',f.mailm||f.mail).join('\n'))],[T('Telefon'),CV(parcala('tel',f.tel).join('\n'))],[T('Sektör'),CV(f.sektor)],[T('Şehir'),CV(f.sehir)],[T('Adres'),CV(f.adres)],[T("Mısır'da yer"),CV(f.yer)],[T('Türkiye merkezi'),CV(f.merkez)],[T('Durum'),CV(f.durum)],[T('Web'),parcala('web',f.web).join('\n')]];
 const IC_ALAN=f=>[[T('Güven'),TV(f.guven)],[T('Kaynak'),T(f.kaynak)],[T('Not'),T(f.not)],[T('Kontrol'),T(f.kontrol)],[T('Otomatik eklenme tarihi'),f.otomatik?String(f.otomatik).split('-').reverse().join('.'):'']];
 function kart(){
   const f=secili,k=$('#kart');$('#kartortu').style.display=f?'flex':'none';if(!f)return;
@@ -1189,7 +1202,7 @@ async function logoOku(dosya){
   formLogo=c.toDataURL('image/png');logoOniz();
 }
 function cokluAlan(a,ad,c,f){
-  const p=parcala(a,f?(a==='mailm'?f.mailm||f.mail:f[a]):'');if(p.length>4)p.splice(3,p.length,p.slice(3).join(COKLU[a][1]));
+  const p=parcala(a,f?(a==='mailm'?f.mailm||f.mail:f[a]):'');if(p.length>4)p.splice(3,p.length,p.slice(3).join(a==='yetkili'?'; ':COKLU[a][1]));
   const girdi=(id,v,ek='')=>`<input id="${id}" autocomplete="off" value="${esc(v)}" ${ek}>`;
   return `<div class="${c||''}"><label>${T(ad)}${girdi('f_'+a,p[0])}</label>${EK.map(i=>`<label>${girdi('f_'+a+'_'+i,p[i],`aria-label="${esc(T(ad))} ${i+1}"`)}</label>`).join('')}</div>`;
 }
@@ -1208,7 +1221,7 @@ function formAc(f){
   if(f)kontrol();
 }
 const formKapat=()=>{$('#ortu').style.display='none';duzenlenen=null;};
-const formVeri=()=>{const g={};for(const [a] of FORM)g[a]=a==='tur'?[...document.querySelectorAll('input[name=f_tur]:checked')].map(x=>x.value).join(', ')||(duzenlenen?.tur==='-'?'-':''):COKLU[a]?[a,...EK.map(i=>a+'_'+i)].map(x=>$('#f_'+x).value.trim()).filter(Boolean).join(COKLU[a][1]):$('#f_'+a).value.trim();g.tekstil=$('#f_tekstil').checked;g.logo=formLogo;g.mail=mailler(g.mailm)[0]?(g.mailm.match(MAIL)||[''])[0]:'';return g;};
+const formVeri=()=>{const g={};for(const [a] of FORM)g[a]=a==='tur'?[...document.querySelectorAll('input[name=f_tur]:checked')].map(x=>x.value).join(', ')||(duzenlenen?.tur==='-'?'-':''):COKLU[a]?[a,...EK.map(i=>a+'_'+i)].map(x=>$('#f_'+x).value.trim()).filter(Boolean).join(COKLU[a][1]):$('#f_'+a).value.trim();g.tekstil=$('#f_tekstil').checked;g.logo=formLogo;for(const a in g){const e=duzenlenen?.[a];if(typeof e==='string'&&/\n/.test(e)&&g[a]===e.replace(/[\r\n]+/g,'').trim())g[a]=e;}g.mail=mailler(g.mailm)[0]?(g.mailm.match(MAIL)||[''])[0]:'';return g;};
 function kontrol(){
   onayVerildi=false;
   const g=formVeri();bulunan=benzerler(g,duzenlenen);
