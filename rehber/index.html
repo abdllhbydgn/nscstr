@@ -470,6 +470,17 @@ const sayilar=()=>{$('#nt').textContent=D.turk.length;$('#nm').textContent=D.mis
 let bildirimZaman;
 function bildir(m,kotu){const b=$('#bildirim');b.textContent=m;b.className=kotu?'k':'';b.style.display='block';clearTimeout(bildirimZaman);bildirimZaman=setTimeout(()=>b.style.display='none',kotu?7000:4000);}
 
+// uyelerin gorebildigi alanlar (karttaki URETIM ve ILETISIM); ic bilgi (denetim, kapasite, not, musteri, kaynak, vergi no) asla
+const ACIK_ALAN=['alt','yetkili','mail','mailm','tel','adres','yer','merkez','web','durum','urun','isturu','calisan','makine','sertifika'];
+const acikKayit=f=>{
+  const temiz=v=>/vergi\s*no/i.test(String(v||''))?'':v;
+  let s=SOZLUK[f.sehir]?f.sehir:sehirAd(f);if(/^(diğer|belirsiz)/i.test(s))s='';
+  const k=kategoriler(f),o={id:f.id,ad:String(temiz(f.ad)||'').trim(),sehir:temiz(s),sektor:k[0]===BELIRSIZ?'':k[0],K:k,G:gruplar(f),U:turler(f)};
+  for(const a of ACIK_ALAN)if(temiz(f[a]))o[a]=f[a];
+  if(f.ulke)o.ulke=temiz(f.ulke);if(logoMu(f.logo))o.logo=f.logo;
+  return o;
+};
+
 const yayinPlanla=()=>{};
 
 /* ---------- kart yazıları: parça parça 3 dil (ünvan, ürün grubu, açıklama). Satır: kaynak|tr|en|ar (boş = kaynak) ---------- */
@@ -1623,8 +1634,19 @@ async function uyeOl(){
 }
 async function coz2(dosya,k){
   const r=await fetch(dosya,{cache:'no-cache'});if(!r.ok)throw Error(dosya);
-  const u=b64coz((await r.text()).trim()),duz=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},k,u.subarray(12));
+  return coz(await r.text(),k);
+}
+async function coz(metin,k){
+  const u=b64coz(metin.trim()),duz=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},k,u.subarray(12));
   return new Response(new Blob([duz]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+}
+// yoneticinin cevrimici ekle / duzelt / sil degisiklikleri: {id:{l,f}} (f yoksa silinmis)
+function ustuneYaz(veri,ek){
+  for(const [id,e] of Object.entries(ek)){
+    let yer=null;
+    for(const l of ['turk','misir','acente']){const i=veri[l].findIndex(f=>f.id===id);if(i>=0){veri[l].splice(i,1);yer={l,i};break;}}
+    if(e.f&&veri[e.l]){if(yer&&yer.l===e.l)veri[e.l].splice(yer.i,0,e.f);else veri[e.l].unshift(e.f);}
+  }
 }
 function koru(eposta){
   document.body.classList.add('uye');
@@ -1684,9 +1706,10 @@ function ustDugme(uyeMi){
   const yaz=()=>{(c.querySelector('em')||c).textContent=m('cikis');c.title=m('cikis');if(y)y.textContent='🔒 '+m('yonetim');};
   yaz();document.addEventListener('click',e=>{if(e.target.closest?.('[data-dil]'))setTimeout(yaz);});
 }
-async function kilitAc(k64,prof){
+async function kilitAc(k64,prof,ek){
   let k,p;
   try{k=await crypto.subtle.importKey('raw',b64coz(k64),'AES-GCM',false,['decrypt']);p=await coz2('veri.sifreli',k);}catch(e){console.warn(e);return goster('kurulum');}
+  if(ek&&!ICERDE)try{ustuneYaz(p.veri,await coz(ek,k));}catch(e){console.warn(e);}
   acildi=true;
   if(ICERDE){Object.assign(SOZLUK,p.sozluk||{});coz2('logolar.sifreli',k).then(window.logoEkle).catch(()=>{});return;}
   const uyeMi=prof?.status==='approved';
@@ -1705,9 +1728,9 @@ async function dene0(){
   if(izle){izle();izle=null;}
   // portal icinde: yalniz anahtar denenir, uyelik basvurusu acilmaz
   if(ICERDE){try{const s=await db.collection('fr_config').doc('anahtar').get();if(s.exists)await kilitAc(s.data().k,null);}catch(e){}return;}
-  let prof=null,anahtar;
+  let prof=null,anahtar,ek;
   try{await u.getIdToken(true);const s=await ref.get();prof=s.exists?s.data():null;}catch(e){return goster(izinYok(e)?'kurulum':'hata');}
-  try{const s=await db.collection('fr_config').doc('anahtar').get();if(!s.exists)return goster('kurulum');anahtar=s.data().k;}
+  try{const s=await db.collection('fr_config').doc('anahtar').get();if(!s.exists)return goster('kurulum');anahtar=s.data().k;ek=s.data().ek;}
   catch(e){
     if(!izinYok(e))return goster('hata');
     if(!prof)try{await ref.set({email:u.email,ad:u.displayName||'',firma:'',tel:'',status:'pending',at:zaman()});}catch(h){return goster('kurulum');}
@@ -1715,7 +1738,7 @@ async function dene0(){
     izle=ref.onSnapshot(s=>{const d=s.data();if(d?.status==='approved')dene();else if(d)goster(d.status==='disabled'?'kapali':'bekle');},()=>{});
     return;
   }
-  await kilitAc(anahtar,prof);
+  await kilitAc(anahtar,prof,ek);
   // uyeligi kapatilan kisinin acik sayfasi da kapanir
   if(prof?.status==='approved'&&!ICERDE)izle=ref.onSnapshot(s=>{const d=s.data();if(d?.status!=='approved'||!!d.ozellik!==acik)return location.reload();istekVar=!!d.istek;},()=>{});
 }
