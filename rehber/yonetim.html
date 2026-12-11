@@ -854,7 +854,7 @@ const CVY=v=>CV(v,true);
 /* ---------- liste ---------- */
 // uretim turu: konfeksiyon (dikilen urun) ile kumas ureticisi ayri tutulur; f.tur doluysa o gecerli, bos ise ad/urun/is turunden tahmin edilir
 const KONF=['Dokuma konfeksiyon','Örme konfeksiyon','Konfeksiyon (türü belirsiz)'],KMS=['Dokuma kumaş üreticisi','Örme kumaş üreticisi','Kumaş üreticisi (türü belirsiz)'];
-function turler(f){
+function turler(f){if(f.U)return f.U;
   if(f.tur)return KONF.concat(KMS).filter(x=>String(f.tur).includes(x));
   if(!kategoriler(f).includes(TEKSTIL))return[];
   const m=kucuk([f.ad,f.urun,f.sektor,f.isturu].join(' ')).replace(/tekstil \/ hazir giyim/g,'').replace(/ready[ -]?made/g,'readymade').replace(/t[ -]?shirts?/g,'tisort'),r=[];
@@ -873,11 +873,11 @@ const SEKTORLER=[[TEKSTIL,/tekstil|textile|giyim|denim|çorap|iplik|ipliğ|kuma�
 ['Savunma ve bilişim',/savunma|yazilim|bilişim/],['Otomotiv ve makine',/otomotiv|makine|römork|pompa|otobüs/],['Lojistik ve ulaşım',/lojistik|denizcilik|havayolu|liman|konteyner|ro-ro/],
 ['Perakende',/perakende|mağaza/],['Ev eşyası',/beyaz eşya|ev alet|ev eşyasi|sofra eşyasi|evye|glassware/],['Otel ve restoran',/otel|turizm|restoran|kafe/],
 ['Kimya, ilaç ve hijyen',/kimya|ilaç|hijyen|kozmetik|sabun|pigment/],['Plastik ve ambalaj',/plastik|ambalaj|karton/],['Kurum ve dernek',/kurum|dernek/]];
-const kategoriler=f=>{const m=kucuk(f.sektor||f.urun?[f.sektor,f.urun].join(' '):f.ad),k=SEKTORLER.filter(r=>r[1].test(m)).map(r=>r[0]);
+const kategoriler=f=>{if(f.K)return f.K;const m=kucuk(f.sektor||f.urun?[f.sektor,f.urun].join(' '):f.ad),k=SEKTORLER.filter(r=>r[1].test(m)).map(r=>r[0]);
   if((f.tekstil||f.iliski||f.isturu)&&!k.includes(TEKSTIL))k.unshift(TEKSTIL);return k.length?k:[f.sektor?'Diğer':BELIRSIZ];};
 const BILINMEYEN='Türü bilinmeyen tekstil';
 const BOLUM=[['KONFEKSİYON',KONF],['KUMAŞ ÜRETİCİSİ',KMS],['DİĞER İŞ KOLLARI',GRUPLAR.map(g=>g[0]).concat(BILINMEYEN)]];
-const gruplar=f=>{if(!kategoriler(f).includes(TEKSTIL))return[];const m=kucuk([f.urun,f.sektor,f.ad,f.isturu].join(' ')).replace(/tekstil \/ hazir giyim/g,''),r=turler(f).concat(GRUPLAR.filter(g=>g[1].test(m)).map(g=>g[0]));return r.length||f.tur==='-'?r:[BILINMEYEN];};
+const gruplar=f=>{if(f.G)return f.G;if(!kategoriler(f).includes(TEKSTIL))return[];const m=kucuk([f.urun,f.sektor,f.ad,f.isturu].join(' ')).replace(/tekstil \/ hazir giyim/g,''),r=turler(f).concat(GRUPLAR.filter(g=>g[1].test(m)).map(g=>g[0]));return r.length||f.tur==='-'?r:[BILINMEYEN];};
 const grupta=(f,g)=>kategoriler(f).includes(g)||gruplar(f).includes(g);
 // menu ve acilir kutu ayni listeyi kullanir: [ad, sayi, alt mi]
 function sektorListesi(l){
@@ -975,7 +975,7 @@ function ciz(){
 function liste(){
   const q=kucuk($('#ara').value).split(/\s+/).filter(Boolean),uyar=(m,w)=>m.includes(w)||m.includes(sade(w));
   aramada=q.length>0;
-  gorunen=aramada?veri('tumu').filter(f=>{const ad=kucuk(f.ad)+' '+sade(f.ad);return q.every(w=>uyar(ad,w));}):veri(sayfa).filter(f=>[...acik].every(k=>FILTRE[k][1](f))&&(!sehirF||kucuk(sehirAd(f))===kucuk(sehirF))&&(!grupF||grupta(f,grupF))&&(!musF||calisir(f,musF)));
+  gorunen=aramada?veri('tumu').filter(f=>{const t=f.ad+' '+(f.alt||''),ad=kucuk(t)+' '+sade(t);return q.every(w=>uyar(ad,w));}):veri(sayfa).filter(f=>[...acik].every(k=>FILTRE[k][1](f))&&(!sehirF||kucuk(sehirAd(f))===kucuk(sehirF))&&(!grupF||grupta(f,grupF))&&(!musF||calisir(f,musF)));
   if(siraF==='ad')gorunen.sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
   if(siraF==='kapasite')gorunen.sort((a,b)=>kapasiteSayi(b)-kapasiteSayi(a));
   $('#say').textContent=gorunen.length+' '+T('firma');
@@ -1506,8 +1506,11 @@ $('#logo2').onclick=$('nav h1').onclick=()=>{$('nav button[data-s=panel]').click
 
   const birlestir=()=>{
     const v=JSON.parse(JSON.stringify(ana));for(const l of LISTELER)v[l]=v[l]||[];
-    if(pub){const bilinen=new Set([...LISTELER.flatMap(l=>v[l]),...(v.arsiv||[])].map(f=>f.id));
-      for(const l of LISTELER)for(const f of pub[l]||[])if(!bilinen.has(f.id)){const t={...f,tekstil:l!=='acente'&&/tekstil/i.test(f.sektor||'')};delete t.K;delete t.G;delete t.U;v[l].push(t);}}
+    // TEK LISTE: yonetici de uyelerin gordugu listeyi gorur; buluttaki eski kopyadan yalniz ic bilgiler (not, kapasite...) eklenir
+    if(pub){const eski=new Map(LISTELER.flatMap(l=>v[l]).map(f=>[f.id,f]));
+      for(const l of LISTELER)v[l]=(pub[l]||[]).map(p=>{const e=eski.get(p.id);
+        if(!e)return{...p,tekstil:l!=='acente'&&/tekstil/i.test(p.sektor||'')};
+        const o={...e};for(const a of ['ad',...ACIK_ALAN,'ulke'])if(p[a])o[a]=p[a];else delete o[a];if(p.logo)o.logo=p.logo;o.sehir=p.sehir||'';o.K=p.K;o.G=p.G;o.U=p.U;return o;});}
     for(const [id,e] of Object.entries(deg)){let yer=null;for(const l of LISTELER){const i=v[l].findIndex(f=>f.id===id);if(i>=0){yer={l,i};break;}}
       const f=e.del?null:JSON.parse(e.f);
       if(yer&&f&&yer.l===e.l)v[yer.l][yer.i]=f;else{if(yer)v[yer.l].splice(yer.i,1);if(f&&v[e.l])v[e.l].unshift(f);}}
@@ -1596,6 +1599,7 @@ $('#logo2').onclick=$('nav h1').onclick=()=>{$('nav button[data-s=panel]').click
     const es=o=>new Map(LISTELER.flatMap(l=>o[l].map(f=>[f.id,{l,f}]))),a=es(D),b=es(yeni),d=[];
     for(const [id,x] of b){const e=a.get(id);if(!e||e.f!==x.f)d.push({id,l:x.l,f:x.f,sil:false});}
     for(const [id,x] of a)if(!b.has(id))d.push({id,l:x.l,f:x.f,sil:true});
+    for(const x of d){delete x.f.K;delete x.f.G;delete x.f.U;} // degisen kayitta bolum bilgisi yeniden hesaplanir
     try{await yaz(d);}catch(e){throw new Error(T('Kaydedilemedi.')+' ('+(e.code||e.message)+')');}
     D=hazirla(yeni);sayilar();cubukCiz();
   };

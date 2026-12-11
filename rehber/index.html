@@ -982,7 +982,7 @@ function ciz(){
 function liste(){
   const q=kucuk($('#ara').value).split(/\s+/).filter(Boolean),uyar=(m,w)=>m.includes(w)||m.includes(sade(w));
   aramada=q.length>0;
-  gorunen=aramada?veri('tumu').filter(f=>{const ad=kucuk(f.ad)+' '+sade(f.ad);return q.every(w=>uyar(ad,w));}):veri(sayfa).filter(f=>[...acik].every(k=>FILTRE[k][1](f))&&(!sehirF||kucuk(sehirAd(f))===kucuk(sehirF))&&(!grupF||grupta(f,grupF))&&(!musF||calisir(f,musF)));
+  gorunen=aramada?veri('tumu').filter(f=>{const t=f.ad+' '+(f.alt||''),ad=kucuk(t)+' '+sade(t);return q.every(w=>uyar(ad,w));}):veri(sayfa).filter(f=>[...acik].every(k=>FILTRE[k][1](f))&&(!sehirF||kucuk(sehirAd(f))===kucuk(sehirF))&&(!grupF||grupta(f,grupF))&&(!musF||calisir(f,musF)));
   if(siraF==='ad')gorunen.sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
   if(siraF==='kapasite')gorunen.sort((a,b)=>kapasiteSayi(b)-kapasiteSayi(a));
   $('#say').textContent=gorunen.length+' '+T('firma');
