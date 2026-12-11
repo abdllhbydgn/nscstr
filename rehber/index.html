@@ -1432,7 +1432,7 @@ for(const k of Object.keys(FILTRE))if(!['tekstil','faal','mail','tel','yetkili']
 let LOGOLAR={};
 const logoKoy=o=>{for(const l of ['turk','misir','acente'])for(const f of o[l]||[])if(f.logo===undefined&&LOGOLAR[f.id])f.logo=LOGOLAR[f.id];};
 logo.addEventListener('load',()=>$('#yuk')?.remove());
-window.SAYI={"toplam":1207,"turk":194,"misir":1013};
+window.SAYI={"toplam":1208,"turk":195,"misir":1013};
 window.rehberAc=p=>{Object.assign(SOZLUK,p.sozluk);Object.assign(ACIK,p.veri);$('#yuk')?.remove();statik();if(!window.TAM){D=hazirla(ACIK);sayilar();yereGit();}};
 window.logoEkle=j=>{LOGOLAR=j;logoKoy(ACIK);if(D){logoKoy(D);if(sayfa!=='panel'||aramada)ciz();}};
 // yönetici görünümü: veri yalnız portaldan (yönetici girişiyle okunur) gelir; bu sayfada iç bilgi bulunmaz
