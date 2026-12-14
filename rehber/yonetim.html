@@ -210,6 +210,8 @@ body:has(#ortu[style*="flex"]) #yukari{display:none!important}
 #altbant.dar svg{width:24px;height:24px;flex:none}#altbant.dar .marka img{height:22px;max-width:100%;object-fit:contain;margin:1px 0}#altbant.dar .harf.arp .ayn{width:28px;height:28px;margin:-4px 0 0}
 #altbant.dar small{position:static;transform:none;display:block;width:100%;margin-top:6px;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:8px;line-height:11px;letter-spacing:0}
 #altbant.dar .harf.arp small b{font-size:9px;line-height:11px}#altbant.dar .harf.arp small em{font-size:7px;line-height:9px;letter-spacing:0}
+#altbant .marka svg.nqp{width:38px;height:35px;margin:-2px 0 -1px}
+#altbant.dar .marka svg.nqp{width:33px;height:30px;margin:-4px 0 -2px}
 .marka{display:flex}
 .marka img{height:32px;width:auto}
 .marka small{font-size:8px;font-weight:700;letter-spacing:1.5px;line-height:1.6;color:#d6e9ed}
@@ -1008,7 +1010,7 @@ function altBant(){
     +a('https://abdllhbydgn.github.io/arapca/#/fabrika',T('Arapça öğren'),`<span class="harf arp"><i class="ayn"></i><small><b>${T('Arapça Öğren')}</b></small></span>`)
     +a('https://abdllhbydgn.github.io/nscstr/rehber/',T('FİRMA REHBERİ'),`<span class="harf rehber"><svg viewBox="7 2 28 34" aria-hidden="true"><path fill="#ff3b30" fill-rule="evenodd" d="M7 2h15c7.5 0 12 4.2 12 10.4 0 4.8-2.7 8.1-7 9.5L35 36h-9.2l-6.9-12.4H15V36H7zM15 9v8h6.2c3.1 0 5-1.5 5-4s-1.9-4-5-4z"/></svg><small>${T('FİRMA REHBERİ')}</small></span>`)
     +a('https://www.nscstr.com/','NSCS',`<span class="marka"><img src="${$('#logo2').toDataURL()}" alt="NSCS"><small>${T('TEXTILE CONSULTING')}</small></span>`)
-    +a('https://abdllhbydgn.github.io/nscsportal/','NSCS Portal',`<span class="marka"><img src="${siyahLogo()}" alt="NSCS"><small>${T('QUALITY PORTAL')}</small></span>`)
+    +a('https://abdllhbydgn.github.io/nscsportal/','NSCS Portal',`<span class="marka"><svg class="nqp" viewBox="-92 -100 200 184" aria-hidden="true"><rect x="-86" y="-78" width="172" height="156" rx="40" fill="#FF7F00"/><text x="0" y="28" font-size="60" font-weight="900" text-anchor="middle" font-family="Segoe UI Black, Segoe UI, Arial" textLength="138" lengthAdjust="spacingAndGlyphs"><tspan fill="#000000">N</tspan><tspan fill="#ffffff">QP</tspan></text><circle cx="76" cy="-69" r="26" fill="#1E2A3D" stroke="#ffffff" stroke-width="5"/><path d="M64 -68 L73 -59 L89 -78" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><small>${T('QUALITY PORTAL')}</small></span>`)
     +'</div></footer>';
 }
 function panel(){
