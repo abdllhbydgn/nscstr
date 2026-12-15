@@ -1517,7 +1517,7 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
 
 // ---- yönetim sayfası (yonetim.html): masaüstü programının tamamı. Veri yalnız yönetici girişiyle buluttan gelir. ----
 (()=>{
-  Object.assign(SOZLUK,{'E-posta adresi':['E-mail address','البريد الإلكتروني'],'Şifre':['Password','كلمة المرور'],'Çıkış':['Sign out','خروج'],'Yenile':['Refresh','تحديث'],'Liste yenilendi.':['List refreshed.','تم تحديث القائمة.'],'Silinenler':['Deleted','المحذوفات'],'Geri al':['Restore','استرجاع'],'Dosya yükle':['Upload file','رفع ملف'],'Kapat':['Close','إغلاق'],'Ziyaretçi sayfası':['Visitor page','صفحة الزوار'],
+  Object.assign(SOZLUK,{'E-posta adresi':['E-mail address','البريد الإلكتروني'],'Şifre':['Password','كلمة المرور'],'Çıkış':['Sign out','خروج'],'Yenile':['Refresh','تحديث'],'Arşivi güncelle':['Update archive','تحديث الأرشيف'],'Liste yenilendi.':['List refreshed.','تم تحديث القائمة.'],'Silinenler':['Deleted','المحذوفات'],'Geri al':['Restore','استرجاع'],'Dosya yükle':['Upload file','رفع ملف'],'Kapat':['Close','إغلاق'],'Ziyaretçi sayfası':['Visitor page','صفحة الزوار'],
     'E-posta ve şifrenizi yazın.':['Enter your e-mail and password.','اكتب البريد وكلمة المرور.'],'E-posta veya şifre yanlış.':['Wrong e-mail or password.','البريد أو كلمة المرور غير صحيحة.'],'Bu hesap yönetici değil.':['This account is not the admin.','هذا الحساب ليس حساب المدير.'],'Bağlanılamadı. İnterneti kontrol edin.':['Could not connect. Check the internet.','تعذر الاتصال. تحقق من الإنترنت.'],
     'İlk kullanım: “Dosya yükle” ile portal-rehberi.json dosyasını bir kez yükleyin.':['First use: upload the portal-rehberi.json file once with “Upload file”.','أول استخدام: ارفع ملف portal-rehberi.json مرة واحدة من «رفع ملف».'],
     'Silinen firma yok.':['No deleted companies.','لا توجد شركات محذوفة.'],'Bu dosya Firma Rehberi dosyası değil.':['This is not a Company Directory file.','هذا ليس ملف دليل الشركات.'],'Yükleniyor…':['Loading…','جارٍ التحميل…'],'Kaydedilemedi.':['Could not save.','تعذر الحفظ.'],
@@ -1673,7 +1673,7 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
   };
 
   /* yenile (eski "tara" düğmesinin yerinde) */
-  taraDugme=()=>{$('#tara').textContent='⟳ '+T('Yenile');};
+  taraDugme=()=>{$('#tara').textContent='⟳ '+T('Arşivi güncelle');};
   taraAc=()=>{};
   taraBaslat=async()=>{
     const b=$('#tara');b.disabled=true;
