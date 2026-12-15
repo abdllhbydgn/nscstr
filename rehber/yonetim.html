@@ -1673,31 +1673,74 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
   };
 
   /* yenile (eski "tara" düğmesinin yerinde) */
-  taraDugme=()=>{$('#tara').textContent='⟳ '+T('Arşivi güncelle');};
+  taraDugme=()=>{$('#tara').textContent='⟳ '+T(taraIs?'Taranıyor…':'Arşivi güncelle');if(!taraDevam)setTimeout(()=>{try{taraDevamEt();}catch(e){}},1500);};
   taraAc=()=>{};
-  Object.assign(SOZLUK,{'Taranıyor…':['Searching…','جارٍ البحث…'],'İnternette yeni firma aranıyor; en çok 15 dakika sürer, sayfayı kapatmayın.':['Searching the internet for new companies; takes up to 15 minutes, keep this page open.','يجري البحث عن شركات جديدة على الإنترنت؛ قد يستغرق حتى 15 دقيقة، أبقِ الصفحة مفتوحة.'],'Tarama programı kapalı; yalnız liste yenilendi. Aramak için bilgisayarda "Rehber-tarama-hizmeti" dosyasını açın.':['The scan program is off; only the list was refreshed. To search, open "Rehber-tarama-hizmeti" on your computer.','برنامج البحث متوقف؛ تم تحديث القائمة فقط. للبحث افتح "Rehber-tarama-hizmeti" على جهازك.'],'Tarama bitti.':['Search finished.','انتهى البحث.'],'Tarama tamamlanamadı.':['The search could not be completed.','تعذر إكمال البحث.'],'Yeni bilgiler sayfaya birkaç dakika içinde yansır; gelmezse biraz sonra tekrar basın.':['New data reaches the page within a few minutes; if it does not appear, press again shortly.','تصل البيانات الجديدة إلى الصفحة خلال دقائق؛ إن لم تظهر اضغط مرة أخرى بعد قليل.']});
-  /* tarama: bu bilgisayardaki küçük tarama programı (tarama-hizmeti.js) çağrılır; yalnız 127.0.0.1, yalnız bu sayfadan */
+  Object.assign(SOZLUK,{'Taranıyor…':['Searching…','جارٍ البحث…'],
+    'İnternette yeni firma aranıyor; en çok 15 dakika sürer. Sayfayı yenileseniz de arama sürer.':['Searching the internet for new companies; takes up to 15 minutes. The search continues even if you reload the page.','يجري البحث عن شركات جديدة على الإنترنت؛ قد يستغرق حتى 15 دقيقة. يستمر البحث حتى لو أعدت تحميل الصفحة.'],
+    'Tarama programı kapalı; yalnız liste yenilendi. Aramak için bilgisayarda "Rehber-tarama-hizmeti" dosyasını açın.':['The scan program is off; only the list was refreshed. To search, open "Rehber-tarama-hizmeti" on your computer.','برنامج البحث متوقف؛ تم تحديث القائمة فقط. للبحث افتح "Rehber-tarama-hizmeti" على جهازك.'],
+    'Tarama tamamlanamadı.':['The search could not be completed.','تعذر إكمال البحث.'],
+    'Yeni firma bulunamadı; yayınlanacak bir şey yok.':['No new companies found; nothing to publish.','لم يتم العثور على شركات جديدة؛ لا شيء للنشر.'],
+    'Bulunan yeni firmalar':['New companies found','الشركات الجديدة التي تم العثور عليها'],
+    'firma bulundu. Yayınla deyince rehberde herkese görünür.':['companies found. They become visible to everyone in the directory once you publish.','شركة تم العثور عليها. تظهر للجميع في الدليل بعد النشر.'],
+    'firmanın boş bilgisi (telefon, e-posta, adres, web) tamamlanacak.':['companies will get their empty details (phone, e-mail, address, web) filled in.','شركات سيتم استكمال بياناتها الفارغة (هاتف، بريد، عنوان، موقع).'],
+    'Yayınla':['Publish','نشر'],'Şimdi değil':['Not now','ليس الآن'],'Yayınlanıyor…':['Publishing…','جارٍ النشر…'],
+    'Yayınlandı. Üyeler birkaç dakika içinde yeni firmaları görür.':['Published. Members will see the new companies within a few minutes.','تم النشر. سيرى الأعضاء الشركات الجديدة خلال دقائق.'],
+    'Yayınlanamadı. Yayın kapalı olabilir.':['Could not publish. Publishing may be turned off.','تعذر النشر. قد يكون النشر متوقفاً.']});
+  /* tarama: bu bilgisayardaki küçük tarama programı (tarama-hizmeti.js) çağrılır; yalnız 127.0.0.1, yalnız bu sayfadan.
+     Arama yayınlamaz; bulunanlar ekranda gösterilir, "Yayınla" deyince herkese yayınlanır. Sayfa yenilense de iş hizmette sürer. */
   const HIZMET='http://127.0.0.1:47831',hz=(y,m)=>fetch(HIZMET+y,{method:m||'GET',cache:'no-store'}).then(r=>r.json());
   const yenileOku=async()=>{await sdk();ana=await anaOku()||ana;deg=await degOku();pub=await acikOku()||pub;tazele();logoIs=logoYukle();uyeyeGonder(false);};
-  let taraIs=false;
+  const uyu=k=>new Promise(r=>setTimeout(r,k));
+  const bitisBekle=async()=>{for(let i=0;i<400;i++){let x=null;try{x=await hz('/durum');}catch(e){}if(x&&!x.calisiyor)return x;await uyu(6000);}return null;};
+  const LISTE_AD={turk:'Türk',misir:'Mısır',acente:'Acente'};
+  const bulunanGoster=b=>{
+    const y=(b&&b.yeni)||[],g=(b&&b.guncellenen)||[];
+    if(!y.length&&!g.length){bildir(T('Yeni firma bulunamadı; yayınlanacak bir şey yok.'));return;}
+    const ic=(y.length?`<p style="margin:6px 0"><b>${y.length}</b> ${esc(T('firma bulundu. Yayınla deyince rehberde herkese görünür.'))}</p>`+y.slice(0,40).map(f=>`<p style="margin:2px 0;text-align:start">• <b>${esc(f.ad)}</b>${f.sehir?' · '+esc(f.sehir):''} · ${esc(T(LISTE_AD[f.liste]||''))}</p>`).join('')+(y.length>40?`<p>…</p>`:''):'')
+      +(g.length?`<p style="margin:8px 0"><b>${g.length}</b> ${esc(T('firmanın boş bilgisi (telefon, e-posta, adres, web) tamamlanacak.'))}</p>`:'')
+      +`<button class="is" id="tara_yayin"><b>${esc(T('Yayınla'))}</b></button><button class="is" data-muskapat="1">${esc(T('Şimdi değil'))}</button>`;
+    taraKutu(T('Bulunan yeni firmalar'),'',ic);
+    const yb=document.getElementById('tara_yayin');
+    if(yb)yb.onclick=async()=>{
+      yb.disabled=true;yb.textContent=T('Yayınlanıyor…');
+      try{
+        const r=await hz('/yayinla','POST');
+        if(!r.basladi&&!r.calisiyor)throw new Error('yayin');
+        const x=await bitisBekle();
+        musKutu.style.display='none';
+        const ok=x&&x.yayin&&/guncellendi|yok\./i.test(x.yayin.metin||'')&&!/kapali/i.test(x.yayin.metin||'');
+        bildir(T(ok?'Yayınlandı. Üyeler birkaç dakika içinde yeni firmaları görür.':'Yayınlanamadı. Yayın kapalı olabilir.'),!ok);
+        if(ok)try{await yenileOku();}catch(e){}
+      }catch(e){musKutu.style.display='none';bildir(T('Bağlanılamadı. İnterneti kontrol edin.'),true);}
+    };
+  };
+  let taraIs=false,taraDevam=false;
+  const taraBeklePaneli=async()=>{
+    const b=$('#tara');b.disabled=true;b.textContent='⟳ '+T('Taranıyor…');
+    bildir(T('İnternette yeni firma aranıyor; en çok 15 dakika sürer. Sayfayı yenileseniz de arama sürer.'));
+    const x=await bitisBekle();
+    if(!x){bildir(T('Bağlanılamadı. İnterneti kontrol edin.'),true);return;}
+    if(x.son&&x.son.hata&&x.son.tur==='tara'){bildir(T('Tarama tamamlanamadı.'),true);return;}
+    bulunanGoster(x.bekleyen);
+  };
   taraBaslat=async()=>{
     if(taraIs)return;taraIs=true;
-    const b=$('#tara');b.disabled=true;
     try{
       let d=null;try{d=await hz('/durum');}catch(e){}
       if(!d){await yenileOku();bildir(T('Tarama programı kapalı; yalnız liste yenilendi. Aramak için bilgisayarda "Rehber-tarama-hizmeti" dosyasını açın.'),true);}
       else{
         if(!d.calisiyor){const r=await hz('/tara','POST');if(!r.basladi&&!r.calisiyor)throw new Error('tara');}
-        bildir(T('İnternette yeni firma aranıyor; en çok 15 dakika sürer, sayfayı kapatmayın.'));
-        b.textContent='⟳ '+T('Taranıyor…');
-        let son=null;
-        for(let i=0;i<150&&!son;i++){await new Promise(k=>setTimeout(k,8000));let x=null;try{x=await hz('/durum');}catch(e){}if(x&&!x.calisiyor)son=x.son||{hata:true,satirlar:[]};}
-        const ozet=((son&&son.satirlar)||[]).filter(l=>/bulunan|guncellendi|yok\./i.test(l)).join(' · ');
-        await yenileOku();
-        bildir(T(son&&!son.hata?'Tarama bitti.':'Tarama tamamlanamadı.')+(ozet?' '+ozet:'')+' '+T('Yeni bilgiler sayfaya birkaç dakika içinde yansır; gelmezse biraz sonra tekrar basın.'),!(son&&!son.hata));
+        await taraBeklePaneli();
       }
     }catch(e){bildir(T('Bağlanılamadı. İnterneti kontrol edin.'),true);}
-    taraIs=false;b.disabled=false;taraDugme();
+    taraIs=false;$('#tara').disabled=false;taraDugme();
+  };
+  /* sayfa yenilenince: hizmet hâlâ tarıyorsa kaldığı yerden bekle */
+  const taraDevamEt=async()=>{
+    if(taraDevam||taraIs)return;taraDevam=true;
+    let d=null;try{d=await hz('/durum');}catch(e){return;}
+    if(d&&d.calisiyor){taraIs=true;try{await taraBeklePaneli();}catch(e){}taraIs=false;$('#tara').disabled=false;taraDugme();}
+    else if(d&&d.bekleyen&&((d.bekleyen.yeni||[]).length||(d.bekleyen.guncellenen||[]).length))bulunanGoster(d.bekleyen);
   };
 
   /* e-posta: tarayıcıda Outlook'a ek konamaz; PDF indirilir, e-posta açılır */
