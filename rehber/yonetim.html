@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com http://127.0.0.1:47831; base-uri 'none'; form-action 'none'">
 <title>Firma Rehberi</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><link rel="icon" type="image/png" href="data:image/png;base64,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">
@@ -1675,11 +1675,29 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
   /* yenile (eski "tara" düğmesinin yerinde) */
   taraDugme=()=>{$('#tara').textContent='⟳ '+T('Arşivi güncelle');};
   taraAc=()=>{};
+  Object.assign(SOZLUK,{'Taranıyor…':['Searching…','جارٍ البحث…'],'İnternette yeni firma aranıyor; en çok 15 dakika sürer, sayfayı kapatmayın.':['Searching the internet for new companies; takes up to 15 minutes, keep this page open.','يجري البحث عن شركات جديدة على الإنترنت؛ قد يستغرق حتى 15 دقيقة، أبقِ الصفحة مفتوحة.'],'Tarama programı kapalı; yalnız liste yenilendi. Aramak için bilgisayarda "Rehber-tarama-hizmeti" dosyasını açın.':['The scan program is off; only the list was refreshed. To search, open "Rehber-tarama-hizmeti" on your computer.','برنامج البحث متوقف؛ تم تحديث القائمة فقط. للبحث افتح "Rehber-tarama-hizmeti" على جهازك.'],'Tarama bitti.':['Search finished.','انتهى البحث.'],'Tarama tamamlanamadı.':['The search could not be completed.','تعذر إكمال البحث.'],'Yeni bilgiler sayfaya birkaç dakika içinde yansır; gelmezse biraz sonra tekrar basın.':['New data reaches the page within a few minutes; if it does not appear, press again shortly.','تصل البيانات الجديدة إلى الصفحة خلال دقائق؛ إن لم تظهر اضغط مرة أخرى بعد قليل.']});
+  /* tarama: bu bilgisayardaki küçük tarama programı (tarama-hizmeti.js) çağrılır; yalnız 127.0.0.1, yalnız bu sayfadan */
+  const HIZMET='http://127.0.0.1:47831',hz=(y,m)=>fetch(HIZMET+y,{method:m||'GET',cache:'no-store'}).then(r=>r.json());
+  const yenileOku=async()=>{await sdk();ana=await anaOku()||ana;deg=await degOku();pub=await acikOku()||pub;tazele();logoIs=logoYukle();uyeyeGonder(false);};
+  let taraIs=false;
   taraBaslat=async()=>{
+    if(taraIs)return;taraIs=true;
     const b=$('#tara');b.disabled=true;
-    try{await sdk();ana=await anaOku()||ana;deg=await degOku();pub=await acikOku()||pub;tazele();logoIs=logoYukle();bildir(T('Liste yenilendi.'));uyeyeGonder(false);}
-    catch(e){bildir(T('Bağlanılamadı. İnterneti kontrol edin.'),true);}
-    b.disabled=false;
+    try{
+      let d=null;try{d=await hz('/durum');}catch(e){}
+      if(!d){await yenileOku();bildir(T('Tarama programı kapalı; yalnız liste yenilendi. Aramak için bilgisayarda "Rehber-tarama-hizmeti" dosyasını açın.'),true);}
+      else{
+        if(!d.calisiyor){const r=await hz('/tara','POST');if(!r.basladi&&!r.calisiyor)throw new Error('tara');}
+        bildir(T('İnternette yeni firma aranıyor; en çok 15 dakika sürer, sayfayı kapatmayın.'));
+        b.textContent='⟳ '+T('Taranıyor…');
+        let son=null;
+        for(let i=0;i<150&&!son;i++){await new Promise(k=>setTimeout(k,8000));let x=null;try{x=await hz('/durum');}catch(e){}if(x&&!x.calisiyor)son=x.son||{hata:true,satirlar:[]};}
+        const ozet=((son&&son.satirlar)||[]).filter(l=>/bulunan|guncellendi|yok\./i.test(l)).join(' · ');
+        await yenileOku();
+        bildir(T(son&&!son.hata?'Tarama bitti.':'Tarama tamamlanamadı.')+(ozet?' '+ozet:'')+' '+T('Yeni bilgiler sayfaya birkaç dakika içinde yansır; gelmezse biraz sonra tekrar basın.'),!(son&&!son.hata));
+      }
+    }catch(e){bildir(T('Bağlanılamadı. İnterneti kontrol edin.'),true);}
+    taraIs=false;b.disabled=false;taraDugme();
   };
 
   /* e-posta: tarayıcıda Outlook'a ek konamaz; PDF indirilir, e-posta açılır */
