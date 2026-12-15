@@ -986,7 +986,7 @@ const logoMu=v=>/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v||'');
 const avatar=(f,c='')=>logoMu(f.logo)?`<i class="av ${c}"><img src="${f.logo}" alt=""></i>`:`<i class="av ${c}" style="background:${renk(f.ad)}">${esc(basHarf(f.ad))}</i>`;
 const kapasiteSayi=f=>Number(String(f.ayrilan||f.kapasite||'').replace(/\D/g,''))||0;
 const FILTRE={musteri:['Müşterisi bilinen',f=>musListe(f).length>0],kapasite:['Kapasitesi bilinen',f=>kapasiteSayi(f)>0],mail:['Maili olan',f=>f.mail],tel:['Telefonu olan',f=>f.tel],otomatik:['Otomatik eklenenler',f=>f.otomatik],konsolosluk:['Konsolosluk listesinde',f=>f.konsolosluk],yetkili:['Yetkilisi bilinen',f=>f.yetkili],tekstil:['Tekstil',f=>kategoriler(f).includes(TEKSTIL)],faal:['Faal',f=>/^faal/i.test(f.durum)]};
-let sayfa='panel',acik=new Set(),secili=null,gorunen=[],sehirF='',grupF='',siraF='',musF='';
+let sayfa='panel',acik=new Set(),secili=null,gorunen=[],sehirF='',grupF='',siraF='ad',musF='';
 const sehirAd=f=>String(f.sehir||'').split(/[(,\/–-]/)[0].trim();
 function git(s,filtre){sayfa=s;sehirF='';grupF='';musF='';acik=new Set(filtre?[filtre]:[]);secili=null;$('#ara').value='';ciz();}
 function ciz(){
@@ -1006,7 +1006,7 @@ function ciz(){
     .map(([k,v])=>`<button class="cip ${acik.has(k)?'on':''}" data-c="${k}">${T(v[0])}</button>`).join('')+(sehirF?`<button class="cip on" data-sehir="1">${T('Şehir')}: ${esc(T(sehirF))} ✕</button>`:'')
     +`<select class="cip" id="mus">${secenek('',T('Kime çalışıyor: hepsi'),musF)}${musteriSay(veri(sayfa)).map(([a,n])=>secenek(a,T(a)+' ('+n+')',musF)).join('')}</select>`
     +`<select class="cip" id="grup">${secenek('',T('Sektör: hepsi'),grupF)}${sektorListesi(veri(sayfa)).map(([a,n,alt])=>secenek(a,(alt?'— ':'')+T(a)+' ('+n+')',grupF)).join('')}</select>`
-    +`<select class="cip" id="sirala">${[['','Sıralama: liste'],['ad','Ada göre'],['kapasite','Kapasiteye göre']].map(([v,a])=>secenek(v,T(a),siraF)).join('')}</select>`+'<span id="say"></span>';
+    +`<select class="cip" id="sirala">${[['ad','Ada göre'],['','Sıralama: liste'],['kapasite','Kapasiteye göre']].map(([v,a])=>secenek(v,T(a),siraF)).join('')}</select>`+'<span id="say"></span>';
   liste();
 }
 // arama: firmanin TUM alanlarinda (ad, yetkili, telefon, e-posta, sehir, adres, urun, sektor, musteri...) arar; logo ve kimlik hariç
@@ -1015,7 +1015,7 @@ function liste(){
   const q=kucuk($('#ara').value).split(/\s+/).filter(Boolean),uyar=(m,w)=>m.includes(w)||m.includes(sade(w));
   aramada=q.length>0;
   gorunen=aramada?veri('tumu').filter(f=>{const ad=araMetin(f);return q.every(w=>uyar(ad,w));}):veri(sayfa).filter(f=>[...acik].every(k=>FILTRE[k][1](f))&&(!sehirF||kucuk(sehirAd(f))===kucuk(sehirF))&&(!grupF||grupta(f,grupF))&&(!musF||calisir(f,musF)));
-  if(siraF==='ad')gorunen.sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
+  if(siraF==='ad')gorunen.sort((a,b)=>kisaUnvan(a.ad).localeCompare(kisaUnvan(b.ad),'tr',{sensitivity:'base'})||a.ad.localeCompare(b.ad,'tr'));
   if(siraF==='kapasite')gorunen.sort((a,b)=>kapasiteSayi(b)-kapasiteSayi(a));
   $('#say').textContent=gorunen.length+' '+T('firma');
   if(!gorunen.includes(secili))secili=null;
@@ -1673,9 +1673,9 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
   };
 
   /* yenile (eski "tara" düğmesinin yerinde) */
-  taraDugme=()=>{try{etiket();if(!taraIzle){taraIzle=true;izle();}}catch(e){const b=$('#tara');if(b)b.textContent='⟳ '+T('Arşivi güncelle');}};
+  taraDugme=()=>{try{etiket();if(!taraIzle){taraIzle=true;izle();}}catch(e){const b=$('#tara');if(b)b.innerHTML='<span>⟳</span><span>'+T('Arşivi güncelle')+'</span>';}};
   taraAc=()=>{};
-  Object.assign(SOZLUK,{'Taranıyor…':['Searching…','جارٍ البحث…'],
+  Object.assign(SOZLUK,{'Taranıyor…':['Searching…','جارٍ البحث…'],'Taranıyor':['Searching','جارٍ البحث'],
     'İnternette yeni firma aranıyor; en çok 15 dakika sürer. Sayfayı yenileseniz de arama sürer.':['Searching the internet for new companies; takes up to 15 minutes. The search continues even if you reload the page.','يجري البحث عن شركات جديدة على الإنترنت؛ قد يستغرق حتى 15 دقيقة. يستمر البحث حتى لو أعدت تحميل الصفحة.'],
     'Tarama programı kapalı; yalnız liste yenilendi. Aramak için bilgisayarda "Rehber-tarama-hizmeti" dosyasını açın.':['The scan program is off; only the list was refreshed. To search, open "Rehber-tarama-hizmeti" on your computer.','برنامج البحث متوقف؛ تم تحديث القائمة فقط. للبحث افتح "Rehber-tarama-hizmeti" على جهازك.'],
     'Tarama tamamlanamadı.':['The search could not be completed.','تعذر إكمال البحث.'],
@@ -1718,7 +1718,9 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
   let taraIs=false,taraIzle=false,oncekiCal=false,ilkGoster=false,durumSon=null;
   const bekSay=b=>b?((b.yeni||[]).length+(b.guncellenen||[]).length):0;
   const etiket=()=>{const b=$('#tara');if(!b)return;const d=durumSon,cal=!!(d&&d.calisiyor)||taraIs,n=bekSay(d&&d.bekleyen);
-    b.disabled=cal;b.textContent='⟳ '+T(cal?'Taranıyor…':'Arşivi güncelle')+(!cal&&n?' · '+n:'');};
+    if(!document.getElementById('tara_css')){const st=document.createElement('style');st.id='tara_css';st.textContent='#tara{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px}#tara>*{position:relative}#tara.cal{background:#0c2f38;opacity:1!important;cursor:progress}#tara.cal:before{content:"";position:absolute;inset:0 auto 0 0;width:6%;background:linear-gradient(90deg,#1c6272,#2a7a8c);animation:taraDol 6s ease-in-out infinite}#tara .rz{background:#ff7f00;color:#fff;border-radius:99px;padding:1px 8px;font-size:11.5px}#tara .nk{display:inline-flex;gap:3px}#tara .nk b{width:5px;height:5px;border-radius:50%;background:#ff7f00;animation:taraZip 1s infinite}#tara .nk b:nth-child(2){animation-delay:.18s}#tara .nk b:nth-child(3){animation-delay:.36s}@keyframes taraDol{0%{width:6%}60%{width:85%}100%{width:95%}}@keyframes taraZip{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}';document.head.appendChild(st);}
+    b.disabled=cal;b.classList.toggle('cal',cal);
+    b.innerHTML=cal?'<span>🔍</span><span>'+T('Taranıyor')+'</span><span class="nk"><b></b><b></b><b></b></span>':'<span>⟳</span><span>'+T('Arşivi güncelle')+'</span>'+(n?'<span class="rz">'+n+'</span>':'');};
   const meşgul=()=>musKutu&&musKutu.style.display==='flex';
   /* sayfa açıkken hizmeti izler: tarama sürüyorsa "Taranıyor…", bitince bulunanları gösterir; sayfa yenilense de iş hizmette durur */
   const izle=async()=>{
