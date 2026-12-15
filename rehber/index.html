@@ -993,7 +993,7 @@ const logoMu=v=>/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v||'');
 const avatar=(f,c='')=>logoMu(f.logo)?`<i class="av ${c}"><img src="${f.logo}" alt=""></i>`:`<i class="av ${c}" style="background:${renk(f.ad)}">${esc(basHarf(f.ad))}</i>`;
 const kapasiteSayi=f=>Number(String(f.ayrilan||f.kapasite||'').replace(/\D/g,''))||0;
 const FILTRE={musteri:['Müşterisi bilinen',f=>musListe(f).length>0],kapasite:['Kapasitesi bilinen',f=>kapasiteSayi(f)>0],mail:['Maili olan',f=>f.mail],tel:['Telefonu olan',f=>f.tel],otomatik:['Otomatik eklenenler',f=>f.otomatik],konsolosluk:['Konsolosluk listesinde',f=>f.konsolosluk],yetkili:['Yetkilisi bilinen',f=>f.yetkili],tekstil:['Tekstil',f=>kategoriler(f).includes(TEKSTIL)],faal:['Faal',f=>/^faal/i.test(f.durum)]};
-let sayfa='panel',acik=new Set(),secili=null,gorunen=[],sehirF='',grupF='',siraF='',musF='';
+let sayfa='panel',acik=new Set(),secili=null,gorunen=[],sehirF='',grupF='',siraF='ad',musF='';
 const sehirAd=f=>String(f.sehir||'').split(/[(,\/–-]/)[0].trim();
 function git(s,filtre){sayfa=s;sehirF='';grupF='';musF='';acik=new Set(filtre?[filtre]:[]);secili=null;$('#ara').value='';ciz();}
 function ciz(){
@@ -1013,7 +1013,7 @@ function ciz(){
     .map(([k,v])=>`<button class="cip ${acik.has(k)?'on':''}" data-c="${k}">${T(v[0])}</button>`).join('')+(sehirF?`<button class="cip on" data-sehir="1">${T('Şehir')}: ${esc(T(sehirF))} ✕</button>`:'')
     +`<select class="cip" id="mus">${secenek('',T('Kime çalışıyor: hepsi'),musF)}${musteriSay(veri(sayfa)).map(([a,n])=>secenek(a,T(a)+' ('+n+')',musF)).join('')}</select>`
     +`<select class="cip" id="grup">${secenek('',T('Sektör: hepsi'),grupF)}${sektorListesi(veri(sayfa)).map(([a,n,alt])=>secenek(a,(alt?'— ':'')+T(a)+' ('+n+')',grupF)).join('')}</select>`
-    +`<select class="cip" id="sirala">${[['','Sıralama: liste'],['ad','Ada göre']].map(([v,a])=>secenek(v,T(a),siraF)).join('')}</select>`+'<span id="say"></span>';
+    +`<select class="cip" id="sirala">${[['ad','Ada göre'],['','Sıralama: liste']].map(([v,a])=>secenek(v,T(a),siraF)).join('')}</select>`+'<span id="say"></span>';
   liste();
 }
 // arama: firmanin TUM alanlarinda (ad, yetkili, telefon, e-posta, sehir, adres, urun, sektor, musteri...) arar; logo ve kimlik hariç
@@ -1022,7 +1022,7 @@ function liste(){
   const q=kucuk($('#ara').value).split(/\s+/).filter(Boolean),uyar=(m,w)=>m.includes(w)||m.includes(sade(w));
   aramada=q.length>0;
   gorunen=aramada?veri('tumu').filter(f=>{const ad=araMetin(f);return q.every(w=>uyar(ad,w));}):veri(sayfa).filter(f=>[...acik].every(k=>FILTRE[k][1](f))&&(!sehirF||kucuk(sehirAd(f))===kucuk(sehirF))&&(!grupF||grupta(f,grupF))&&(!musF||calisir(f,musF)));
-  if(siraF==='ad')gorunen.sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
+  if(siraF==='ad')gorunen.sort((a,b)=>kisaUnvan(a.ad).localeCompare(kisaUnvan(b.ad),'tr',{sensitivity:'base'})||a.ad.localeCompare(b.ad,'tr'));
   if(siraF==='kapasite')gorunen.sort((a,b)=>kapasiteSayi(b)-kapasiteSayi(a));
   $('#say').textContent=gorunen.length+' '+T('firma');
   if(!gorunen.includes(secili))secili=null;
