@@ -1549,6 +1549,13 @@ const portalYukle=window.yoneticiYukle;window.yoneticiYukle=p=>{portalYukle(p);l
 const ICERDE=window.parent!==window; // portalin icinde: kapi gosterilmez, yalniz logolar acilir
 const CONF={apiKey:'AIzaSyBPMQTrPrZzxG68TnMsmeEd5cDOUej_cjs',authDomain:'ems-csr-dashboard-3f420.firebaseapp.com',projectId:'ems-csr-dashboard-3f420',appId:'1:95779649376:web:1d2732971a8ebba9229005'};
 const M={
+ h1:["Mısır'daki Türk tekstil dünyası, <em>tek yerde.</em>",'The Turkish textile world in Egypt, <em>in one place.</em>','عالم النسيج التركي في مصر، <em>في مكان واحد.</em>'],
+ sub:['Türk ve Mısırlı firmalar, acenteler ve tedarikçiler. Rehberi yalnız onaylı üyeler görür.','Turkish and Egyptian companies, agents and suppliers. Only approved members can view the directory.','شركات تركية ومصرية ووكلاء وموردون. الدليل متاح للأعضاء المعتمدين فقط.'],
+ r1:['TÜRKİYE','TÜRKİYE','تركيا'],r2:['MISIR','EGYPT','مصر'],
+ s1:['Toplam firma','Total companies','إجمالي الشركات'],s2:['Türk firması','Turkish companies','شركات تركية'],s3:['Mısır firması','Egyptian companies','شركات مصرية'],
+ hos:['Hoş geldiniz','Welcome','مرحبًا بكم'],hosA:['Rehbere erişmek için giriş yapın.','Sign in to access the directory.','سجّل الدخول للوصول إلى الدليل.'],
+ uyeB:['Üyelik isteği','Membership request','طلب عضوية'],uyeA:['Bilgilerinizi bırakın, onaylayınca size haber verelim.','Leave your details and we will let you know once approved.','اترك بياناتك وسنبلغك بعد الموافقة.'],
+ gonder:['Üyelik isteği gönder','Send membership request','إرسال طلب العضوية'],notu:['Rehber yalnız onaylı üyelere açıktır.','The directory is open to approved members only.','الدليل متاح للأعضاء المعتمدين فقط.'],
  giris:['Giriş yap','Sign in','تسجيل الدخول'],uye:['Üye ol','Sign up','إنشاء حساب'],eposta:['E-posta','E-mail','البريد الإلكتروني'],sifre:['Şifre','Password','كلمة المرور'],
  sifreniz:['Şifreniz','Your password','كلمة المرور'],sekiz:['En az 8 karakter','At least 8 characters','8 أحرف على الأقل'],unuttum:['Şifremi unuttum','Forgot password','نسيت كلمة المرور'],
  ad:['Ad soyad','Full name','الاسم الكامل'],firma:['Firma','Company','الشركة'],tel:['Telefon','Phone','الهاتف'],
@@ -1631,6 +1638,71 @@ body.acik #kopya:not([style*="none"]),body.acik #aktar:not([style*="none"]),body
 @media print{body.uye:not(.uk_bas){display:none!important}#uk_destek{display:none!important}}
 nav #uk_cik{margin-top:auto;flex:none;background:var(--t);color:#fff;font-weight:700;justify-content:center}nav #uk_cik:hover{background:var(--t)}
 @media(max-width:900px){#kart .tek .btn{font-size:11.5px;padding:6px 8px}}
+/* --- giris sayfasi: koyu petrol, buyuk kayan perde logo, yuzen beyaz kart --- */
+#uk{background:radial-gradient(1100px 700px at 18% 30%,#1a6178 0%,rgba(26,97,120,0) 60%),radial-gradient(900px 600px at 90% 90%,rgba(255,127,0,.18) 0%,rgba(255,127,0,0) 62%),linear-gradient(160deg,#134f63 0%,#0d3646 55%,#09283a 100%);color:#fff;padding:0 max(40px,calc((100vw - 1200px)/2))}
+#uk::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-image:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 9px);-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 70%);mask-image:linear-gradient(90deg,#000 0%,transparent 70%)}
+[dir=rtl] #uk::before{-webkit-mask-image:linear-gradient(270deg,#000 0%,transparent 70%);mask-image:linear-gradient(270deg,#000 0%,transparent 70%)}
+#uk .sol{width:auto;flex:1.15 1 0;min-width:0;background:none;padding:70px 0 48px;padding-inline-end:56px;gap:0;justify-content:center;align-items:flex-start;text-align:start}
+#uk .sag{position:static;flex:.85 1 0;min-width:0;padding:70px 0 28px;justify-content:flex-start;align-items:center}
+#uk .sag>.kart{margin-top:auto}#uk .dip{margin:16px 0 auto;color:#9fc0cb;font-size:12.5px}
+#uk .dil{top:22px;inset-inline-end:32px;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16)}
+#uk .dil button{font:700 13px 'Segoe UI';color:#d4e6ec;padding:8px 15px;border-radius:999px}#uk .dil button.on{background:#ff7f00;color:#fff}
+#uk .hl{position:relative;width:clamp(250px,27vw,430px);aspect-ratio:1332/446;margin-bottom:22px;cursor:pointer}
+#uk .hl .rev{position:absolute;inset:0;direction:ltr;clip-path:inset(0 100% 0 0)}
+#uk .hl i{position:absolute;display:block;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+#uk .hl .n{left:0;top:0;width:25.9009%;height:83.4081%;--m:var(--mn);background:#ff7f00}
+#uk .hl .s1{left:31.1562%;top:0;width:19.1441%;height:83.4081%;--m:var(--ms1);background:#fff}
+#uk .hl .c{left:54.0541%;top:0;width:22.5225%;height:83.4081%;--m:var(--mc);background:#fff}
+#uk .hl .s2{left:79.5796%;top:0;width:20.4204%;height:83.4081%;--m:var(--ms2);background:#fff}
+#uk .hl .ln{left:0;top:94.1704%;width:100%;height:5.3812%;--m:var(--ml);background:#ff7f00}
+#uk .hl .bar{position:absolute;top:-6%;bottom:-6%;width:1%;left:0;background:#ff7f00;box-shadow:0 0 26px 6px rgba(255,127,0,.7);opacity:0;pointer-events:none}
+#uk .hl.pl .rev{animation:ukrev 1.6s cubic-bezier(.6,0,.2,1) .2s both}
+#uk .hl.pl .bar{animation:ukbar 1.6s cubic-bezier(.6,0,.2,1) .2s both}
+@keyframes ukrev{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ukbar{0%{left:0;opacity:1}92%{opacity:1}100%{left:99%;opacity:0}}
+@keyframes ukup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#uk .sol .htag{font-weight:800;font-size:clamp(15px,1.45vw,21px);letter-spacing:.42em;margin:0 0 30px;color:#fff;opacity:0}
+[dir=rtl] #uk .sol .htag{letter-spacing:.04em;font-size:clamp(18px,1.7vw,24px)}
+#uk .sol .hh1{font-size:clamp(28px,3.3vw,48px);line-height:1.12;margin:0 0 16px;font-weight:800;letter-spacing:-.01em;max-width:15em;color:#fff;opacity:0}
+#uk .sol .hh1 em{font-style:normal;color:#ff7f00}
+#uk .sol .hsub{font-size:clamp(15px,1.15vw,18px);line-height:1.6;color:#cfe3ea;max-width:34em;margin:0 0 34px;opacity:0}
+#uk .sol .route{display:flex;align-items:center;gap:12px;margin:0 0 30px;font-weight:800;font-size:12px;letter-spacing:.2em;color:#e8f3f6;max-width:460px;width:100%;opacity:0}
+[dir=rtl] #uk .sol .route{letter-spacing:.04em}
+#uk .sol .route svg{flex:1;height:14px;overflow:visible}#uk .sol .route path{fill:none;stroke:#ff7f00;stroke-width:2;stroke-dasharray:3 6;stroke-linecap:round}
+#uk .sol .route .dot{width:12px;height:12px;border-radius:50%;background:#ff7f00;box-shadow:0 0 0 5px rgba(255,127,0,.25);flex:none}
+#uk .stats{display:flex;gap:14px;flex-wrap:wrap}
+#uk .chip{min-width:124px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0}
+#uk .chip b{display:block;font-size:34px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+#uk .chip span{display:block;margin-top:7px;font-size:13px;color:#cfe3ea}
+#uk.play .htag{animation:ukup .8s ease-out 1.7s both}#uk.play .hh1{animation:ukup .8s ease-out 1.9s both}#uk.play .hsub{animation:ukup .8s ease-out 2.05s both}#uk.play .route{animation:ukup .8s ease-out 2.2s both}
+#uk.play .chip{animation:ukup .7s ease-out both}#uk.play .chip:nth-child(1){animation-delay:2.35s}#uk.play .chip:nth-child(2){animation-delay:2.5s}#uk.play .chip:nth-child(3){animation-delay:2.65s}
+#uk.kp .kart{animation:ukup .9s cubic-bezier(.2,.8,.2,1) .9s both}
+#uk .kart{max-width:470px;border-radius:28px;padding:36px 34px 28px;box-shadow:0 40px 80px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.2);color:#0f2f3c}
+#uk .kart h2{margin:0 0 4px;font-size:25px;font-weight:800;color:#0f2f3c}#uk .kart .ws{margin:0 0 22px;color:#5b7480;font-size:14.5px}
+#uk .sek{border-radius:14px;padding:5px;margin-bottom:20px;background:#eef3f5}
+#uk .sek button{font:700 15px 'Segoe UI';padding:12px;border-radius:10px;transition:.2s}#uk .sek button.on{background:#134f63;color:#fff;box-shadow:0 6px 14px -6px rgba(19,79,99,.8)}
+#uk .kart label{font-size:13px;margin:0 0 7px;padding-top:0;color:#2c4a57}#uk .kart input+label{margin-top:16px}
+#uk .kart input{height:54px;border:1.5px solid #d5e1e6;border-radius:14px;padding:0 16px;padding-inline-start:44px;font:500 15.5px 'Segoe UI';background-color:#f8fbfc;background-repeat:no-repeat;background-position:15px center;background-size:18px;color:#0f2f3c;outline:0;transition:.2s}
+[dir=rtl] #uk .kart input{background-position:calc(100% - 15px) center}#uk .kart input[dir=ltr]{background-position:15px center}
+#uk .kart input:focus{border-color:#ff7f00;background-color:#fff;box-shadow:0 0 0 4px rgba(255,127,0,.16)}
+#uk #uk_e{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d98a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E")}#uk #uk_p{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d98a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 018 0v3'/%3E%3C/svg%3E")}#uk #uk_ad{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d98a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E")}#uk #uk_firma{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d98a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M9 8h6M9 12h6M9 16h6'/%3E%3C/svg%3E")}#uk #uk_tel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d98a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z'/%3E%3C/svg%3E")}
+#uk .kart .ana{height:58px;border:0;border-radius:15px;background:linear-gradient(180deg,#ff8f1f,#ff7300);color:#fff;font:800 17px 'Segoe UI';margin-top:22px;box-shadow:0 14px 26px -10px rgba(255,115,0,.75);transition:.2s}
+#uk .kart .ana:hover{transform:translateY(-2px);box-shadow:0 18px 30px -10px rgba(255,115,0,.85)}
+#uk_f .ana{display:flex;align-items:center;justify-content:center;gap:10px}#uk_f .ana::after{content:"";width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}[dir=rtl] #uk_f .ana::after{transform:scaleX(-1)}
+#uk .kart .lnk{color:#134f63;font-weight:700;font-size:14px;margin-top:16px}
+#uk .not{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid #e6eef1;color:#6a8590;font-size:13px}
+#uk .not svg{width:15px;height:15px;flex:none;stroke:#6a8590;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:980px){
+#uk{display:block;padding:0}
+#uk .sol{padding:64px 22px 0;align-items:center;text-align:center}
+#uk .hl{width:min(290px,70vw)}
+#uk .sol .hh1{font-size:25px;margin-bottom:10px}#uk .sol .hsub{font-size:14.5px;margin-bottom:20px;display:block}#uk .sol .htag{margin-bottom:18px;font-size:14px}
+#uk .sol .route{display:none}
+#uk .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}#uk .chip{min-width:0;padding:12px 6px;text-align:center}#uk .chip b{font-size:26px}#uk .chip span{font-size:11.5px}
+#uk .sag{padding:30px 22px 40px;min-height:0}#uk .dil{top:16px;inset-inline-end:20px}
+#uk .kart{padding:28px 22px 22px;border-radius:24px}
+}
+@media(prefers-reduced-motion:reduce){#uk *{animation:none!important}#uk .hl .rev{clip-path:none}#uk .sol .htag,#uk .sol .hh1,#uk .sol .hsub,#uk .sol .route,#uk .chip{opacity:1;transform:none}}
 #filigran{position:fixed;inset:0;pointer-events:none;z-index:2147483000}`;
 document.head.appendChild(css);
 
@@ -1641,16 +1713,24 @@ logo.addEventListener('load',()=>setTimeout(logoAl));
 
 const alan=(id,ad,tur,ek='')=>`<label for="${id}">${ad}</label><input id="${id}" type="${tur}" ${ek}>`;
 const adimlar=n=>`<div class="adim">${[m('kayit'),m('eposta'),m('onay')].map((a,i)=>`<span class="${i<n?'tamam':i===n?'simdi':''}">${i<n?'✓':i+1} ${a}</span>`).join('')}</div>`;
+function heroKur(){
+  const so=kapi.querySelector('.sol'),lg=so.querySelector('.hl');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{kapi.classList.add('play','kp');setTimeout(()=>kapi.classList.remove('kp'),2500);}));
+  const tekrar=()=>{lg.classList.remove('pl');void lg.offsetWidth;lg.classList.add('pl');};tekrar();lg.onclick=tekrar;
+  const tm=setInterval(()=>{if(!document.contains(lg))return clearInterval(tm);tekrar();},12000);
+  so.querySelectorAll('[data-n]').forEach(x=>{let t0=null;const st=ts=>{if(!t0)t0=ts;const p=Math.min(1,(ts-t0-2300)/1300),to=+(window.SAYI?.[x.dataset.n])||0;if(p>0)x.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st);else{x.textContent=to;x._bitti=true;}};requestAnimationFrame(st);});
+}
 function goster(e,msj){
   const ayni=e===ekran,eski={};
   if(ayni)kapi?.querySelectorAll('input').forEach(i=>eski[i.id]=i.value);else mesaj=null;
   ekran=e;if(msj!==undefined)mesaj=msj;if(!kapi)return;
   const sek=`<div class="sek"><button type="button" id="uk_s_giris" class="${e==='giris'?'on':''}">${m('giris')}</button><button type="button" id="uk_s_uye" class="${e==='uye'?'on':''}">${m('uye')}</button></div>`;
+  const NOT=`<div class="not"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>${m('notu')}</span></div>`;
   const bilgi=(b,metin,ek='')=>`<div class="kart orta"><h2>${m(b)}</h2><p class="alt2">${metin}</p>${ek}`;
   const cik=`<button type="button" class="iki" id="uk_cik">${m('cikis')}</button>`;
   let k;
-  if(e==='giris')k=`<form class="kart" id="uk_f" novalidate>${sek}${alan('uk_e',m('eposta'),'email','autocomplete="email" dir="ltr"')}${alan('uk_p',m('sifre'),'password',`autocomplete="current-password" placeholder="${m('sifreniz')}"`)}<button class="ana">${m('giris')}</button><button type="button" class="lnk" id="uk_unut">${m('unuttum')}</button>`;
-  else if(e==='uye')k=`<form class="kart" id="uk_f" novalidate>${sek}${alan('uk_ad',m('ad'),'text','autocomplete="name" maxlength="80"')}${alan('uk_firma',m('firma'),'text','autocomplete="organization" maxlength="100"')}${alan('uk_tel',m('tel'),'tel','autocomplete="tel" dir="ltr" maxlength="30"')}${alan('uk_e',m('eposta'),'email','autocomplete="email" dir="ltr"')}${alan('uk_p',m('sifre'),'password',`autocomplete="new-password" placeholder="${m('sekiz')}"`)}<button class="ana">${m('uye')}</button>`;
+  if(e==='giris')k=`<form class="kart" id="uk_f" novalidate><h2>${m('hos')}</h2><p class="ws">${m('hosA')}</p>${sek}${alan('uk_e',m('eposta'),'email','autocomplete="email" dir="ltr"')}${alan('uk_p',m('sifre'),'password',`autocomplete="current-password" placeholder="${m('sifreniz')}"`)}<button class="ana">${m('giris')}</button><button type="button" class="lnk" id="uk_unut">${m('unuttum')}</button>${NOT}`;
+  else if(e==='uye')k=`<form class="kart" id="uk_f" novalidate><h2>${m('uyeB')}</h2><p class="ws">${m('uyeA')}</p>${sek}${alan('uk_ad',m('ad'),'text','autocomplete="name" maxlength="80"')}${alan('uk_firma',m('firma'),'text','autocomplete="organization" maxlength="100"')}${alan('uk_tel',m('tel'),'tel','autocomplete="tel" dir="ltr" maxlength="30"')}${alan('uk_e',m('eposta'),'email','autocomplete="email" dir="ltr"')}${alan('uk_p',m('sifre'),'password',`autocomplete="new-password" placeholder="${m('sekiz')}"`)}<button class="ana">${m('gonder')}</button>${NOT}`;
   else if(e==='dogrula')k=bilgi('dogrulaB',`<b dir="ltr">${esc(kullanici?.email||'')}</b> ${m('dogrulaM')}`,adimlar(1)+`<button type="button" class="ana" id="uk_dogru">${m('dogruladim')}</button><button type="button" class="iki" id="uk_tekrar">${m('tekrar')}</button>`+cik);
   else if(e==='bekle')k=bilgi('bekleB',m('bekleM'),adimlar(2)+cik);
   else if(e==='kapali')k=bilgi('kapaliB',m('kapaliM'),cik);
@@ -1660,10 +1740,10 @@ function goster(e,msj){
   if(mesaj)k+=`<div class="msg ${mesaj[1]?'iyi':''}" role="status">${m(mesaj[0])}</div>`;
   k+=e==='giris'||e==='uye'?'</form>':'</div>';
   const S=window.SAYI;
-  if(!kapi.querySelector('.sol')){kapi.innerHTML='<div class="sol"><div class="nl" id="nl3"><div class="rev"><i class="n"></i><i class="s1"></i><i class="c"></i><i class="s2"></i><i class="ln"></i></div><b class="bar"></b><svg class="tg" viewBox="0 0 1332 93" aria-hidden="true"><text x="666" y="76" text-anchor="middle"></text></svg></div><div class="solic"></div></div><div class="sag"></div>';requestAnimationFrame(()=>requestAnimationFrame(()=>$('#nl3')?.classList.add('play')));}
-  kapi.querySelector('.solic').innerHTML=`<p>${m('tanit')}</p><div class="say"><div><b>${S.toplam}</b><span>${m('toplam')}</span></div><div><b>${S.turk}</b><span>${m('turk')}</span></div><div><b>${S.misir}</b><span>${m('misir')}</span></div></div>`;
+  if(!kapi.querySelector('.sol')){kapi.innerHTML='<div class="sol"><div class="hl" id="hl"><div class="rev"><i class="n"></i><i class="s1"></i><i class="c"></i><i class="s2"></i><i class="ln"></i></div><b class="bar"></b></div><div class="htag"></div><h1 class="hh1"></h1><p class="hsub"></p><div class="route"><span data-m="r1"></span><i class="dot"></i><svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M0 7 C25 -2 75 16 100 7" vector-effect="non-scaling-stroke"/></svg><i class="dot"></i><span data-m="r2"></span></div><div class="stats"><div class="chip"><b data-n="toplam">0</b><span data-m="s1"></span></div><div class="chip"><b data-n="turk">0</b><span data-m="s2"></span></div><div class="chip"><b data-n="misir">0</b><span data-m="s3"></span></div></div></div><div class="sag"></div>';heroKur();}
   kapi.querySelector('.sag').innerHTML=`<div class="dil">${['tr','en','ar'].map(d=>`<button type="button" data-dil="${d}" class="${DIL===d?'on':''}">${d.toUpperCase()}</button>`).join('')}</div>${k}<div class="dip">© ${new Date().getFullYear()} NSCS GROUP</div>`;
-  kapi.querySelector('.sol .nl text').textContent=T('FİRMA REHBERİ');nlTag();
+  const so=kapi.querySelector('.sol');so.querySelector('.htag').textContent=T('FİRMA REHBERİ');so.querySelector('.hh1').innerHTML=m('h1');so.querySelector('.hsub').textContent=m('sub');
+  so.querySelectorAll('[data-m]').forEach(x=>x.textContent=m(x.dataset.m));so.querySelectorAll('[data-n]').forEach(x=>{if(x._bitti)x.textContent=S[x.dataset.n];});
   for(const id in eski){const i=$('#'+id);if(i)i.value=eski[id];}
   if(!logoU)logoAl();
 }
