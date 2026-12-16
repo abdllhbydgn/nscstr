@@ -1682,7 +1682,8 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
     'Yeni firma bulunamadı; yayınlanacak bir şey yok.':['No new companies found; nothing to publish.','لم يتم العثور على شركات جديدة؛ لا شيء للنشر.'],
     'Bulunan yeni firmalar':['New companies found','الشركات الجديدة التي تم العثور عليها'],
     'firma bulundu. Yayınla deyince rehberde herkese görünür.':['companies found. They become visible to everyone in the directory once you publish.','شركة تم العثور عليها. تظهر للجميع في الدليل بعد النشر.'],
-    'firmanın boş bilgisi (telefon, e-posta, adres, web) tamamlanacak.':['companies will get their empty details (phone, e-mail, address, web) filled in.','شركات سيتم استكمال بياناتها الفارغة (هاتف، بريد، عنوان، موقع).'],
+    'firma zaten kayıtlı; bulunan bilgiler aynı firmada birleştirilecek:':['companies are already listed; the details found will be merged into the same company:','شركات مسجلة بالفعل؛ سيتم دمج المعلومات التي عُثر عليها في نفس الشركة:'],
+    'Telefon':['Phone','الهاتف'],'Adres':['Address','العنوان'],'E-posta':['E-mail','البريد الإلكتروني'],'Web':['Web','الموقع'],'Yetkili':['Contact','المسؤول'],'Ürün':['Product','المنتج'],
     'Yayınla':['Publish','نشر'],'Yeniden tara':['Search again','ابحث مجدداً'],'Şimdi değil':['Not now','ليس الآن'],'Yayınlanıyor…':['Publishing…','جارٍ النشر…'],
     'Yayınlandı. Üyeler birkaç dakika içinde yeni firmaları görür.':['Published. Members will see the new companies within a few minutes.','تم النشر. سيرى الأعضاء الشركات الجديدة خلال دقائق.'],
     'Yayınlanamadı. Yayın kapalı olabilir.':['Could not publish. Publishing may be turned off.','تعذر النشر. قد يكون النشر متوقفاً.']});
@@ -1692,12 +1693,12 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
   const yenileOku=async()=>{await sdk();ana=await anaOku()||ana;deg=await degOku();pub=await acikOku()||pub;tazele();logoIs=logoYukle();uyeyeGonder(false);};
   const uyu=k=>new Promise(r=>setTimeout(r,k));
   const bitisBekle=async()=>{for(let i=0;i<400;i++){let x=null;try{x=await hz('/durum');}catch(e){}if(x&&!x.calisiyor)return x;await uyu(6000);}return null;};
-  const LISTE_AD={turk:'Türk',misir:'Mısır',acente:'Acente'};
+  const LISTE_AD={turk:'Türk',misir:'Mısır',acente:'Acente'},ALAN_AD={tel:'Telefon',adres:'Adres',mail:'E-posta',web:'Web',yetkili:'Yetkili',urun:'Ürün'};
   const bulunanGoster=b=>{
     const y=(b&&b.yeni)||[],g=(b&&b.guncellenen)||[];
     if(!y.length&&!g.length){bildir(T('Yeni firma bulunamadı; yayınlanacak bir şey yok.'));return;}
     const ic=(y.length?`<p style="margin:6px 0"><b>${y.length}</b> ${esc(T('firma bulundu. Yayınla deyince rehberde herkese görünür.'))}</p>`+y.slice(0,40).map(f=>`<p style="margin:2px 0;text-align:start">• <b>${esc(f.ad)}</b>${f.sehir?' · '+esc(f.sehir):''} · ${esc(T(LISTE_AD[f.liste]||''))}</p>`).join('')+(y.length>40?`<p>…</p>`:''):'')
-      +(g.length?`<p style="margin:8px 0"><b>${g.length}</b> ${esc(T('firmanın boş bilgisi (telefon, e-posta, adres, web) tamamlanacak.'))}</p>`:'')
+      +(g.length?`<p style="margin:8px 0 4px"><b>${g.length}</b> ${esc(T('firma zaten kayıtlı; bulunan bilgiler aynı firmada birleştirilecek:'))}</p>`+g.slice(0,40).map(f=>`<p style="margin:2px 0;text-align:start">• <b dir="auto">${esc(f.ad)}</b> · ${esc((f.alanlar||[]).map(a=>T(ALAN_AD[a]||a)).join(', '))}</p>`).join(''):'')
       +`<button class="is" id="tara_yayin"><b>${esc(T('Yayınla'))}</b></button><button class="is" id="tara_yeni">${esc(T('Yeniden tara'))}</button><button class="is" data-muskapat="1">${esc(T('Şimdi değil'))}</button>`;
     taraKutu(T('Bulunan yeni firmalar'),'',ic);
     const yb=document.getElementById('tara_yayin');
