@@ -1029,7 +1029,7 @@ function araMetin(f){const p=[],topla=(v,k)=>{if(v==null||typeof v==='boolean'||
 function araSirala(l,q){const duz=s=>sade(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim(),w=q.map(duz).filter(Boolean),s=w.join(' ');
   const puan=f=>{const a=duz(f.ad),k=a.split(' ');if(a===s)return 0;if(a.startsWith(s+' '))return 1;if(w.every(x=>k.includes(x)))return 2;if(a.startsWith(s))return 3;if(w.every(x=>k.some(y=>y.startsWith(x))))return 4;if(w.every(x=>a.includes(x)))return 5;const b=duz(f.alt||'');return w.every(x=>b.includes(x))?6:7;};
   const P=new Map(l.map(f=>[f,puan(f)]));return l.slice().sort((x,y)=>P.get(x)-P.get(y)||String(x.ad).localeCompare(String(y.ad),'tr',{sensitivity:'base'}));}
-function araAdda(f,q){const duz=s=>sade(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim(),k=duz((f.ad||'')+' '+(f.alt||'')).split(' '),w=q.map(duz).filter(Boolean);return w.length>0&&w.every(x=>k.some(y=>y.startsWith(x)));}
+function araAdda(f,q){const duz=s=>sade(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim(),k=' '+duz((f.ad||'')+' '+(f.alt||'')),w=q.map(duz).filter(Boolean);return w.length>0&&w.every(x=>k.includes(' '+x));}
 let araSon='',araHepsi=false;
 Object.assign(SOZLUK,{'sonuç daha göster':['more results','نتائج أخرى']});
 //ARAMA-SONU
