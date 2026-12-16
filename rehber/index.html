@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'">
 <title>Firma Rehberi</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Mısır’da Türk ve Mısır firmaları, acenteler: iletişim ve üretim bilgileri"><meta property="og:type" content="website"><meta property="og:title" content="NSCS Firma Rehberi"><meta property="og:description" content="Mısır’da 1.100’den fazla firma: iletişim ve üretim bilgileri"><meta property="og:url" content="https://abdllhbydgn.github.io/nscstr/rehber/"><meta property="og:image" content="https://abdllhbydgn.github.io/nscstr/rehber/kart.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="data:image/png;base64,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"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAilSURBVHhe7Z09iJxVFIZTW9qIjWAjWAgpLIQ0ARtJI1bBylTapUyXLp2pkiqkCdhImoCFRSCNYBFII1ZiI/4mGjWbGPPjz8g7MpvdM7s7s7vf99333PM88Dbb7Mydeb659577c2QGUJgj8Q8AlUAAKA0CQGkQAEqDAFAaBIDSIACUBgGgNAgApUEAKA0CQGlGEWDj3Idklzy8em32+LPP18pf33wbmxYGZhQBvnvuBTJSbh89Nvv5rXfmuXvy1KZYC2n+ffQ4fhywBwjQaSTIL2+/u/mr8+TmrfgxAQLUy+033pzdO3N29ucnn87+uXcvfnTlQIDikRD6lXj61dfxYywBApDNaHzx4PKVUuMIBCBL+fHl1+a/ChW6SAhAds33z780Hy/8fftO/Ii7AQHIyvzw4iuzPz76OH7MXYAAZO1oWrW3bhECkH1F44NH12/EjzwtCEAOlN9Pn4kfe0oQgBw4v71/On706UAAcqhIgsx1AwQgh44Gx1klQAAySLJKgABksGQcEyAAGTRaZZoJBCCDRlXjTDvZEIAMnjvHT6QZDyAAGSUbZ8/Fr4UlCEBGy9MvvoxfDTsQgIwWdYXcQQAyatxnhRCAjBrtOXYGAcjocf4VQAAyen569XXbaVEEIJPEdUslApBJopPqHOlaAGe0XCAehhuzcf7C5tmfWm2pZQbxPWaK4+kSCJAMFZfuX7w0FyK+X/dIaDcQIDE6zlB7c7P8MujkOTcQoAN0VInW4sf37xi35REI0BE6Al1P2dgOTnFbJIcAnaFfA1VfY1u4xK0yjAAdoqKT6yBZ5406FcUQoFP0JdNqzNgmDnG6rQYBOkazRHrixnZpHU3juoAAnaMlCLFdWsfp9AgEKIDboNipHoAABXD8FXA5Zh0BCqABsY41j+3TMi5HpyBAEXTVUWyflnGpCCNAEbQrK7ZPy2i1qwMIUAT1uWP7tIzLLTMIUAin2SCXHWIIUAjtyopt1Cq6kNsBBCiE05Jp7XJzAAEK4SSAy3IIBCiEnrqxjVqFMcAEge04CcAs0ASB7Wj/cGyjVnFZEo0AhXAaA7AUYoLAdu6ePLXURq3CYrgJAtvRGZ2xjVrFBQQogk5li+3TKlqZ6gICFMFpMRwbYiYKPMNpBogtkRMF/kcbYpyOT3QpggkEKIBT90dxmQIVCFAAp2XQmolyAgE6x+3p79T/FwjQMSo2uW2Gd7swDwE6xfWQXJcK8AIE6BDXw3HdToYWCNAZrl9+xWUTzFYQoCOcv/yqQzgdi74AATpBT1e3Ae/W6GAuRxAgOaqqOq3y3Ck6ot3xilSBAAnRlynDF38R16e/QABjdMGFjhDUGTqLy7IdpzZXxeUc0J3oWoB48/pU0YbvxQ3ve0VPRh1WtTXutzzuN9qF5kzXApC2Ud/f+ekvEICMFsd5/wgCkFGi8UoGEIAMHtUjXKc9IwhABo8mArKAAGTQuJz6vC4IQAaLpnGzgQBkkOjL77bWfx0QgBw6v773geVKz3VAAHKoOK/zWQcEIAdOhkLXKhCA7Dta4vDw6rX4sacEAci+oiJXpnn+VSAAWSt66muOP+tgdzcQgKyMljQ7HWc4JAhAdo023/TU3dkJBCBL0QkOPczwrAMCkM1oCbP2GvfWz98LBCgebcHcOH+h2z7+KhCgYNTF0Y0x7tsVpwABCkRTmFqspmlMt9OZW4MAHebO8RPzNTrqz+toFdgdBOgkGsA+uXkrfhSwAgToKLp9JeOa/JYgQGfRANfpFkZ3EKDTqEtE/381XQsQjyJcFa15WRxR6HzU+Lrh12A1XQswBKqKaj2M1r9LEtcLKPaKtiwyNtgZBDgAkkLz6fpixf/pGv2iMUu0DAIcEp2AtnH23LzYFP+/Y7TsAZ6BAAOhtTRZukeZT3EYGgQYGA06M/waqFrMuAABRkGLzDJcdKErlqoviEOAkXC9qT1GU6WVJUCAEZEEGcYFlSVAgJFxvrx6a6pKgAATQHfIFwSYCNULMiyvkASVtkciwIRoSUV8jY7RDFaVKVIEmBgdNxJfp2M0bqlQLEOABmRZQ6SN872DAA3QkzVDoUzp/YAsBGiEZlsyLJnQa+x5FSkCNCTLeEC/Vr2OBxCgMdp9Fl+3Y7ThvkcQoDFZ6gNKj9srEcAA7S6Lr90xGg/0ttEeAUzQlGN8/Y7pbTyAACZkmhrVFtBeQAAjNN0Y34Nrerk5BgHM0NEr8X04RrvJeugKIYAZ865QgqXTSg9TowhgiGZaMlSJlUfXb8SXnwoEMEXn98T34xjVMDIvnUYAY7JUibW6NSsIYIx2ZmXpCmW9egkBzHlw+crS+3KMukIZZ4UQIAFZukIZN9AgQAIydYWy7R1AgCRk6QqphpGpK4QAicjSFVI1OwsIkIgsXaFMy6YRIBlZukL6tcoAAiQkS1coww4yBEiItlHqCMP4ft2i16jX6gwCJEVP1/h+HeO+TAIBEpPh2HXFecUoAiQmS1fIefMMAiQnS1fIdR8xAnRAhq7QvDZgePkGAnRAlsO1dDWrGwjQCQ+vXlt6/45RIc8JBOiIDPcOuNUGEKAjsnSFnGoDCNAZWbpCLrUBBOiQDF0hl9oAAnRIlq6QQ20AATpFXYzYHm5xqA0gQMfo6MLYJm5pXRtAgI7RiW0ZukItawMI0DkZukItawMIUIAMXaFWtQEEKECWrlCL2gACFEE3usT2cUuL2gACFCLDRXxT1wYQoBB6uuopG9vJKVPXBhCgGBm6QlPWBhCgIBm6QlPVBhCgIBm6QlPVBhCgKBm6QlPUBhCgMJpxiW3mlrFrAwhQmPmdxEePLbWbU8auDSBAcXSjS2w3t4xZG0AAsO8KjVkbQABI0RUaqzaAADAnQ1dojNrAKALojiiHwP7QiRKxDZ1y/+Kl+JIPzSgCAGQBAaA0CAClQQAoDQJAaRAASoMAUBoEgNIgAJQGAaA0CACl+Q+eZZ4VnacMzgAAAABJRU5ErkJggg==">
@@ -1953,6 +1953,66 @@ function ustDugme(uyeMi){
   const yaz=()=>{(c.querySelector('em')||c).textContent=m('cikis');c.title=m('cikis');if(y)y.textContent='🔒 '+m('yonetim');};
   yaz();document.addEventListener('click',e=>{if(e.target.closest?.('[data-dil]'))setTimeout(yaz);});
 }
+// ---- tanitim videosu: uye, video bitmeden rehberi kullanamaz (ziyaret basina bir kez) ----
+function videoKapisi(){
+  try{if(sessionStorage.getItem('fr_video')==='1')return;}catch(e){}
+  const ALT=[[0.7,8.22,"NSCS Firma Rehberi'ne hoş geldiniz! Abdullah Baydoğan ve NSCS ile şirketiniz uçuşa hazır!","أهلاً بكم في دليل شركات NSCS! مع عبد الله بايدوغان وNSCS، شركتكم جاهزة للانطلاق!"],[9.12,13.56,"Web sitesi mi lazım? Tasarlayıp yalnızca bir günde yayına alıyoruz!","تحتاجون موقعاً إلكترونياً؟ نصممه ونطلقه في يوم واحد فقط!"],[18.62,24.01,"Alıcıları ve iş ortaklarını kazanan profesyonel bir company profile ile güçlü bir ilk izlenim bırakın!","اتركوا انطباعاً أولاً قوياً بملف تعريفي احترافي يكسب العملاء والشركاء!"],[24.91,32.79,"Büyük bir marka denetimi mi geliyor? Sizi hazırlıyoruz! Sosyal uygunluk, kalite, iş güvenliği ve çevre!","تدقيق علامة تجارية كبيرة قادم؟ نجهزكم! الامتثال الاجتماعي والجودة والسلامة والبيئة!"],[33.69,41.6,"Müşteri denetimleriniz bizde! Bulgular, aksiyon planları, kanıtlar. Her madde kapanana kadar takip ediyoruz!","تدقيقات عملائكم علينا! الملاحظات وخطط العمل والأدلة. نتابع كل بند حتى إغلاقه!"],[42.5,49.56,"Sertifika mı lazım? Sizin için alıyoruz! Baştan sona hızlı, kolay ve sorunsuz!","تحتاجون شهادات؟ نحصل عليها لكم! بسرعة وسهولة وبدون تعقيد!"],[50.46,57.3,"Size gerçekten çalışan bir kalite yönetim sistemi kuruyoruz! Prosedürler, formlar, eğitim ve takip!","نبني لكم نظام إدارة جودة يعمل فعلاً! إجراءات ونماذج وتدريب ومتابعة!"],[58.2,66.23,"Ekibinizi güçlendiriyoruz! İş güvenliği, yangın, kalite kontrol, kimyasal güvenlik. Hepsi her denetime hazır!","نقوي فريقكم! السلامة المهنية والحريق ومراقبة الجودة والسلامة الكيميائية. كلها جاهزة لأي تدقيق!"],[67.13,73.76,"Organiğe mi geçiyorsunuz? Organik ve geri dönüştürülmüş süreçlerinizi pamuktan sevkiyata, izlenebilir şekilde kuruyoruz!","تتجهون للعضوي؟ نجهز عملياتكم العضوية والمعاد تدويرها، بتتبع كامل من القطن إلى الشحن!"],[74.66,79.9,"Şirketinizi birlikte büyütelim! Bugün arayın ya da WhatsApp'tan yazın!","لننمِّ شركتكم معاً! اتصلوا بنا اليوم أو راسلونا على واتساب!"]];
+  const Y={
+    tr:{bas:'Rehbere girmeden önce kısa videomuzu izleyin',izle:'▶  Videoyu izle',devam:'▶  Devam et',gir:'Rehbere gir  →',kalan:'Rehber {s} saniye sonra açılacak',bitti:'Teşekkürler, rehber hazır',hata:'Video yüklenemedi. İnternetinizi kontrol edin.',tekrar:'Tekrar dene',cik:'Çıkış'},
+    en:{bas:'Please watch our short video before entering the directory',izle:'▶  Watch the video',devam:'▶  Continue',gir:'Enter the directory  →',kalan:'The directory opens in {s} seconds',bitti:'Thank you, the directory is ready',hata:'The video could not load. Check your connection.',tekrar:'Try again',cik:'Sign out'},
+    ar:{bas:'شاهد الفيديو القصير قبل دخول الدليل',izle:'▶  شاهد الفيديو',devam:'▶  تابع',gir:'ادخل إلى الدليل  ←',kalan:'يُفتح الدليل بعد {s} ثانية',bitti:'شكراً، الدليل جاهز',hata:'تعذر تحميل الفيديو. تحقق من الإنترنت.',tekrar:'حاول مرة أخرى',cik:'خروج'}};
+  const t=k=>(Y[DIL]||Y.tr)[k];
+  const st=document.createElement('style');
+  st.textContent=`#frv{position:fixed;inset:0;z-index:2147483646;background:#1e2127;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:16px 14px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;font-family:"Segoe UI",system-ui,sans-serif;text-align:center}
+#frv h2{font-size:21px;line-height:1.35;font-weight:600;margin:0;max-width:760px}
+#frv .kutu{position:relative;width:min(100%,1100px,calc((100vh - 230px) * 16 / 9));min-width:min(100%,300px);aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#frv video{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+#frv .ort{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(30,33,39,.55)}
+#frv .ort[hidden],#frv button[hidden],#frv .alt[hidden]{display:none}
+#frv button{font:inherit;cursor:pointer;border:0;border-radius:999px;background:#ff7f00;color:#fff;font-weight:700;font-size:19px;padding:14px 30px;min-height:48px}
+#frv .cz{width:min(100%,1100px);height:6px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden;direction:ltr}
+#frv .cz i{display:block;height:100%;width:0;background:#ff7f00}
+#frv .dur{font-size:15px;color:#c9ced6;min-height:20px}
+#frv .alt{display:none;max-width:560px;min-height:92px}
+#frv .alt b{display:block;font-size:16px;line-height:1.4;font-weight:600}
+#frv .alt span{display:block;font-size:16px;line-height:1.5;color:#ffb066;margin-top:6px}
+#frv .cik{background:none;color:#9aa1ab;font-size:13px;font-weight:600;padding:8px 14px;min-height:36px;text-decoration:underline}
+@media(max-width:900px){#frv .alt:not([hidden]){display:block}#frv h2{font-size:18px}}`;
+  document.head.appendChild(st);
+  const d=document.createElement('div');d.id='frv';d.dir=DIL==='ar'?'rtl':'ltr';
+  d.innerHTML='<h2></h2><div class="kutu"><video playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback></video><div class="ort"><button type="button" class="oyna"></button></div></div><div class="cz"><i></i></div><div class="dur"></div><div class="alt" hidden><b></b><span dir="rtl"></span></div><button type="button" class="gir" hidden></button><button type="button" class="cik" id="uk_cik"></button>';
+  const q=s=>d.querySelector(s),v=q('video'),ort=q('.ort'),oyna=q('.oyna'),gir=q('.gir'),dur=q('.dur'),cz=q('.cz i'),alt=q('.alt');
+  let en=0,bitti=false,hata=0;
+  const yaz=()=>{d.dir=DIL==='ar'?'rtl':'ltr';q('h2').textContent=t('bas');q('.cik').textContent=t('cik');gir.textContent=t('gir');
+    oyna.textContent=hata?t('tekrar'):en>0.3?t('devam'):t('izle');
+    if(hata)dur.textContent=t('hata');else if(bitti)dur.textContent=t('bitti');
+    else dur.textContent=t('kalan').replace('{s}',Math.max(1,Math.ceil((v.duration||86)-en)));};
+  v.src='tanitim.mp4?v=1';
+  const kilit=on=>[...document.body.children].forEach(x=>{if(x!==d&&!/^(SCRIPT|STYLE)$/.test(x.tagName))x.inert=on;});
+  document.body.appendChild(d);kilit(true);yaz();
+  const bekci=new MutationObserver(()=>kilit(true));bekci.observe(document.body,{childList:true});
+  oyna.onclick=()=>{if(hata){v.load();if(en)v.addEventListener('loadedmetadata',()=>{v.currentTime=en;},{once:true});}
+    v.play().then(()=>{ort.hidden=true;}).catch(()=>{ort.hidden=false;});};
+  v.addEventListener('playing',()=>{ort.hidden=true;alt.hidden=false;if(hata<2)gir.hidden=!bitti;hata=0;yaz();});
+  v.addEventListener('pause',()=>{if(!bitti&&!v.ended){ort.hidden=false;yaz();}});
+  v.addEventListener('timeupdate',()=>{
+    if(!v.seeking&&v.currentTime<=en+1.5)en=Math.max(en,v.currentTime);
+    cz.style.width=(100*en/(v.duration||86))+'%';
+    const a=ALT.find(x=>en>=x[0]-0.2&&en<x[1]+0.6);
+    alt.querySelector('b').textContent=a?a[2]:'';alt.querySelector('span').textContent=a?a[3]:'';
+    yaz();});
+  v.addEventListener('seeking',()=>{if(v.currentTime>en+1)v.currentTime=en;});
+  v.addEventListener('ratechange',()=>{if(v.playbackRate!==1)v.playbackRate=1;});
+  v.addEventListener('ended',()=>{
+    if(en<(v.duration||86)-2){v.currentTime=en;return;}
+    bitti=true;cz.style.width='100%';gir.hidden=false;ort.hidden=true;yaz();
+    try{sessionStorage.setItem('fr_video','1');}catch(e){}});
+  // baglanti yoksa uye kilitli kalmasin: iki basarisiz denemeden sonra giris acilir
+  v.addEventListener('error',()=>{hata++;ort.hidden=false;if(hata>=2)gir.hidden=false;yaz();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.isConnected)v.pause();});
+  gir.onclick=()=>{bekci.disconnect();kilit(false);v.pause();v.removeAttribute('src');v.load();d.remove();st.remove();};
+  d.addEventListener('click',e=>{if(e.target.closest('[data-dil]'))setTimeout(yaz);});
+}
 async function kilitAc(k64,prof,ek){
   let k,p;
   try{k=await crypto.subtle.importKey('raw',b64coz(k64),'AES-GCM',false,['decrypt']);p=await coz2('veri.sifreli',k);}catch(e){console.warn(e);return goster('kurulum');}
@@ -1963,7 +2023,7 @@ async function kilitAc(k64,prof,ek){
   odeme=p.odeme?.iban||p.odeme?.usd?p.odeme:null;
   acik=uyeMi&&prof.ozellik===true;istekVar=!!prof?.istek;document.body.classList.toggle('acik',acik);
   hak=acik?hakOku(prof):0;if(uyeMi)addEventListener('click',topluBekci,true);
-  window.rehberAc(p);kapi.remove();kapi=null;
+  window.rehberAc(p);kapi.remove();kapi=null;if(uyeMi)videoKapisi();
   ustDugme(uyeMi);if(uyeMi){koru(kullanici.email);pasifDugmeler();window.pasifKart=pasifKart;}
   coz2('logolar.sifreli',k).then(window.logoEkle).catch(()=>{});
 }
