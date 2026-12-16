@@ -1018,12 +1018,17 @@ function ciz(){
 }
 // arama: firmanin TUM alanlarinda (ad, yetkili, telefon, e-posta, sehir, adres, urun, sektor, musteri...) arar; logo ve kimlik hariç
 function araMetin(f){const p=[],topla=(v,k)=>{if(v==null||typeof v==='boolean'||k==='logo'||k==='id')return;if(Array.isArray(v))v.forEach(x=>topla(x));else if(typeof v==='object')Object.keys(v).forEach(z=>topla(v[z],z));else p.push(String(v));};topla(f);const t=p.join(' ');return kucuk(t)+' '+sade(t);}
+//ARAMA-BASI
+function araSirala(l,q){const duz=s=>sade(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim(),w=q.map(duz).filter(Boolean),s=w.join(' ');
+  const puan=f=>{const a=duz(f.ad),k=a.split(' ');if(a===s)return 0;if(a.startsWith(s+' '))return 1;if(w.every(x=>k.includes(x)))return 2;if(a.startsWith(s))return 3;if(w.every(x=>k.some(y=>y.startsWith(x))))return 4;if(w.every(x=>a.includes(x)))return 5;const b=duz(f.alt||'');return w.every(x=>b.includes(x))?6:7;};
+  const P=new Map(l.map(f=>[f,puan(f)]));return l.slice().sort((x,y)=>P.get(x)-P.get(y)||String(x.ad).localeCompare(String(y.ad),'tr',{sensitivity:'base'}));}
+//ARAMA-SONU
 function liste(){
   const q=kucuk($('#ara').value).split(/\s+/).filter(Boolean),uyar=(m,w)=>m.includes(w)||m.includes(sade(w));
   aramada=q.length>0;
   gorunen=aramada?veri('tumu').filter(f=>{const ad=araMetin(f);return q.every(w=>uyar(ad,w));}):veri(sayfa).filter(f=>[...acik].every(k=>FILTRE[k][1](f))&&(!sehirF||kucuk(sehirAd(f))===kucuk(sehirF))&&(!grupF||grupta(f,grupF))&&(!musF||calisir(f,musF)));
-  if(siraF==='ad')gorunen.sort((a,b)=>kisaUnvan(a.ad).localeCompare(kisaUnvan(b.ad),'tr',{sensitivity:'base'})||a.ad.localeCompare(b.ad,'tr'));
-  if(siraF==='kapasite')gorunen.sort((a,b)=>kapasiteSayi(b)-kapasiteSayi(a));
+  if(aramada)gorunen=araSirala(gorunen,q);else if(siraF==='ad')gorunen.sort((a,b)=>kisaUnvan(a.ad).localeCompare(kisaUnvan(b.ad),'tr',{sensitivity:'base'})||a.ad.localeCompare(b.ad,'tr'));
+  if(!aramada&&siraF==='kapasite')gorunen.sort((a,b)=>kapasiteSayi(b)-kapasiteSayi(a));
   $('#say').textContent=gorunen.length+' '+T('firma');
   if(!gorunen.includes(secili))secili=null;
   $('#liste').innerHTML=gorunen.map((f,i)=>`<div class="satir ${f===secili?'on':''}" data-i="${i}"><div class="kim">${avatar(f)}<div><b>${bayrak(f)}${esc(kisaUnvan(f.ad))}</b><span>${esc(kisaUnvan(T(f.alt))||CV(f.urun)||CV(f.sektor))}</span></div></div><div><span>${esc(CVY(f.yetkili))}</span><span>${esc(f.mail)}</span></div><div><span>${esc(CV(f.sehir))}</span><span class="mus">${esc(musListe(f).slice(0,3).map(T).join(' · '))}</span></div><em class="ac">${T('Firma Kartı')}</em></div>`).join('')||`<div class="satir">${T('Sonuç yok')}</div>`;
