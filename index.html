@@ -1679,5 +1679,50 @@
         document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.classList.contains('hidden')) kapat(); });
     })();
     </script>
+    <!-- Ana sayfa tanıtım videosu: açılışta ortada çıkar (her açılışta; isteyen kapatır, izlemek zorunlu değil) -->
+    <style>[dir="rtl"] #tvKapat i { transform: scaleX(-1); }</style>
+    <div id="tvModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-3 bg-slate-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="tvBaslik">
+        <div class="bg-slate-900 rounded-2xl shadow-2xl overflow-hidden border border-slate-700" style="width:min(960px,100%,calc((100vh - 120px) * 16 / 9))">
+            <div class="flex items-center justify-between gap-3 px-4 py-2.5">
+                <h2 id="tvBaslik" class="text-sm sm:text-base font-extrabold text-white"></h2>
+                <button type="button" id="tvKapat" class="shrink-0 inline-flex items-center gap-2 bg-white hover:bg-brand-600 text-slate-900 hover:text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full transition"><span></span><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
+            </div>
+            <div class="relative bg-black" style="aspect-ratio:16/9">
+                <video id="tvVideo" class="absolute inset-0 w-full h-full" controls muted playsinline preload="none" poster="tanitim-kapak.jpg"></video>
+                <button type="button" id="tvSes" class="absolute top-2 end-2 sm:top-3 sm:end-3 inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold px-3 sm:px-4 py-2 rounded-full shadow-lg"><i class="fa-solid fa-volume-high"></i><span></span></button>
+            </div>
+        </div>
+    </div>
+    <button type="button" id="tvAc" class="fixed bottom-8 left-4 z-40 hidden items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold px-4 py-3 rounded-full shadow-2xl border-2 border-brand-500"><i class="fa-solid fa-circle-play text-brand-500 text-base"></i><span></span></button>
+    <script>
+    (function () {
+        var YAZI = { tr: ['Tanıtım Videosu', 'Sesi aç', 'Videoyu izle', 'Videoyu geç'], en: ['Introduction Video', 'Sound on', 'Watch video', 'Skip video'], ar: ['فيديو تعريفي', 'تشغيل الصوت', 'شاهد الفيديو', 'تخطي الفيديو'] };
+        var m = document.getElementById('tvModal'), v = document.getElementById('tvVideo'), ses = document.getElementById('tvSes'), ac = document.getElementById('tvAc'), x = document.getElementById('tvKapat');
+        function yaz() {
+            var t = YAZI[document.documentElement.lang] || YAZI.tr;
+            document.getElementById('tvBaslik').textContent = t[0]; ses.querySelector('span').textContent = t[1];
+            ac.querySelector('span').textContent = t[2]; x.querySelector('span').textContent = t[3];
+        }
+        function goster() {
+            if (!v.getAttribute('src')) v.src = 'tanitim.mp4?v=1';
+            v.muted = true; ses.hidden = false;
+            m.classList.remove('hidden'); m.classList.add('flex'); ac.classList.add('hidden'); ac.classList.remove('flex');
+            document.body.style.overflow = 'hidden';
+            var p = v.play(); if (p) p.catch(function () {});
+        }
+        function kapat() {
+            v.pause(); m.classList.add('hidden'); m.classList.remove('flex'); ac.classList.remove('hidden'); ac.classList.add('flex');
+            document.body.style.overflow = '';
+        }
+        ses.addEventListener('click', function () { v.muted = false; v.currentTime = 0; v.play(); ses.hidden = true; });
+        v.addEventListener('volumechange', function () { if (!v.muted) ses.hidden = true; });
+        x.addEventListener('click', kapat); ac.addEventListener('click', goster);
+        m.addEventListener('click', function (e) { if (e.target === m) kapat(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.classList.contains('hidden')) kapat(); });
+        new MutationObserver(yaz).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+        yaz();
+        goster();
+    })();
+    </script>
 </body>
 </html>
