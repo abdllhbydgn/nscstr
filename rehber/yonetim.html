@@ -1547,7 +1547,7 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
     'PDF indirildi; açılan e-postaya ekleyip gönderin.':['PDF downloaded; attach it to the e-mail that opens and send.','تم تنزيل ملف PDF؛ أرفقه بالرسالة التي تفتح ثم أرسل.'],'Silindi. Silinenler düğmesinden geri alabilirsiniz.':['Deleted. You can restore it with the Deleted button.','تم الحذف. يمكنك استرجاعه من زر المحذوفات.']});
   const CONF={apiKey:'AIzaSyBPMQTrPrZzxG68TnMsmeEd5cDOUej_cjs',projectId:'ems-csr-dashboard-3f420',appId:'1:95779649376:web:1d2732971a8ebba9229005'};
   const LISTELER=['turk','misir','acente'];
-  let fb=null,hazir=null,ana=null,deg={},pub=null,mesaj='',kotu=false;
+  let fb=null,hazir=null,ana=null,deg={},pub=null,mesaj='',kotu=false,pubIz='';
   const sdk=()=>hazir||(hazir=(async()=>{
     const al=d=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='/nscsportal/lib/firebase-'+d+'-compat.js';s.onload=ok;s.onerror=no;document.head.appendChild(s);});
     await al('app');await Promise.all([al('auth'),al('firestore')]);
@@ -1563,9 +1563,9 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
   // herkese açık sayfadaki liste: haftalık taramada bulunan yeni firmalar buradan; logolar ayrı dosyadan, sonradan
   let logolar={};
   const paket=async d=>{try{await sdk();const s=await fb.db.collection('fr_config').doc('anahtar').get();if(!s.exists)return null;
-    const k=await crypto.subtle.importKey('raw',b64coz(s.data().k),'AES-GCM',false,['decrypt']),r=await fetch(d,{cache:'no-cache'});if(!r.ok)return null;
-    const u=b64coz((await r.text()).trim()),duz=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},k,u.subarray(12));
-    return await new Response(new Blob([duz]).stream().pipeThrough(new DecompressionStream('gzip'))).json();}catch(e){console.warn(e);return null;}};
+    const k=await crypto.subtle.importKey('raw',b64coz(s.data().k),'AES-GCM',false,['decrypt']),r=await fetch(d==='veri.sifreli'?d+'?t='+Date.now():d,{cache:'no-cache'});if(!r.ok)return null;
+    const metin=(await r.text()).trim(),u=b64coz(metin),duz=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},k,u.subarray(12));
+    const j=await new Response(new Blob([duz]).stream().pipeThrough(new DecompressionStream('gzip'))).json();if(d==='veri.sifreli')pubIz=metin.slice(0,16);return j;}catch(e){console.warn(e);return null;}};
   const logoYukle=async()=>{const j=await paket('logolar.sifreli');if(!j)return;logolar=j;
     if(!D)return;for(const l of LISTELER)for(const f of D[l])if(f.logo===undefined&&logolar[f.id])f.logo=logolar[f.id];if(sayfa!=='panel'||aramada)ciz();};
   const acikOku=async()=>{const p=await paket('veri.sifreli');return p?{...p.veri,sozluk:p.sozluk}:null;};
@@ -1708,7 +1708,7 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
     'firma zaten kayıtlı; bulunan bilgiler aynı firmada birleştirilecek:':['companies are already listed; the details found will be merged into the same company:','شركات مسجلة بالفعل؛ سيتم دمج المعلومات التي عُثر عليها في نفس الشركة:'],
     'Telefon':['Phone','الهاتف'],'Adres':['Address','العنوان'],'E-posta':['E-mail','البريد الإلكتروني'],'Web':['Web','الموقع'],'Yetkili':['Contact','المسؤول'],'Ürün':['Product','المنتج'],
     'Yayınla':['Publish','نشر'],'Yeniden tara':['Search again','ابحث مجدداً'],'Şimdi değil':['Not now','ليس الآن'],'Yayınlanıyor…':['Publishing…','جارٍ النشر…'],
-    'Yayınlandı. Üyeler birkaç dakika içinde yeni firmaları görür.':['Published. Members will see the new companies within a few minutes.','تم النشر. سيرى الأعضاء الشركات الجديدة خلال دقائق.'],
+    'Yayınlandı. Sayılar 1-2 dakika içinde kendiliğinden güncellenir.':['Published. The numbers update by themselves in 1-2 minutes.','تم النشر. تتحدث الأرقام تلقائياً خلال دقيقة أو دقيقتين.'],
     'Yayınlanamadı. Yayın kapalı olabilir.':['Could not publish. Publishing may be turned off.','تعذر النشر. قد يكون النشر متوقفاً.']});
   /* tarama: bu bilgisayardaki küçük tarama programı (tarama-hizmeti.js) çağrılır; yalnız 127.0.0.1, yalnız bu sayfadan.
      Arama yayınlamaz; bulunanlar ekranda gösterilir, "Yayınla" deyince herkese yayınlanır. Sayfa yenilense de iş hizmette sürer. */
@@ -1734,7 +1734,7 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
         const x=await bitisBekle();
         musKutu.style.display='none';
         const ok=x&&x.yayin&&/guncellendi|yok\./i.test(x.yayin.metin||'')&&!/kapali/i.test(x.yayin.metin||'');
-        bildir(T(ok?'Yayınlandı. Üyeler birkaç dakika içinde yeni firmaları görür.':'Yayınlanamadı. Yayın kapalı olabilir.'),!ok);
+        bildir(T(ok?'Yayınlandı. Sayılar 1-2 dakika içinde kendiliğinden güncellenir.':'Yayınlanamadı. Yayın kapalı olabilir.'),!ok);
         if(ok)try{await yenileOku();}catch(e){}
       }catch(e){musKutu.style.display='none';bildir(T('Bağlanılamadı. İnterneti kontrol edin.'),true);}
     };
@@ -1776,6 +1776,18 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
     catch(e){bildir(T('Bağlanılamadı. İnternet bağlantısını kontrol edin.'),true);}
     taraIs=false;etiket();
   };
+
+  /* yayındaki liste değiştiyse (Yayınla, haftalık tarama, elle ekleme) sayfa kendini yeniler; yayının siteye çıkması 1-2 dakika sürer */
+  let bakiyor=false;
+  const acikPencere=()=>!!meşgul()||['#ortu','#y_ortu'].some(s=>{const e=document.querySelector(s);return !!e&&getComputedStyle(e).display!=='none';});
+  const yeniYayinBak=async()=>{
+    if(bakiyor||!D||!fb?.yonetici||!pubIz||document.hidden||acikPencere())return;bakiyor=true;
+    try{const r=await fetch('veri.sifreli?t='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-15'}});
+      if(r.ok&&(await r.text()).slice(0,16)!==pubIz&&!acikPencere()){const once=pubIz;await ac(false);if(pubIz!==once){logoIs=logoYukle();bildir(T('Liste yenilendi.'));}}
+    }catch(e){}
+    bakiyor=false;
+  };
+  setInterval(yeniYayinBak,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)yeniYayinBak();});
 
   /* e-posta: tarayıcıda Outlook'a ek konamaz; PDF indirilir, e-posta açılır */
   epostaGonder=async(f,icNot)=>{
