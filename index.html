@@ -1695,7 +1695,7 @@
                 <button type="button" id="tvKapat" class="shrink-0 inline-flex items-center gap-2 bg-white hover:bg-brand-600 text-slate-900 hover:text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full transition"><span></span><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
             </div>
             <div class="relative bg-black" style="aspect-ratio:16/9">
-                <video id="tvVideo" class="absolute inset-0 w-full h-full" controls playsinline preload="none" poster="tanitim-kapak.jpg"></video>
+                <video id="tvVideo" class="absolute inset-0 w-full h-full" controls playsinline preload="none" poster="tanitim-nscs-kapak.jpg"></video>
                 <div id="tvOrtu" class="absolute inset-0 hidden cursor-pointer"></div>
                 <button type="button" id="tvSes" class="absolute top-2 end-2 sm:top-3 sm:end-3 inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold px-3 sm:px-4 py-2 rounded-full shadow-lg"><i class="fa-solid fa-volume-high" aria-hidden="true"></i><span></span></button>
             </div>
@@ -1732,7 +1732,7 @@
         function bekle() { ortu.classList.remove('hidden'); document.addEventListener('click', ilkDokunus, true); document.addEventListener('keydown', ilkDokunus, true); }
         function birak() { ortu.classList.add('hidden'); document.removeEventListener('click', ilkDokunus, true); document.removeEventListener('keydown', ilkDokunus, true); }
         function goster() {
-            if (!v.getAttribute('src')) v.src = 'https://nscstr.com/tanitim.mp4?v=2';
+            if (!v.getAttribute('src')) v.src = 'https://nscstr.com/tanitim-nscs.mp4?v=1';
             m.classList.remove('hidden'); m.classList.add('flex'); ac.classList.add('hidden'); ac.classList.remove('flex');
             document.body.style.overflow = 'hidden';
             v.muted = false; sesDurumu();
