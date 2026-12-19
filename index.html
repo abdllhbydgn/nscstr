@@ -1049,7 +1049,8 @@
             fetch('https://formsubmit.co/ajax/abdullah.baydogan@nscstr.com', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify(Object.fromEntries(new FormData(form)))
+                body: JSON.stringify(Object.fromEntries(new FormData(form))),
+                signal: (window.AbortSignal && AbortSignal.timeout) ? AbortSignal.timeout(20000) : undefined   // servis cevap vermezse sonsuza kadar bekletme
             })
             .then(res => res.json())
             .then(data => {
