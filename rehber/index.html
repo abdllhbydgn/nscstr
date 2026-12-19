@@ -1989,7 +1989,7 @@ function videoKapisi(){
     oyna.textContent=hata?t('tekrar'):en>0.3?t('devam'):t('izle');
     if(hata)dur.textContent=t('hata');else if(bitti)dur.textContent=t('bitti');
     else dur.textContent=t('kalan').replace('{s}',Math.max(1,Math.ceil((v.duration||86)-en)));};
-  v.src='tanitim.mp4?v=3';
+  v.src='https://nscstr.com/tanitim.mp4?v=3';
   const kilit=on=>[...document.body.children].forEach(x=>{if(x!==d&&!/^(SCRIPT|STYLE)$/.test(x.tagName))x.inert=on;});
   document.body.appendChild(d);kilit(true);yaz();
   const bekci=new MutationObserver(()=>kilit(true));bekci.observe(document.body,{childList:true});
