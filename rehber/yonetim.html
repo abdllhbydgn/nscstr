@@ -1553,7 +1553,7 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
 
 // ---- yönetim sayfası (yonetim.html): masaüstü programının tamamı. Veri yalnız yönetici girişiyle buluttan gelir. ----
 (()=>{
-  Object.assign(SOZLUK,{'E-posta adresi':['E-mail address','البريد الإلكتروني'],'Şifre':['Password','كلمة المرور'],'Çıkış':['Sign out','خروج'],'Yenile':['Refresh','تحديث'],'Arşivi güncelle':['Update archive','تحديث الأرشيف'],'Liste yenilendi.':['List refreshed.','تم تحديث القائمة.'],'Silinenler':['Deleted','المحذوفات'],'Geri al':['Restore','استرجاع'],'Dosya yükle':['Upload file','رفع ملف'],'Kapat':['Close','إغلاق'],'Ziyaretçi sayfası':['Visitor page','صفحة الزوار'],
+  Object.assign(SOZLUK,{'Yedek al':['Back up','نسخة احتياطية'],'Yedek hazırlanıyor…':['Preparing backup…','جارٍ إعداد النسخة…'],'Yedek indirildi. İçinde iç bilgiler ve üyeler var; güvenli yerde saklayın.':['Backup downloaded. It contains internal data and members; keep it safe.','تم تنزيل النسخة. تحتوي على بيانات داخلية وأعضاء؛ احتفظ بها في مكان آمن.'],'Yedek hazırlanamadı.':['Backup could not be prepared.','تعذر إعداد النسخة الاحتياطية.'],'E-posta adresi':['E-mail address','البريد الإلكتروني'],'Şifre':['Password','كلمة المرور'],'Çıkış':['Sign out','خروج'],'Yenile':['Refresh','تحديث'],'Arşivi güncelle':['Update archive','تحديث الأرشيف'],'Liste yenilendi.':['List refreshed.','تم تحديث القائمة.'],'Silinenler':['Deleted','المحذوفات'],'Geri al':['Restore','استرجاع'],'Dosya yükle':['Upload file','رفع ملف'],'Kapat':['Close','إغلاق'],'Ziyaretçi sayfası':['Visitor page','صفحة الزوار'],
     'E-posta ve şifrenizi yazın.':['Enter your e-mail and password.','اكتب البريد وكلمة المرور.'],'E-posta veya şifre yanlış.':['Wrong e-mail or password.','البريد أو كلمة المرور غير صحيحة.'],'Bu hesap yönetici değil.':['This account is not the admin.','هذا الحساب ليس حساب المدير.'],'Bağlanılamadı. İnterneti kontrol edin.':['Could not connect. Check the internet.','تعذر الاتصال. تحقق من الإنترنت.'],
     'İlk kullanım: “Dosya yükle” ile portal-rehberi.json dosyasını bir kez yükleyin.':['First use: upload the portal-rehberi.json file once with “Upload file”.','أول استخدام: ارفع ملف portal-rehberi.json مرة واحدة من «رفع ملف».'],
     'Silinen firma yok.':['No deleted companies.','لا توجد شركات محذوفة.'],'Bu dosya Firma Rehberi dosyası değil.':['This is not a Company Directory file.','هذا ليس ملف دليل الشركات.'],'Yükleniyor…':['Loading…','جارٍ التحميل…'],'Kaydedilemedi.':['Could not save.','تعذر الحفظ.'],
@@ -1662,8 +1662,24 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
   function cubukCiz(){
     cubuk.textContent='';
     const n=Object.values(deg).filter(e=>e.del).length;
-    for(const [id,ad,once,sonra,is] of [['y_silinen','Silinenler','🗑 ',' ('+n+')',silinenler]]){
+    for(const [id,ad,once,sonra,is] of [['y_yedek','Yedek al','💾 ','',yedekAl],['y_silinen','Silinenler','🗑 ',' ('+n+')',silinenler]]){
       const b=document.createElement('button');b.type='button';b.className='btn';b.id=id;const s=document.createElement('span');s.dataset.t=ad;s.textContent=T(ad);b.append(once,s,sonra);b.onclick=is;cubuk.appendChild(b);}
+  }
+
+  /* sitenin yedeği: yalnız yönetici (bu sayfa yalnız yönetici girişiyle veri açar). Firmalar + silinenler + üyeler tek dosya; şifreleme anahtarı dosyaya konmaz */
+  async function yedekAl(){
+    const d=$('#y_yedek');if(d)d.disabled=true;
+    try{
+      bildir(T('Yedek hazırlanıyor…'));
+      const t=new Date(),p=x=>String(x).padStart(2,'0'),ad='Firma-Rehberi-yedek-'+t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())+'-'+p(t.getHours())+p(t.getMinutes())+'.json';
+      const veri={};for(const l of ['turk','misir','acente'])veri[l]=D[l];
+      const sil=Object.entries(deg).filter(([,e])=>e.del).map(([id,e])=>({id,liste:e.l,silinme:e.at,firma:(()=>{try{return JSON.parse(e.f);}catch(x){return e.f;}})()}));
+      let uyeler=null;try{await sdk();uyeler=(await fb.db.collection('fr_users').get()).docs.map(x=>({id:x.id,...x.data()}));}catch(e){uyeler=null;}
+      const dosya={tur:'NSCS Firma Rehberi site yedeği',surum:1,tarih:t.toISOString(),sayilar:{turk:veri.turk.length,misir:veri.misir.length,acente:veri.acente.length,silinen:sil.length,uye:uyeler?uyeler.length:null},veri,silinenler:sil,uyeler};
+      indir(ad,'application/json',JSON.stringify(dosya));
+      bildir(T('Yedek indirildi. İçinde iç bilgiler ve üyeler var; güvenli yerde saklayın.'));
+    }catch(e){bildir(T('Yedek hazırlanamadı.'),true);}
+    if(d)d.disabled=false;
   }
 
   /* giriş / çıkış */
