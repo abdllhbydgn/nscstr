@@ -1555,7 +1555,7 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
 
 // ---- yönetim sayfası (yonetim.html): masaüstü programının tamamı. Veri yalnız yönetici girişiyle buluttan gelir. ----
 (()=>{
-  Object.assign(SOZLUK,{'Yedek al':['Back up','نسخة احتياطية'],'Yedek hazırlanıyor…':['Preparing backup…','جارٍ إعداد النسخة…'],'Yedek indirildi. İçinde iç bilgiler ve üyeler var; güvenli yerde saklayın.':['Backup downloaded. It contains internal data and members; keep it safe.','تم تنزيل النسخة. تحتوي على بيانات داخلية وأعضاء؛ احتفظ بها في مكان آمن.'],'Yedek hazırlanamadı.':['Backup could not be prepared.','تعذر إعداد النسخة الاحتياطية.'],'E-posta adresi':['E-mail address','البريد الإلكتروني'],'Şifre':['Password','كلمة المرور'],'Çıkış':['Sign out','خروج'],'Yenile':['Refresh','تحديث'],'Arşivi güncelle':['Update archive','تحديث الأرشيف'],'Liste yenilendi.':['List refreshed.','تم تحديث القائمة.'],'Silinenler':['Deleted','المحذوفات'],'Geri al':['Restore','استرجاع'],'Dosya yükle':['Upload file','رفع ملف'],'Kapat':['Close','إغلاق'],'Ziyaretçi sayfası':['Visitor page','صفحة الزوار'],
+  Object.assign(SOZLUK,{'Yedek al':['Back up','نسخة احتياطية'],'Yedek hazırlanıyor…':['Preparing backup…','جارٍ إعداد النسخة…'],'eksik':['missing','ناقص'],'Yedek indirildi. İçinde iç bilgiler ve üyeler var; güvenli yerde saklayın.':['Backup downloaded. It contains internal data and members; keep it safe.','تم تنزيل النسخة. تحتوي على بيانات داخلية وأعضاء؛ احتفظ بها في مكان آمن.'],'Yedek hazırlanamadı.':['Backup could not be prepared.','تعذر إعداد النسخة الاحتياطية.'],'E-posta adresi':['E-mail address','البريد الإلكتروني'],'Şifre':['Password','كلمة المرور'],'Çıkış':['Sign out','خروج'],'Yenile':['Refresh','تحديث'],'Arşivi güncelle':['Update archive','تحديث الأرشيف'],'Liste yenilendi.':['List refreshed.','تم تحديث القائمة.'],'Silinenler':['Deleted','المحذوفات'],'Geri al':['Restore','استرجاع'],'Dosya yükle':['Upload file','رفع ملف'],'Kapat':['Close','إغلاق'],'Ziyaretçi sayfası':['Visitor page','صفحة الزوار'],
     'E-posta ve şifrenizi yazın.':['Enter your e-mail and password.','اكتب البريد وكلمة المرور.'],'E-posta veya şifre yanlış.':['Wrong e-mail or password.','البريد أو كلمة المرور غير صحيحة.'],'Bu hesap yönetici değil.':['This account is not the admin.','هذا الحساب ليس حساب المدير.'],'Bağlanılamadı. İnterneti kontrol edin.':['Could not connect. Check the internet.','تعذر الاتصال. تحقق من الإنترنت.'],
     'İlk kullanım: “Dosya yükle” ile portal-rehberi.json dosyasını bir kez yükleyin.':['First use: upload the portal-rehberi.json file once with “Upload file”.','أول استخدام: ارفع ملف portal-rehberi.json مرة واحدة من «رفع ملف».'],
     'Silinen firma yok.':['No deleted companies.','لا توجد شركات محذوفة.'],'Bu dosya Firma Rehberi dosyası değil.':['This is not a Company Directory file.','هذا ليس ملف دليل الشركات.'],'Yükleniyor…':['Loading…','جارٍ التحميل…'],'Kaydedilemedi.':['Could not save.','تعذر الحفظ.'],
@@ -1668,20 +1668,50 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
       const b=document.createElement('button');b.type='button';b.className='btn';b.id=id;const s=document.createElement('span');s.dataset.t=ad;s.textContent=T(ad);b.append(once,s,sonra);b.onclick=is;cubuk.appendChild(b);}
   }
 
-  /* sitenin yedeği: yalnız yönetici (bu sayfa yalnız yönetici girişiyle veri açar). Firmalar + silinenler + üyeler tek dosya; şifreleme anahtarı dosyaya konmaz */
+  /* sitenin TAMAMININ yedeği (yalnız yönetici): firmalar + silinenler + ham kayıtlar + üyeler + ayarlar + sitenin tüm dosyaları, tek .zip.
+     Şifreleme anahtarı (fr_config/anahtar) dosyaya konmaz; o yalnız bu bilgisayardaki uyelik-anahtari.txt'de durur. */
+  function zipYap(dosyalar){
+    const enc=new TextEncoder(),tablo=new Uint32Array(256),parca=[],dizin=[];let yer=0;
+    for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;tablo[i]=c>>>0;}
+    const t=new Date(),dt=((t.getFullYear()-1980)<<9|(t.getMonth()+1)<<5|t.getDate())&0xffff,sa=(t.getHours()<<11|t.getMinutes()<<5|(t.getSeconds()>>1))&0xffff;
+    for(const [ad,v] of dosyalar){
+      const a=enc.encode(ad);let c=0xffffffff;for(let i=0;i<v.length;i++)c=tablo[(c^v[i])&255]^(c>>>8);c=(c^0xffffffff)>>>0;
+      const b=new DataView(new ArrayBuffer(30));b.setUint32(0,0x04034b50,true);b.setUint16(4,20,true);b.setUint16(6,0x800,true);b.setUint16(8,0,true);b.setUint16(10,sa,true);b.setUint16(12,dt,true);b.setUint32(14,c,true);b.setUint32(18,v.length,true);b.setUint32(22,v.length,true);b.setUint16(26,a.length,true);b.setUint16(28,0,true);
+      const d=new DataView(new ArrayBuffer(46));d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint16(10,0,true);d.setUint16(12,sa,true);d.setUint16(14,dt,true);d.setUint32(16,c,true);d.setUint32(20,v.length,true);d.setUint32(24,v.length,true);d.setUint16(28,a.length,true);d.setUint32(42,yer,true);
+      parca.push(new Uint8Array(b.buffer),a,v);dizin.push(new Uint8Array(d.buffer),a);yer+=30+a.length+v.length;
+    }
+    const boy=dizin.reduce((s,x)=>s+x.length,0),son=new DataView(new ArrayBuffer(22));son.setUint32(0,0x06054b50,true);son.setUint16(8,dosyalar.length,true);son.setUint16(10,dosyalar.length,true);son.setUint32(12,boy,true);son.setUint32(16,yer,true);
+    return new Blob([...parca,...dizin,new Uint8Array(son.buffer)],{type:'application/zip'});
+  }
   async function yedekAl(){
-    const d=$('#y_yedek');if(d)d.disabled=true;
+    const dg=$('#y_yedek');if(dg)dg.disabled=true;
     try{
       bildir(T('Yedek hazırlanıyor…'));
-      const t=new Date(),p=x=>String(x).padStart(2,'0'),ad='Firma-Rehberi-yedek-'+t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())+'-'+p(t.getHours())+p(t.getMinutes())+'.json';
+      const t=new Date(),p=x=>String(x).padStart(2,'0'),enc=new TextEncoder(),dosyalar=[],j=(ad,o)=>dosyalar.push([ad,enc.encode(JSON.stringify(o,null,1))]);
       const veri={};for(const l of ['turk','misir','acente'])veri[l]=D[l];
       const sil=Object.entries(deg).filter(([,e])=>e.del).map(([id,e])=>({id,liste:e.l,silinme:e.at,firma:(()=>{try{return JSON.parse(e.f);}catch(x){return e.f;}})()}));
-      let uyeler=null;try{await sdk();uyeler=(await fb.db.collection('fr_users').get()).docs.map(x=>({id:x.id,...x.data()}));}catch(e){uyeler=null;}
-      const dosya={tur:'NSCS Firma Rehberi site yedeği',surum:1,tarih:t.toISOString(),sayilar:{turk:veri.turk.length,misir:veri.misir.length,acente:veri.acente.length,silinen:sil.length,uye:uyeler?uyeler.length:null},veri,silinenler:sil,uyeler};
-      indir(ad,'application/json',JSON.stringify(dosya));
-      bildir(T('Yedek indirildi. İçinde iç bilgiler ve üyeler var; güvenli yerde saklayın.'));
+      await sdk();
+      const oku=async ad=>{try{return (await fb.db.collection(ad).get()).docs.map(x=>({id:x.id,...x.data()}));}catch(e){return null;}};
+      const uyeler=await oku('fr_users'),ayar=await oku('fr_config'),eksik=[];
+      if(!uyeler)eksik.push('uyeler (okunamadi)');if(!ayar)eksik.push('ayarlar (okunamadi)');
+      j('veri/firmalar.json',veri);j('veri/silinenler.json',sil);j('veri/ana-kayit.json',ana);j('veri/duzenlemeler-ham.json',deg);
+      if(uyeler)j('veri/uyeler.json',uyeler);
+      if(ayar)j('veri/ayarlar.json',ayar.filter(x=>x.id!=='anahtar'));
+      // sitenin bütün dosyaları (GitHub listesi; olmazsa yalnız rehber klasörü)
+      let yollar=[];
+      try{const r=await fetch('https://api.github.com/repos/abdllhbydgn/nscstr/git/trees/main?recursive=1',{cache:'no-store'});if(!r.ok)throw 0;yollar=(await r.json()).tree.filter(x=>x.type==='blob'&&!/^\./.test(x.path)).map(x=>x.path);}catch(e){}
+      if(!yollar.length){yollar=['index.html','rehber/index.html','rehber/yonetim.html','rehber/deneme.html','rehber/veri.sifreli','rehber/logolar.sifreli','rehber/kart.jpg'];eksik.push('dosya listesi alinamadi; yalnız rehber dosyalari');}
+      let n=0;const bos=[];
+      for(const yol of yollar){
+        bildir(T('Yedek hazırlanıyor…')+' '+(++n)+'/'+yollar.length);
+        try{const r=await fetch('../'+yol.split('/').map(encodeURIComponent).join('/'),{cache:'no-store'});if(!r.ok)throw 0;dosyalar.push(['site/'+yol,new Uint8Array(await r.arrayBuffer())]);}catch(e){bos.push(yol);}
+      }
+      const ozet={tur:'NSCS Firma Rehberi tam site yedeği',surum:2,tarih:t.toISOString(),sayilar:{turk:veri.turk.length,misir:veri.misir.length,acente:veri.acente.length,silinen:sil.length,uye:uyeler?uyeler.length:null,siteDosyasi:yollar.length-bos.length},alinamayan:bos,eksikler:eksik,not:'Sifreleme anahtari bu dosyada YOK (bilgisayardaki uyelik-anahtari.txt). Dosyada ic bilgiler ve uyeler var; guvenli yerde saklayin.'};
+      dosyalar.unshift(['OKU.json',enc.encode(JSON.stringify(ozet,null,1))]);
+      indir('Firma-Rehberi-TAM-yedek-'+t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())+'-'+p(t.getHours())+p(t.getMinutes())+'.zip','application/zip',zipYap(dosyalar));
+      bildir(T('Yedek indirildi. İçinde iç bilgiler ve üyeler var; güvenli yerde saklayın.')+(bos.length||eksik.length?' ('+(bos.length+eksik.length)+' '+T('eksik')+')':''),bos.length+eksik.length>0);
     }catch(e){bildir(T('Yedek hazırlanamadı.'),true);}
-    if(d)d.disabled=false;
+    if(dg)dg.disabled=false;
   }
 
   /* giriş / çıkış */
