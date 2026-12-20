@@ -1733,6 +1733,7 @@
         function birak() { ortu.classList.add('hidden'); document.removeEventListener('click', ilkDokunus, true); document.removeEventListener('keydown', ilkDokunus, true); }
         function goster() {
             if (!v.getAttribute('src')) v.src = 'https://nscstr.com/tanitim-nscs.mp4?v=1';
+            if (!v._yedekKurulu) { v._yedekKurulu = true; var yedege = function () { if (v._yedek || !/nscstr\.com/.test(v.currentSrc || v.src)) return; v._yedek = true; v.src = 'https://abdllhbydgn.github.io/nscstr/tanitim-nscs.mp4'; v.load(); var q = v.play(); if (q) q.catch(function () {}); }; v.addEventListener('error', yedege); setTimeout(function () { if (!v._yedek && v.readyState < 3 && v.currentTime === 0) yedege(); }, 6000); }
             m.classList.remove('hidden'); m.classList.add('flex'); ac.classList.add('hidden'); ac.classList.remove('flex');
             document.body.style.overflow = 'hidden';
             v.muted = false; sesDurumu();
