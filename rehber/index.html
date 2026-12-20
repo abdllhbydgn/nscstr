@@ -2010,7 +2010,7 @@ function videoKapisi(){
     bitti=true;cz.style.width='100%';gir.hidden=false;ort.hidden=true;ses.hidden=true;yaz();
     try{sessionStorage.setItem('fr_video','1');}catch(e){}});
   // baglanti yoksa uye kilitli kalmasin: iki basarisiz denemeden sonra giris acilir
-  v.addEventListener('error',()=>{hata++;ort.hidden=false;if(hata>=2)gir.hidden=false;yaz();});
+  v.addEventListener('error',()=>{if(!v._yedek&&/nscstr\.com/.test(v.currentSrc||v.src)){v._yedek=1;v.src='tanitim.mp4';v.load();v.play().catch(()=>{});return;}hata++;ort.hidden=false;if(hata>=2)gir.hidden=false;yaz();});
   document.addEventListener('visibilitychange',()=>{if(!d.isConnected)return;if(document.hidden)v.pause();else if(!bitti)v.play().catch(()=>{ort.hidden=false;});});
   gir.onclick=()=>{bekci.disconnect();kilit(false);v.pause();v.removeAttribute('src');v.load();d.remove();st.remove();};
   d.addEventListener('click',e=>{if(e.target.closest('[data-dil]'))setTimeout(yaz);});
