@@ -1076,11 +1076,20 @@ function siyahLogo(){const a=$('#logo2'),c=document.createElement('canvas');c.wi
 function altSigdir(f){const r=f.lastElementChild,s=getComputedStyle(f);r.style.zoom='';f.classList.remove('dar');const av=f.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);if(av<=0)return;let z=av/r.offsetWidth;if(innerWidth<800||z<.65){f.classList.add('dar');return;}if(z<1)r.style.zoom=z;}
 const altIzle=new ResizeObserver(l=>{for(const {target:f} of l)if(f.clientWidth!==f._g){f._g=f.clientWidth;altSigdir(f);}});
 // alt bant her bolumun en altinda; sayfada tek kopya durur
-function altKur(k){document.querySelectorAll('#altbant,#tvid').forEach(e=>e.remove());k.insertAdjacentHTML('beforeend',altBant());const f=k.lastElementChild;altIzle.disconnect();altSigdir(f);altIzle.observe(f);}
+function altKur(k){document.querySelectorAll('#altbant,#tvid').forEach(e=>e.remove());k.insertAdjacentHTML('beforeend',altBant());const f=k.lastElementChild;altIzle.disconnect();altSigdir(f);altIzle.observe(f);tvOynat();}
+// footer ustundeki video: gorunur olunca kendiliginden baslar (sesli; tarayici izin vermezse sessiz, ilk dokunusta ses acilir), dongude doner, gorunmeyince durur
+function tvOynat(){
+  const v=document.querySelector('#tvid video');if(!v)return;v.loop=true;
+  const dene=n=>{if(document.getElementById('frv')){if(n<120)setTimeout(()=>dene(n+1),1000);return;}
+    v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});
+      const ac=()=>{removeEventListener('pointerdown',ac,true);removeEventListener('keydown',ac,true);v.muted=false;};
+      addEventListener('pointerdown',ac,true);addEventListener('keydown',ac,true);});};
+  new IntersectionObserver(l=>{for(const e of l){if(e.isIntersecting&&v.paused)dene(0);else if(!e.isIntersecting&&!v.paused)v.pause();}},{threshold:.4}).observe(v);
+}
 // footer ustunde tanitim videosu (mevcut tanitim.mp4; nscstr.com yanit vermezse ayni dosyanin GitHub kopyasi)
 function tvBlok(){
   const Y={tr:['Tanıtım videomuz','NSCS ile şirketiniz uçuşa hazır'],en:['Our introduction video','With NSCS, your company is ready to take off'],ar:['فيديو التعريف','مع NSCS شركتكم جاهزة للانطلاق']}[DIL]||['Tanıtım videomuz',''];
-  return `<section id="tvid" dir="ltr"><h4>${Y[0]}</h4><p>${Y[1]}</p><div class="tvk"><video controls playsinline preload="none" poster="tanitim-kapak.jpg" controlslist="nodownload" src="https://nscstr.com/tanitim.mp4?v=3" onerror="if(!this._y){this._y=1;this.src='tanitim.mp4';this.load();}"></video></div></section>`;
+  return `<section id="tvid" dir="ltr"><h4>${Y[0]}</h4><p>${Y[1]}</p><div class="tvk"><video controls playsinline loop preload="metadata" poster="tanitim-kapak.jpg" controlslist="nodownload" src="https://nscstr.com/tanitim.mp4?v=3" onerror="if(!this._y){this._y=1;this.src='tanitim.mp4';this.load();this.play().catch(()=>{});}"></video></div></section>`;
 }
 function altBant(){
   const BH=s=>({'FİRMA REHBERİ':'Firma Rehberi','COMPANY DIRECTORY':'Company Directory','TEXTILE CONSULTING':'Textile Consulting','QUALITY PORTAL':'Quality Portal'})[s]||s;
