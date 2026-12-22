@@ -488,7 +488,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-22T23:48:45.430Z';
+const SURUM_ISO='2026-12-22T23:57:51.203Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1760,6 +1760,7 @@ const css=document.createElement('style');css.textContent=`
 body.uye{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body.uye input,body.uye textarea{-webkit-user-select:text;user-select:text}
 body.uye img{-webkit-user-drag:none}
 body.uye:not(.acik) .dugme .btn{cursor:pointer}body.uye .uk_yon{pointer-events:none;cursor:default!important}
+body.uye:not(.acik) .uk_duz{opacity:.35;filter:grayscale(1)}
 body.acik #kopya:not([style*="none"]),body.acik #aktar:not([style*="none"]),body.acik #yazdir:not([style*="none"]){display:inline-block!important}
 #uk_destek{position:fixed;inset:0;z-index:2147482000;background:rgba(9,34,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
 #uk_destek .kt{width:100%;max-width:400px;margin:auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35);text-align:center;color:#0d2b33}
@@ -2060,7 +2061,7 @@ function pasifDugmeler(){
 // firma kartindaki yonetici dugmeleri de uyede gorunur ama calismaz
 const KART=[['Kaynağı aç','Open source','فتح المصدر'],['PDF indir','Download PDF','تنزيل PDF'],['E-posta ile gönder','Send by e-mail','إرسال بالبريد'],['✎ Düzenle','✎ Edit','✎ تعديل']];
 const pasifKart=()=>KART.map((a,i)=>{const yon=i===0||i===3; // Kaynagi ac ve Duzenle yalniz yoneticinin
-  const ozellik=yon?' class="btn a uk_kp uk_yon" tabindex="-1" aria-disabled="true"':acik?' class="btn a" id="'+(i===1?'pdf':'eposta')+'"':' class="btn a uk_kp"';
+  const ozellik=yon?' class="btn a uk_kp uk_yon'+(i===3?' uk_duz':'')+'" tabindex="-1" aria-disabled="true"':acik?' class="btn a" id="'+(i===1?'pdf':'eposta')+'"':' class="btn a uk_kp"';
   return '<button type="button"'+ozellik+'>'+a[dn()]+'</button>';}).join('');
 function ustDugme(uyeMi){
   // uyede cikis sol altta (yoneticideki gibi), digerlerinde ust cubukta
