@@ -337,6 +337,8 @@ header{display:flex;flex-wrap:wrap}header>h2,header>#ara{flex:1 0 100%;min-width
 #panel .hero,#panel .hero.t,#panel .hero.m,#panel .mini,#panel .mini.s{grid-template-columns:repeat(2,minmax(0,1fr))}
 #kart .bas{gap:8px;padding:10px 12px}#kart .bas b{flex:1 1 70%}#kart .bas .btn{flex:1 1 0;white-space:nowrap}
 #kartortu,#ortu{padding:8px}#kart .ic{padding:16px 14px}#kart dl{grid-template-columns:minmax(0,1fr)}}
+/* telefon: dort haneli sayilar kutuya sigsin */
+@media screen and (max-width:900px){#panel{padding-inline:10px}#panel .hero,#panel .mini{gap:8px}#panel .hero button{padding:14px 10px;min-width:0}#panel .hero strong{font-size:clamp(24px,8vw,34px);letter-spacing:-.5px}#panel .hero span{font-size:13px;display:block}#panel .hero i{font-size:40px}}
 /* telefon ve tablet: ☰ ile açılan menü */
 nav #menu{display:none}
 @media screen and (max-width:900px){
@@ -472,7 +474,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-22T21:00:24.000Z';
+const SURUM_ISO='2026-12-22T21:17:21.000Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
