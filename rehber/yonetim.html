@@ -489,7 +489,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-22T23:34:33.670Z';
+const SURUM_ISO='2026-12-22T23:48:45.487Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1773,7 +1773,7 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
   // "Silinenler" ve "Dosya yükle", "+ Yeni kayıt" ile aynı satırda
   const cubuk=document.createElement('div');cubuk.id='y_cubuk';$('#yeni').before(cubuk);
   if(!SOZLUK['Yönetici Paneli'])SOZLUK['Yönetici Paneli']=['Admin panel','لوحة المدير'];
-  const yp=document.createElement('div');yp.id='yp';const yb=document.createElement('h6');yb.dataset.t='Yönetici Paneli';yb.textContent=T('Yönetici Paneli');$('#kilit').before(yp);yp.append(yb,$('#yeni'),$('#tara'),cubuk);
+  const yp=document.createElement('div');yp.id='yp';const yb=document.createElement('h6');yb.dataset.t='Yönetici Paneli';yb.textContent=T('Yönetici Paneli');$('#kilit').before(yp);const yn=document.createElement('button');yn.type='button';yn.className='btn';yn.id='y_yenile';const yz=()=>yn.textContent='🔄 '+T('Yenile');yz();yn.onclick=async()=>{yn.disabled=true;try{ana=await anaOku();tazele();bildir(T('Liste yenilendi.'));}catch(e){bildir('!');}yn.disabled=false;};yp.append(yb,$('#yeni'),yn,$('#tara'),cubuk);document.addEventListener('click',e=>{if(e.target.closest?.('[data-dil]'))setTimeout(yz);});
   document.addEventListener('click',e=>{if(e.target.closest?.('[data-dil]'))setTimeout(()=>yb.textContent=T('Yönetici Paneli'));});
   function cubukCiz(){
     cubuk.textContent='';

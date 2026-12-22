@@ -439,6 +439,9 @@ nav .nl{width:140px;margin:2px auto 10px}
 header h2{margin-inline-end:auto}
 @media screen and (max-width:1150px){#ust #ara{order:9;flex:1 0 100%;min-width:0;box-sizing:border-box}}
 @media screen and (max-width:900px){header>h2{margin:0}}
+/* uyede yalniz PDF */
+#kopya#kopya#kopya,#yazdir#yazdir#yazdir{display:none!important}
+body.acik #aktar#aktar#aktar{display:inline-block!important;margin-inline-start:auto}
 </style></head><body>
 <div id="giris">
   <div class="diller"><button data-dil="tr">TR</button><button data-dil="en">EN</button><button data-dil="ar">AR</button></div>
@@ -485,7 +488,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-22T23:34:33.618Z';
+const SURUM_ISO='2026-12-22T23:48:45.430Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -2045,10 +2048,10 @@ const PASIF=[['🗑 ','Silinenler','Deleted','المحذوفات'],['+ ','Yeni k
   ['','Mailleri kopyala','Copy e-mails','نسخ عناوين البريد','l'],['','PDF liste indir','Download PDF list','تنزيل قائمة PDF','l'],['','Listeyi yazdır','Print list','طباعة القائمة','l']];
 function pasifDugmeler(){
   const yer=$('#yeni')?.parentNode;if(!yer)return;
-  const s=document.createElement('style');s.textContent='#uk_pasif{display:contents}#uk_pasif .btn{pointer-events:none;cursor:default}#uk_pasif .liste{pointer-events:auto;cursor:pointer}#uk_pasif .btn:first-child{margin-inline-start:auto}header:has(#kopya[style*="none"]) #uk_pasif .liste{display:none}@media(max-width:900px){#uk_pasif .btn:first-child{margin-inline-start:0}}';
+  const s=document.createElement('style');s.textContent='#uk_pasif{display:contents}#uk_pasif .btn{pointer-events:none;cursor:default}#uk_pasif .liste{pointer-events:auto;cursor:pointer}#uk_pasif .btn:first-child{margin-inline-start:auto}@media(max-width:900px){#uk_pasif .btn:first-child{margin-inline-start:0}}';
   document.head.appendChild(s);
   const k=document.createElement('span');k.id='uk_pasif';
-  const L=PASIF.filter(p=>!acik&&p[4]==='l'); // acik uyede liste dugmelerinin gercekleri gorunur
+  const L=PASIF.filter(p=>!acik&&p[1]==='PDF liste indir'); // acik uyede liste dugmelerinin gercekleri gorunur
   for(const p of L){const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.setAttribute('aria-disabled','true');b.className='btn'+(p[4]==='y'?' y':p[4]==='l'?' liste':'');k.appendChild(b);}
   yer.appendChild(k);
   const yaz=()=>[...k.children].forEach((b,i)=>b.textContent=L[i][0]+L[i][1+dn()]);
