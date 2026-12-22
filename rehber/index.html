@@ -326,6 +326,15 @@ nav #kilit:hover{background:var(--t)}
 @media(min-width:1100px){header{flex-wrap:nowrap;gap:6px;padding:12px 14px}header h2{font-size:17px;white-space:nowrap;margin-right:2px}header .btn{font-size:12px;padding:8px 8px;min-width:0;line-height:1.25}header #ara{flex:1 1 60px;width:60px;min-width:60px}}
 /* telefonda ust dugmeler kucuk olsun, liste gorunsun */
 @media(max-width:900px){header{gap:6px;padding:10px 12px}header .btn,#ust .btn{font-size:11px;padding:5px 8px;border-radius:8px}header #yeni{margin-inline-start:0}#cipler{gap:5px;padding:8px 12px 0;font-size:11px}#cipler .cip{font-size:11px;padding:3px 8px}}
+/* acilan pencereler her zaman ust baslik ve dugmelerin ustunde dursun */
+#kartortu{z-index:40}#ortu{z-index:41}#bildirim{z-index:101}
+/* telefon: dugmeler iki sutun, baslik ekrana yapismasin, kart tam genislik */
+@media screen and (max-width:900px){#app.menuacik nav{z-index:35}main.lp header{position:static}
+header{display:flex;flex-wrap:wrap}header>h2,header>#ara{flex:1 0 100%;min-width:0;box-sizing:border-box}header #y_cubuk{display:contents}header .btn{flex:1 1 calc(50% - 6px);min-height:36px;margin:0;box-sizing:border-box}
+#ust{gap:8px 14px;padding:6px 10px}#ust .saat{gap:6px}#ust .saat svg{width:26px;height:auto}#ust .saat small{font-size:9px;letter-spacing:.5px}#ust .saat b{font-size:14px}
+#panel .hero,#panel .hero.t,#panel .hero.m,#panel .mini,#panel .mini.s{grid-template-columns:repeat(2,minmax(0,1fr))}
+#kart .bas{gap:8px;padding:10px 12px}#kart .bas b{flex:1 1 70%}#kart .bas .btn{flex:1 1 0;white-space:nowrap}
+#kartortu,#ortu{padding:8px}#kart .ic{padding:16px 14px}#kart dl{grid-template-columns:minmax(0,1fr)}}
 /* telefon ve tablet: ☰ ile açılan menü */
 nav #menu{display:none}
 @media screen and (max-width:900px){
@@ -468,7 +477,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-21T21:56:19.337Z';
+const SURUM_ISO='2026-12-22T21:00:24.000Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
