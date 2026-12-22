@@ -1768,6 +1768,6 @@
         if (/[?&]belge=/.test(location.search)) { ac.classList.remove('hidden'); ac.classList.add('flex'); } else goster();
     })();
     </script>
-<script>(function(){var d=new URLSearchParams(location.search).get('dil');if(d==='en'||d==='ar')setLanguage(d);var b=new URLSearchParams(location.search).get('belge');if(b==='sertifika')openCertModal();else if(b)openLegal(b)})();</script>
+<script>(function(){var d=new URLSearchParams(location.search).get('dil');if(d==='en'||d==='ar')setLanguage(d);var b=new URLSearchParams(location.search).get('belge');if(b==='sertifika')openCertModal();else if(b)openLegal(b);if(location.search)history.replaceState(null,'',location.pathname)})();</script>
 </body>
 </html>
