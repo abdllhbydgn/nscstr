@@ -434,6 +434,16 @@ nav .nl{width:140px;margin:2px auto 10px}
 @media(max-width:900px){#liste.arama .satir{grid-template-columns:minmax(0,1fr) 112px}}
 @media screen and (max-width:480px){#liste.arama .satir{grid-template-columns:minmax(0,1fr)}}
 @media print{#aradaha{display:none}}
+/* arama ve dugmeler ust bantta */
+#ust header,main.lp #ust header{order:0;position:static;flex:1 1 320px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0;border:0;background:none}
+#ust header #ara{flex:1 1 200px;width:auto;min-width:160px}
+#baslik{margin:0;padding:10px 20px 0;font-size:17px}main.lp #baslik{order:-3}
+@media screen and (min-width:901px){#ust header .btn{flex:0 0 auto;margin:0;font-size:12px;padding:7px 8px;line-height:1.25}}
+@media screen and (min-width:1400px) and (max-width:1799px){#ust header:has(#kopya:not([style*="none"])) #ara,#ust header:has(#uk_pasif .liste) #ara{flex-basis:100%}}
+@media screen and (max-width:1399px){#ust header,main.lp #ust header{order:9;flex:1 0 100%}}
+@media screen and (max-width:900px){#ust header #ara{flex:1 0 100%;min-width:0}#baslik{padding:10px 12px 0}}
+#ust header #y_cubuk{display:contents}
+@media screen and (min-width:901px) and (max-width:1799px){#ust{gap:12px}#ust header,main.lp #ust header{gap:4px}#ust header .btn{font-size:11px;padding:5px 6px;gap:0}}
 </style></head><body>
 <div id="giris">
   <div class="diller"><button data-dil="tr">TR</button><button data-dil="en">EN</button><button data-dil="ar">AR</button></div>
@@ -451,9 +461,9 @@ nav .nl{width:140px;margin:2px auto 10px}
 <div id="kat"></div>
 <button id="kilit">⏻<em data-t="Kilitle"></em></button><div id="surum"></div></nav>
 <main>
-<div id="ust"><div class="saat"><svg viewBox="0 0 36 24"><rect width="36" height="8" fill="#ce1126"/><rect y="8" width="36" height="8" fill="#fff"/><rect y="16" width="36" height="8" fill="#000"/><circle cx="18" cy="12" r="2.8" fill="#c09300"/></svg><div><small data-t="MISIR · KAHİRE"></small><b data-saat="Africa/Cairo"></b></div></div><i class="cizgi"></i><div class="saat"><svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#e30a17"/><circle cx="13" cy="12" r="6" fill="#fff"/><circle cx="14.6" cy="12" r="4.8" fill="#e30a17"/><path fill="#fff" d="M18 12l6.5-2.1-4 5.5v-6.8l4 5.5z"/></svg><div><small data-t="TÜRKİYE · İSTANBUL"></small><b data-saat="Europe/Istanbul"></b></div></div><div class="diller"><button data-dil="tr">TR</button><button data-dil="en">EN</button><button data-dil="ar">AR</button></div><div id="tarih"></div></div>
-<header><h2 id="baslik"></h2><input id="ara" data-tp="Firma, kişi, telefon, ürün ara…" autocomplete="off">
-<button class="btn y" id="yeni" data-t="+ Yeni kayıt"></button><button class="btn" id="tara"></button><button class="btn" id="kopya" data-t="Mailleri kopyala"></button><button class="btn" id="aktar" data-t="Excel'e aktar"></button><button class="btn" id="yazdir" data-t="Listeyi yazdır"></button></header>
+<div id="ust"><div class="saat"><svg viewBox="0 0 36 24"><rect width="36" height="8" fill="#ce1126"/><rect y="8" width="36" height="8" fill="#fff"/><rect y="16" width="36" height="8" fill="#000"/><circle cx="18" cy="12" r="2.8" fill="#c09300"/></svg><div><small data-t="MISIR · KAHİRE"></small><b data-saat="Africa/Cairo"></b></div></div><i class="cizgi"></i><div class="saat"><svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#e30a17"/><circle cx="13" cy="12" r="6" fill="#fff"/><circle cx="14.6" cy="12" r="4.8" fill="#e30a17"/><path fill="#fff" d="M18 12l6.5-2.1-4 5.5v-6.8l4 5.5z"/></svg><div><small data-t="TÜRKİYE · İSTANBUL"></small><b data-saat="Europe/Istanbul"></b></div></div><header><input id="ara" data-tp="Firma, kişi, telefon, ürün ara…" autocomplete="off">
+<button class="btn y" id="yeni" data-t="+ Yeni kayıt"></button><button class="btn" id="tara"></button><button class="btn" id="kopya" data-t="Mailleri kopyala"></button><button class="btn" id="aktar" data-t="Excel'e aktar"></button><button class="btn" id="yazdir" data-t="Listeyi yazdır"></button></header><div class="diller"><button data-dil="tr">TR</button><button data-dil="en">EN</button><button data-dil="ar">AR</button></div><div id="tarih"></div></div>
+<h2 id="baslik"></h2>
 <div id="cipler"></div>
 <div id="panel"></div>
 <div id="govde"><div id="liste"></div></div>
@@ -479,7 +489,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-22T21:17:21.000Z';
+const SURUM_ISO='2026-12-22T23:13:33.707Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1891,7 +1901,7 @@ function koru(eposta){
   document.addEventListener('keydown',e=>{const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;
     if(k==='f12'||(c&&(e.shiftKey||e.altKey)&&/^[ijck]$/.test(k))||(c&&k==='u')||(c&&/^[acxsp]$/.test(k)&&!yazi(e))){e.preventDefault();e.stopPropagation();}},true);
   // kilitliyken: tiklama islemi durur, destek penceresi acilir
-  const tikYok=e=>{if(acik)return;const t=e.target.closest?.('a[href],.dugme .btn,#uk_pasif .liste');if(!t||t.closest('#altbant,#ust,nav,#uk_destek'))return;e.preventDefault();e.stopImmediatePropagation();if(e.type==='click'&&!t.classList.contains('uk_yon'))destekAc();};
+  const tikYok=e=>{if(acik)return;const t=e.target.closest?.('a[href],.dugme .btn,#uk_pasif .liste');if(!t||t.closest(t.closest('header')?'#altbant,nav,#uk_destek':'#altbant,#ust,nav,#uk_destek'))return;e.preventDefault();e.stopImmediatePropagation();if(e.type==='click'&&!t.classList.contains('uk_yon'))destekAc();};
   addEventListener('keydown',e=>{if(destek&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();destekKapat();}},true);
   for(const o of ['click','auxclick'])document.addEventListener(o,tikYok,true);
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="340" height="210"><text x="24" y="125" transform="rotate(-24 170 105)" font-family="Segoe UI,Arial" font-size="15" fill="#0d2b33" fill-opacity="0.12">${esc(eposta)}</text></svg>`;
