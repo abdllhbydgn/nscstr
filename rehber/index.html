@@ -510,7 +510,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-23T10:23:07.912Z';
+const SURUM_ISO='2026-12-23T10:27:55.016Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1073,7 +1073,7 @@ function ciz(){
   if(aramada)document.querySelectorAll('#kat button.on').forEach(b=>b.classList.remove('on'));
   const lp=!p&&!aramada&&['hepsi','turk','misir'].includes(sayfa);
   $('#panel').style.display=p||lp?'flex':'none';document.querySelector('main').classList.toggle('lp',lp);
-  for(const s of ['#govde','#cipler','#kopya','#aktar','#yazdir'])$(s).style.display=p?'none':'';
+  for(const s of ['#govde','#cipler'])$(s).style.display=p?'none':'';
   $('#baslik').textContent=aramada?T('Arama · Tüm Firmalar'):p?T('Ana Panel'):T(LISTE[sayfa]||'Tüm Firmalar')+(grupF?' · '+T(grupF):'')+(musF?' · '+T(musF):'')+(sehirF?' · '+T(sehirF):'');
   if(p)return panel();
   if(aramada){$('#cipler').innerHTML=`<span>${T('Bütün firma ve acentelerde aranıyor')}</span><span id="say"></span>`;return liste();}
@@ -1316,7 +1316,10 @@ async function listePdf(liste,baslik){
   const yaz=(s,x,yy,boy,agir,renk,yan)=>{s=String(s);g.font=agir+' '+boy+'px '+F;g.fillStyle=renk;g.direction=/[\u0600-\u06FF]/.test(s)?'rtl':'ltr';g.textAlign=yan==='orta'?'center':(yan==='son')!==ar?'right':'left';g.fillText(s,X(x),yy);};
   const sar=(s,en,boy,agir)=>{g.font=agir+' '+boy+'px '+F;const r=[];for(const par of String(s||'').split(/\n|\s\/\s|;\s*/)){let sat='';for(let k of par.split(/\s+/).filter(Boolean)){const d=sat?sat+' '+k:k;if(g.measureText(d).width<=en){sat=d;continue;}if(sat)r.push(sat);while(g.measureText(k).width>en){let i=k.length;while(i>1&&g.measureText(k.slice(0,i)).width>en)i--;r.push(k.slice(0,i));k=k.slice(i);}sat=k;}if(sat)r.push(sat);}return r;};
   const say=n=>n.toLocaleString(YEREL[DIL]),tarih=new Date().toLocaleDateString(YEREL[DIL],{day:'numeric',month:'long',year:'numeric'});
-  const yeni=(ust,alt)=>{const c=document.createElement('canvas');c.width=W;c.height=H;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);sayfalar.push(c);
+  const bitir=(i,no)=>{const c=sayfalar[i];if(!(c instanceof HTMLCanvasElement))return;const eski=g;g=c.getContext('2d');kutu(K,H-52,W-2*K,2,'#dbe6e9');yaz(T('NSCS Firma Rehberi')+' · '+tarih+(window.FR_UYE?' · '+FR_UYE.email:''),K,H-24,16,'400',GRI);yaz(String(no),W-K,H-24,16,'400',GRI,'son');
+    sayfalar[i]=Uint8Array.from(atob(c.toDataURL('image/jpeg',0.88).split(',')[1]),x=>x.charCodeAt(0));c.width=c.height=0;g=eski;};
+  const nefes=()=>new Promise(r=>{const k=new MessageChannel();k.port1.onmessage=()=>r();k.port2.postMessage(0);});
+  const yeni=(ust,alt)=>{if(sayfalar.length)bitir(sayfalar.length-1,sayfalar.length===1?1:sayfalar.length+1);const c=document.createElement('canvas');c.width=W;c.height=H;g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,W,H);sayfalar.push(c);
     const lh=58,lw=logoR.naturalWidth*lh/logoR.naturalHeight||0;if(lw)g.drawImage(logoR,ar?W-K-lw:K,32,lw,lh);
     yaz(ust,K+lw+24,62,32,'700',KOYU);if(alt)yaz(alt,K+lw+24,90,18,'400',GRI);yaz(tarih,W-K,72,20,'600',P,'son');kutu(K,104,W-2*K,4,O);y=128;};
   // gruplar: Turk firmalari sektore, Misir firmalari sehre gore
@@ -1344,7 +1347,7 @@ async function listePdf(liste,baslik){
   // 2) liste
   const KOL=[['No',56],['Firma',330],['Yetkili',210],['Telefon',210],['E-posta',300],['Adres',308],['Ne iş yapar',220]];
   const tabloBasi=gr=>{yeni(T(ULKE[gr.u]),gr.ad+' · '+say(gr.l.length));kutu(K,y,W-2*K,36,'#eaf0f2');let x=K;for(const [ad,en] of KOL){yaz(T(ad),x+8,y+24,16,'700',P);x+=en;}kutu(K,y+36,W-2*K,2,O);y+=40;};
-  const basl=[];let no=0;
+  const basl=[];let no=0,cizilen=0;
   for(const gr of gruplarL){
     const bant=()=>{kutu(K,y,W-2*K,38,gr.u==='turk'?O:P);yaz(T(ULKE[gr.u])+' · '+gr.ad,K+12,y+26,19,'700','#fff');yaz(say(gr.l.length),W-K-12,y+26,19,'700','#fff','son');y+=42;};
     if(!basl.length||y>H-230||sayfalar.length<2)tabloBasi(gr);
@@ -1355,6 +1358,7 @@ async function listePdf(liste,baslik){
       const yuk=Math.max(1,...s.map(a=>a.length))*20+10;
       if(y+yuk>H-70){tabloBasi(gr);bant();}
       if(no%2===0)kutu(K,y,W-2*K,yuk,'#f7fafb');
+      if(sayfalar.length!==cizilen){cizilen=sayfalar.length;bildir(T('PDF hazırlanıyor, bekleyin…')+' '+cizilen);await nefes();g=sayfalar[sayfalar.length-1].getContext('2d');}
       let x=K;s.forEach((a,i)=>{a.forEach((t,j)=>yaz(t,x+8,y+20+j*20,i===1?17:15,i===1?'700':'400',i===0?'#8a999f':i===1?'#0f3f4b':'#1d2a30'));x+=KOL[i][1];});
       kutu(K,y+yuk-1,W-2*K,1,'#e1e9ec');y+=yuk;
     }
@@ -1363,9 +1367,8 @@ async function listePdf(liste,baslik){
   const ilk=sayfalar.length;yeni(T('İçindekiler'),baslik);const ic=sayfalar.pop();sayfalar.splice(1,0,ic);
   const sutun=Math.max(30,Math.ceil(basl.length/3)),ew=(W-2*K-60)/3,adim=Math.min(32,(H-230)/sutun);
   basl.forEach((b,i)=>{const x=K+Math.floor(i/sutun)*(ew+30),yy=152+(i%sutun)*adim;kutu(x,yy-15,8,18,b.gr.u==='turk'?O:P);yaz(sar(b.gr.ad,ew-190,17,'400')[0]||'',x+18,yy,17,'400',KOYU);yaz(say(b.gr.l.length),x+ew-70,yy,16,'400',GRI,'son');yaz(String(b.s+1),x+ew,yy,17,'700',P,'son');});
-  const resimler=[],kim=window.FR_UYE?' · '+FR_UYE.email:'';
-  for(let i=0;i<sayfalar.length;i++){g=sayfalar[i].getContext('2d');kutu(K,H-52,W-2*K,2,'#dbe6e9');yaz(T('NSCS Firma Rehberi')+' · '+tarih+kim,K,H-24,16,'400',GRI);yaz((i+1)+' / '+sayfalar.length,W-K,H-24,16,'400',GRI,'son');
-    resimler.push(new Uint8Array(await (await new Promise(r=>sayfalar[i].toBlob(r,'image/jpeg',0.88))).arrayBuffer()));sayfalar[i]=null;}
+  bitir(1,2);bitir(sayfalar.length-1,sayfalar.length);
+  const resimler=sayfalar;
   return pdfYap(resimler,W,H);
 }
 function pdfYap(resimler,W,H){
@@ -1662,9 +1665,10 @@ document.addEventListener('click',async e=>{
   if(t.dataset.k)return kopyala(t.dataset.k,t);
   if(t.dataset.kapat)return kartKapat();
   if(t.dataset.yon){const i=gorunen.indexOf(secili)+Number(t.dataset.yon);if(gorunen[i])sec(i);return;}
+  if(/^(kopya|aktar|yazdir)$/.test(t.id)&&sayfa==='panel'&&!aramada)git('hepsi'); // Ana Panel'de once Tum Firmalar acilir
   if(t.id==='kopya')return kopyala([...new Set(gorunen.map(f=>f.mail).filter(Boolean))].join('; '),t);
   if(t.id==='yazdir')return window.print();
-  if(t.id==='aktar'){const f=grupF||musF||sehirF,s=aramada?'hepsi':f?String(f).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim():sayfa,ad=s+'_firmalari'+(window.FR_UYE?'_'+String(FR_UYE.email).split('@')[0].replace(/[^\w.-]+/g,'_'):'')+'.pdf',baslik=$('#baslik').textContent,l=gorunen.slice();t.disabled=true;bildir(T('PDF hazırlanıyor, bekleyin…'));listePdf(l,baslik).then(v=>{indir(ad,'application/pdf',v);bildir(T('PDF İndirilenler klasörüne kaydedildi.'));},x=>{console.error(x);bildir(T('PDF hazırlanamadı.'),true);}).finally(()=>t.disabled=false);return;}
+  if(t.id==='aktar'){const f=grupF||musF||sehirF,s=aramada?'hepsi':f?String(f).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim():sayfa,ad=s+'_firmalari'+(window.FR_UYE?'_'+String(FR_UYE.email).split('@')[0].replace(/[^\w.-]+/g,'_'):'')+'.pdf',baslik=$('#baslik').textContent,l=gorunen.slice();t.disabled=true;bildir(T('PDF hazırlanıyor, bekleyin…'));delete t.dataset.tamam;listePdf(l,baslik).then(v=>{indir(ad,'application/pdf',v);t.dataset.tamam=1;bildir(T('PDF İndirilenler klasörüne kaydedildi.'));},x=>{console.error(x);bildir(T('PDF hazırlanamadı.'),true);}).finally(()=>t.disabled=false);return;}
 });
 document.addEventListener('keydown',e=>{
   if(!D){if(e.key==='Enter')giris();return;}
@@ -2060,7 +2064,9 @@ function onayAc(dugme){
         b.insertAdjacentHTML('beforebegin','<div class="bk hata" role="alert">'+m('hHata')+'</div>');return;
       }
       mesgul=false;
-      yap(dugme);sonucAc(dugme);
+      yap(dugme);
+      if(dugme.id!=='aktar')return sonucAc(dugme);
+      destekKapat();const bekle=()=>dugme.disabled?setTimeout(bekle,300):dugme.dataset.tamam&&sonucAc(dugme);bekle();
     },()=>!mesgul);
 }
 function yeniHakAc(){
