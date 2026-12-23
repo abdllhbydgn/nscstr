@@ -510,7 +510,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-23T10:21:01.042Z';
+const SURUM_ISO='2026-12-23T10:23:07.912Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1707,7 +1707,7 @@ for(const k of Object.keys(FILTRE))if(!['tekstil','faal','mail','tel','yetkili']
 let LOGOLAR={};
 const logoKoy=o=>{for(const l of ['turk','misir','acente'])for(const f of o[l]||[])if(f.logo===undefined&&LOGOLAR[f.id])f.logo=LOGOLAR[f.id];};
 logo.addEventListener('load',()=>$('#yuk')?.remove());
-window.SAYI={"toplam":1268,"turk":209,"misir":1059};
+window.SAYI={"toplam":1269,"turk":210,"misir":1059};
 window.rehberAc=p=>{Object.assign(SOZLUK,p.sozluk);Object.assign(ACIK,p.veri);$('#yuk')?.remove();statik();if(!window.TAM){D=hazirla(ACIK);sayilar();yereGit();}};
 window.logoEkle=j=>{LOGOLAR=j;logoKoy(ACIK);if(D){logoKoy(D);if(sayfa!=='panel'||aramada)ciz();}};
 // yönetici görünümü: veri yalnız portaldan (yönetici girişiyle okunur) gelir; bu sayfada iç bilgi bulunmaz
