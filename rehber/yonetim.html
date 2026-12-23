@@ -454,7 +454,7 @@ body.acik #altsayfa .as-o,body:not(.uye) #altsayfa .as-uye{display:none}
 #altsayfa a{display:block;color:inherit;text-decoration:none;padding:3px 0;overflow-wrap:anywhere}
 #altsayfa a:hover{color:#ff7f00}
 #altsayfa a.il{display:flex;gap:7px;align-items:flex-start;font-size:12.5px}
-#altsayfa svg{width:14px;height:14px;fill:#ff7f00;flex:none;margin-top:2px}
+#altsayfa a.il svg,#altsayfa .ad svg{width:14px;height:14px;fill:#ff7f00;flex:none;margin-top:2px}
 #altsayfa .ad{display:flex;gap:7px;align-items:flex-start;padding:3px 0}#altsayfa .as-u{border-top:1px solid #ffffff1f;margin-top:18px;padding-top:10px;font-size:11.5px;text-align:center}
 #altsayfa .as-c{border-top:1px solid #ffffff1f;margin-top:18px;padding-top:10px;text-align:center;font-size:11px}
 @media(max-width:1250px){#altsayfa .as-s{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -506,7 +506,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-23T00:32:44.328Z';
+const SURUM_ISO='2026-12-23T00:38:22.727Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
