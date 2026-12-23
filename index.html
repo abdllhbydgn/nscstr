@@ -1769,5 +1769,6 @@
     })();
     </script>
 <script>(function(){var d=new URLSearchParams(location.search).get('dil');if(d==='en'||d==='ar')setLanguage(d);var b=new URLSearchParams(location.search).get('belge');if(b==='sertifika')openCertModal();else if(b)openLegal(b);if(location.search)history.replaceState(null,'',location.pathname)})();</script>
+<script>(function(){function y(){var m=/^#yasal-(kvkk|privacy|cookie|terms|rights)$/.exec(location.hash);if(m&&window.openLegal)openLegal(m[1])}addEventListener('load',y);addEventListener('hashchange',y)})()</script>
 </body>
 </html>
