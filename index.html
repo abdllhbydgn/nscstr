@@ -914,7 +914,7 @@
 
         <div class="max-w-7xl mx-auto px-6 mt-8 pt-8 border-t border-slate-900 text-xs text-slate-600 flex flex-col md:flex-row items-center justify-between gap-5">
             <p>&copy; 2026 NSCSTR. Tüm hakları saklıdır.</p>
-            <p><a href="rehber/" target="_blank" rel="noopener" onclick="localStorage.setItem('fr_dil', document.documentElement.lang)" class="hover:text-brand-500 transition">Yönetici Girişi</a></p>
+            <p><a href="admin/" class="hover:text-brand-500 transition">Yönetici Girişi</a></p>
             <p data-i18n="ftr_tagline">Kurumsal Sürdürülebilirlik &amp; Denetim Danışmanlığı</p>
         </div>
     </footer>
@@ -1081,7 +1081,9 @@
         const CERT_GRUP = ["Kalite ve Yönetim Sistemleri", "Sürdürülebilirlik ve Çevre", "Tekstil Eğitimleri", "Yalın Üretim ve Yönetim", "LC Waikiki Kurumsal Belgeleri", "İş Güvenliği ve Acil Durum", "Bilgi Teknolojileri", "Üniversite Sertifika Eğitimleri"];
         const certSec = CERTS.map(function () { return 0; });
         let certAc = [0, 0];
-        const certTx = function (t) { const l = window._lang || 'tr'; return l === 'tr' || !PAGE_DICT[t] ? t : (PAGE_DICT[t][l] || t); };
+        window.CERT_URL = {};
+        const certSrc = function (id, ek) { return CERT_URL[id] || 'sertifikalar/' + id + ek + '.jpg'; };
+        const certTx = function (t) { const l = window._lang || 'tr'; try { return PAGE_DICT[t] ? (PAGE_DICT[t][l] || t) : t; } catch (e) { return t; } };   // ilk cizimde sozluk henuz tanimli degil
         const certPills = function (i, secili, is, acik) {
             const l = CERTS[i][3];
             if (l.length < 2) return '';
@@ -1096,10 +1098,10 @@
                 const v = c[3][certSec[i]], ad = certTx(c[0]).replace(/"/g, '&quot;');
                 const bas = i === 0 || c[4] !== CERTS[i - 1][4] ? '<h3 class="col-span-full flex items-center gap-3 text-sm sm:text-base font-extrabold text-white pt-3 first:pt-0"><span class="w-1.5 h-5 rounded-full bg-brand-600"></span>' + certTx(CERT_GRUP[c[4]]) + '</h3>' : '';
                 return bas + '<article class="group bg-slate-950 rounded-2xl border border-slate-800 hover:border-brand-500 transition flex flex-col overflow-hidden">' +
-                    '<button type="button" onclick="openCertViewer(' + i + ')" class="block p-3 pb-2" aria-label="' + ad + '"><div class="aspect-[10/7] rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 p-2.5 flex items-center justify-center overflow-hidden"><img loading="lazy" src="sertifikalar/' + v[0] + '_t.jpg" alt="' + ad + '" class="max-w-full max-h-full object-contain rounded-sm shadow-xl group-hover:scale-[1.03] transition duration-300"></div></button>' +
+                    '<button type="button" onclick="openCertViewer(' + i + ')" class="block p-3 pb-2" aria-label="' + ad + '"><div class="aspect-[10/7] rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 p-2.5 flex items-center justify-center overflow-hidden"><img loading="lazy" src="' + certSrc(v[0], '_t') + '" alt="' + ad + '" class="max-w-full max-h-full object-contain rounded-sm shadow-xl group-hover:scale-[1.03] transition duration-300"></div></button>' +
                     '<div class="px-4 pb-4 pt-1 flex flex-col gap-2.5 flex-1">' +
-                    '<h4 class="text-sm font-extrabold text-white leading-snug min-h-[2.6em]">' + certTx(c[0]) + '</h4>' +
-                    '<p class="text-[11px] font-bold text-brand-500">' + [c[1] ? c[1] + ' ' + (window._lang === 'ar' && c[1] % 100 >= 3 && c[1] % 100 <= 10 ? 'ساعات' : certTx('saat')) : '', c[2]].filter(Boolean).join(' · ') + '</p>' +
+                    '<h4 class="text-sm font-extrabold text-white leading-snug min-h-[2.6em]">' + certTx(c[0]).replace(/</g, '&lt;') + '</h4>' +
+                    '<p class="text-[11px] font-bold text-brand-500">' + [c[1] ? c[1] + ' ' + (window._lang === 'ar' && c[1] % 100 >= 3 && c[1] % 100 <= 10 ? 'ساعات' : certTx('saat')) : '', c[2]].filter(Boolean).join(' · ').replace(/</g, '&lt;') + '</p>' +
                     '<div class="flex flex-wrap gap-1.5 mt-auto">' + certPills(i, certSec[i], 'certPick', false) + '</div></div></article>';
             }).join('');
             const n = document.getElementById('certCount');
@@ -1111,7 +1113,7 @@
             document.getElementById('certViewerTitle').textContent = certTx(c[0]);
             const tum = CERTS.reduce(function (t, x) { return t + x[3].length; }, 0), sira = CERTS.slice(0, i).reduce(function (t, x) { return t + x[3].length; }, 0) + j + 1;
             document.getElementById('certViewerNo').textContent = sira + ' / ' + tum;
-            const im = document.getElementById('certViewerImg'); im.src = 'sertifikalar/' + v[0] + '.jpg'; im.alt = certTx(c[0]);
+            const im = document.getElementById('certViewerImg'); im.src = certSrc(v[0], ''); im.alt = certTx(c[0]);
             document.getElementById('certViewerPills').innerHTML = certPills(i, j, 'certView', true);
         }
         function certView(i, j) { certAc = [i, j]; certShow(); }
@@ -1506,7 +1508,7 @@
                 if (n._o === undefined) { const k = _normTxt(n.textContent); if (!PAGE_DICT[k]) continue; n._o = n.textContent; n._k = k; }
                 if (n._o === undefined) continue;
                 const lead = n._o.match(/^\s*/)[0], trail = n._o.match(/\s*$/)[0];
-                n.textContent = lang === 'tr' ? n._o : lead + (PAGE_DICT[n._k][lang] || n._k) + trail;
+                n.textContent = lang === 'tr' ? (PAGE_DICT[n._k].tr ? lead + PAGE_DICT[n._k].tr + trail : n._o) : lead + (PAGE_DICT[n._k][lang] || n._k) + trail;
             }
             document.querySelectorAll('[placeholder],[title],[alt],[aria-label]').forEach(e => {
                 ['placeholder', 'title', 'alt', 'aria-label'].forEach(a => {
@@ -1514,7 +1516,7 @@
                     let v = e.getAttribute(a); if (v === null) return;
                     if (!e.hasAttribute(od)) { if (!PAGE_DICT[_normTxt(v)]) return; e.setAttribute(od, v); }
                     const o = e.getAttribute(od);
-                    e.setAttribute(a, lang === 'tr' ? o : (PAGE_DICT[_normTxt(o)] ? (PAGE_DICT[_normTxt(o)][lang] || o) : o));
+                    e.setAttribute(a, PAGE_DICT[_normTxt(o)] ? (PAGE_DICT[_normTxt(o)][lang] || o) : o);
                 });
             });
             document.title = MSG[lang].title;
@@ -1771,5 +1773,6 @@
     </script>
 <script>(function(){var d=new URLSearchParams(location.search).get('dil');if(d==='en'||d==='ar')setLanguage(d);var b=new URLSearchParams(location.search).get('belge');if(b==='sertifika')openCertModal();else if(b)openLegal(b);if(location.search)history.replaceState(null,'',location.pathname)})();</script>
 <script>(function(){function y(){var m=/^#yasal-(kvkk|privacy|cookie|terms|rights)$/.exec(location.hash);if(m&&window.openLegal)openLegal(m[1])}addEventListener('load',y);addEventListener('hashchange',y)})()</script>
+<script src="icerik.js"></script>
 </body>
 </html>
