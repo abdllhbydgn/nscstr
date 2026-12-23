@@ -252,5 +252,6 @@ if(p==='./'||/^[a-z0-9-]+\.html$/.test(p))l.setAttribute('href',p+(i?'?dil='+d:'
 document.querySelectorAll('#dil button').forEach(function(b){b.onclick=function(){set(b.dataset.d);history.replaceState(null,'',i(b.dataset.d))}});
 function i(d){return location.pathname+(d==='tr'?'':'?dil='+d)}
 var q=new URLSearchParams(location.search).get('dil');set(L[q]?q:'tr')})();</script>
+<script src="icerik.js"></script>
 </body>
 </html>
