@@ -373,7 +373,7 @@ nav button.on{background:#fff;color:#0c2f38;font-weight:700;box-shadow:inset 5px
 #kat button em{opacity:1;color:#d6e9ed}
 #kat button.on em{color:#0c2f38}
 nav button svg.bk{width:26px;height:18px;box-shadow:0 0 0 2px #fff}
-nav button svg.bk.dunya{width:22px;height:22px}nav button[data-s=turk]{margin-top:22px}html nav #yp button#yeni{background:#ffffff12}html nav #yp button#yeni:hover{background:#ffffff26}#app:not(.menuacik) nav{overflow-y:auto;overscroll-behavior:contain}#app:not(.menuacik) nav>*{flex-shrink:0}#app:not(.menuacik) #kat{flex:none;min-height:auto;overflow:visible}
+nav button svg.bk.dunya{width:22px;height:22px}#altsayfa .as-logo{margin-bottom:28px}nav button[data-s=turk]{margin-top:22px}html nav #yp button#yeni{background:#ffffff12}html nav #yp button#yeni:hover{background:#ffffff26}#app:not(.menuacik) nav{overflow-y:auto;overscroll-behavior:contain}#app:not(.menuacik) nav>*{flex-shrink:0}#app:not(.menuacik) #kat{flex:none;min-height:auto;overflow:visible}
 nav button.on svg.bk{box-shadow:0 0 0 1.5px #0c2f38}
 [dir=rtl] #kat h6{letter-spacing:0;font-size:13.5px}
 [dir=rtl] nav h1{letter-spacing:0}
@@ -509,7 +509,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-23T09:20:02.530Z';
+const SURUM_ISO='2026-12-23T09:23:49.905Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
