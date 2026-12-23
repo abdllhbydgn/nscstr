@@ -116,6 +116,15 @@
   };
   $('#cik').onclick = function () { gonder({ is: 'cik' }).then(function () { kirli = false; location.reload(); }); };
 
+  /* sunucu bos nesneyi [] diye yazar; [] icine eklenen ad kaydedilmez */
+  function duzelt(d) {
+    var nesne = function (x) { return x && !Array.isArray(x) ? x : {}; };
+    d = nesne(d);
+    ['yazi', 'sayfa', 'iletisim'].forEach(function (k) { d[k] = nesne(d[k]); });
+    Object.keys(d.yazi).forEach(function (k) { d.yazi[k] = nesne(d.yazi[k]); });
+    Object.keys(d.sayfa).forEach(function (k) { d.sayfa[k] = nesne(d.sayfa[k]); });
+    return d;
+  }
   var cerceve = $('#site');
   cerceve.onload = function () {
     var w = cerceve.contentWindow;
@@ -125,7 +134,7 @@
     fetch('../veri/icerik.json', { cache: 'no-store' }).then(function (r) {
       if (r.status === 404) return {};
       if (!r.ok) throw new Error(); return r.json();
-    }).then(function (d) { D = d || {}; if (Array.isArray(D)) D = {}; cerceve.remove(); ciz(); })
+    }).then(function (d) { D = d || {}; D = duzelt(D); cerceve.remove(); ciz(); })
       .catch(function () { $('#alan').textContent = 'Kayıtlı değişiklikler okunamadı. Sayfayı yenileyin.'; });
   };
   cerceve.src = '../index.html?admin=1';
