@@ -489,7 +489,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-22T23:48:45.487Z';
+const SURUM_ISO='2026-12-23T00:18:34.663Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -2090,8 +2090,8 @@ const M={
  ozAc:['Özellikleri aç','Unlock features','فتح الميزات'],ozKapat:['Özellikleri kapat','Lock features','قفل الميزات'],ozAcik:['Özellikler açık','Unlocked','الميزات مفعلة'],
  ozSor:['Ödemeyi aldınız mı? Bu üye listeyi indirebilecek.','Have you received the payment? This member will be able to download the list.','هل استلمت المبلغ؟ سيتمكن هذا العضو من تنزيل القائمة.'],
  istedi:['Açma istedi','Asked to unlock','طلب الفتح'],ozRed:['İsteği reddet','Reject request','رفض الطلب'],
- hakVar:['1 indirme hakkı var','1 download left','لديه تنزيل واحد'],hakYok:['İndirme hakkı kullanıldı','Download used','تم استخدام التنزيل'],yeniHak:['Yeni hak istiyor','Wants a new download','يطلب تنزيلاً جديداً'],
- hakVer:['✓ Ödeme alındı, 1 indirme hakkı ver','✓ Payment received, give 1 download','✓ تم استلام المبلغ، امنح تنزيلاً واحداً'],hakSor:['Ödemeyi aldıysanız tutarı yazıp Tamam deyin:','If you received the payment, enter the amount and press OK:','إذا استلمت المبلغ فاكتب قيمته واضغط موافق:'],sonIndirme:['Son toplu indirme','Last bulk download','آخر تنزيل جماعي'],
+ hakVar:['Henüz indirme yapmadı','No downloads yet','لم ينزّل بعد'],hakYok:['İndirme yaptı','Has downloaded','قام بالتنزيل'],yeniHak:['Yeni hak istiyor','Wants a new download','يطلب تنزيلاً جديداً'],
+ hakVer:['✓ Ödeme alındı, hakları yenile','✓ Payment received, renew downloads','✓ تم استلام المبلغ، جدّد الحقوق'],hakSor:['Ödemeyi aldıysanız tutarı yazıp Tamam deyin:','If you received the payment, enter the amount and press OK:','إذا استلمت المبلغ فاكتب قيمته واضغط موافق:'],sonIndirme:['Son toplu indirme','Last bulk download','آخر تنزيل جماعي'],
  sonGiris:['Son giriş','Last login','آخر دخول'],cihaz:['24 saatte {n} farklı cihaz','{n} different devices in 24 h','{n} أجهزة مختلفة خلال 24 ساعة'],
  odeme:['Ödeme yapan','Paid','دفعوا'],odemeBilgi:['Alınan tutar ve para birimi (örn. 50 USD):','Amount received and currency (e.g. 50 USD):','المبلغ المستلم والعملة (مثال: 50 USD):'],odemeGir:['Ödeme bilgisi gir','Enter payment info','إدخال بيانات الدفع'],odemeYok:['ödeme bilgisi girilmemiş','no payment info','لا توجد بيانات دفع'],
  emin:['{ad} üyelikten silinsin mi? Rehbere erişimi hemen kesilir.','Delete {ad} from the members? Access to the directory is cut immediately.','هل تريد حذف {ad} من الأعضاء؟ سيتوقف وصوله إلى الدليل فوراً.'],toplam:['Toplam','Total','الإجمالي'],yeni:['yeni','new','جديد'],oldu:['Yapılamadı: yetki yok.','Failed: no permission.','فشل: لا توجد صلاحية.']
@@ -2114,7 +2114,7 @@ const css=document.createElement('style');css.textContent=`
 document.head.appendChild(css);
 // onay bekleyen basvurular + ozellik acma istekleri
 const odedi=x=>x.status==='approved'&&!!x.ozellik;
-const hakSayi=x=>typeof x.hak==='number'?x.hak:1;
+const hakSayi=x=>Array.isArray(x.inen)&&x.inen.length?0:1; // 0: en az bir indirme yapti, haklar yenilenebilir
 const yeniHak=x=>odedi(x)&&!!x.istek&&hakSayi(x)<1;
 const hakSatir=x=>{if(!odedi(x))return '';let t='';try{t=x.sonIndirme?x.sonIndirme.toDate().toLocaleString(DIL==='en'?'en-GB':DIL==='ar'?'ar-EG':'tr-TR',{dateStyle:'short',timeStyle:'short'}):'';}catch(e){}return '<br><span class="gir">⬇ '+m(hakSayi(x)>0?'hakVar':'hakYok')+(t?' · '+m('sonIndirme')+': '+esc(t):'')+'</span>';};
 const suzOk=x=>suz==='all'||(suz==='paid'?odedi(x):x.status===suz);
@@ -2152,9 +2152,9 @@ document.addEventListener('click',async e=>{
   try{
     if(is==='onayla')await ref.update({status:'approved'});
     else if(is==='kapat')await ref.update({status:'disabled',ozellik:false,istek:false});
-    else if(is==='oz1'){if(confirm(m('ozSor'))){const t0=prompt(m('odemeBilgi'),'');if(t0!==null)await ref.update({ozellik:true,istek:false,hak:1,odeme:{tarih:new Date().toISOString().slice(0,10),tutar:t0.trim()}});}}
+    else if(is==='oz1'){if(confirm(m('ozSor'))){const t0=prompt(m('odemeBilgi'),'');if(t0!==null)await ref.update({ozellik:true,istek:false,inen:[],odeme:{tarih:new Date().toISOString().slice(0,10),tutar:t0.trim()}});}}
     else if(is==='odemeGir'){const o=(liste.find(x=>x.id===t.dataset.id)||{}).odeme||{},t0=prompt(m('odemeBilgi'),o.tutar||'');if(t0!==null)await ref.update({odeme:{tarih:o.tarih||new Date().toISOString().slice(0,10),tutar:t0.trim()}});}
-    else if(is==='hakVer'){const t0=prompt(m('hakSor'),'5 USD');if(t0!==null)await ref.update({hak:1,istek:false,odeme:{tarih:new Date().toISOString().slice(0,10),tutar:t0.trim()}});}
+    else if(is==='hakVer'){const t0=prompt(m('hakSor'),'5 USD');if(t0!==null)await ref.update({inen:[],istek:false,odeme:{tarih:new Date().toISOString().slice(0,10),tutar:t0.trim()}});}
     else if(is==='ozRed')await ref.update({istek:false});
     else if(is==='oz0')await ref.update({ozellik:false,istek:false});
     else if(is==='sil'&&confirm(m('emin').replace('{ad}',(liste.find(x=>x.id===t.dataset.id)||{}).ad||(liste.find(x=>x.id===t.dataset.id)||{}).email||'—')))await ref.delete();

@@ -489,7 +489,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-23T00:10:54.274Z';
+const SURUM_ISO='2026-12-23T00:18:34.621Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1717,22 +1717,22 @@ const M={
  dBanka:['Banka','Bank','البنك'],dSahip:['Hesap sahibi','Account holder','صاحب الحساب'],dTl:["TL IBAN kopyala",'Copy TL IBAN','نسخ آيبان TL'],dUsd:["USD IBAN kopyala",'Copy USD IBAN','نسخ آيبان USD'],
  digerYer:['Hesabınız başka bir cihazda açıldı. Bir hesap aynı anda yalnız bir cihazda kullanılabilir; bu oturum kapatıldı.','Your account was opened on another device. An account can be used on one device at a time; this session was closed.','تم فتح حسابك على جهاز آخر. يمكن استخدام الحساب على جهاز واحد فقط في نفس الوقت، وتم إغلاق هذه الجلسة.'],
  dAc:['Özellikleri aç','Unlock features','فتح الميزات'],dBekle:['İsteğiniz gönderildi. Ödemeniz onaylanınca açılacak.','Request sent. It opens once your payment is confirmed.','تم إرسال طلبك. سيتم الفتح بعد تأكيد الدفع.'],dHata:['İstek gönderilemedi. Lütfen e-posta ile yazın.','The request could not be sent. Please e-mail us.','تعذر إرسال الطلب. يرجى مراسلتنا بالبريد.'],
- hBaslik:['Toplu indirme hakkınız','Your bulk download','التنزيل الجماعي'],hBir:['Toplu indirme hakkı 1 keredir.','Bulk download is allowed once.','التنزيل الجماعي مسموح مرة واحدة فقط.'],
- hEk:['Yeni bir toplu indirme için 5 USD ek ödeme gerekir.','Another bulk download needs an extra 5 USD.','أي تنزيل جماعي جديد يتطلب دفع 5 دولارات إضافية.'],
+ hBaslik:['Toplu indirme hakkınız','Your bulk download','التنزيل الجماعي'],hBir:['Her bölümde her indirme hakkı 1 keredir.','Each download is allowed once in each section.','كل تنزيل مسموح مرة واحدة في كل قسم.'],
+ hEk:['Aynısını tekrar indirmek için yeniden 5 USD ödeme gerekir.','Downloading the same again needs another 5 USD.','إعادة تنزيل نفس الشيء تتطلب دفع 5 دولارات من جديد.'],
  hSorA:['Şimdi {n} firmalık listeyi indirmek istiyor musunuz?','Download the list of {n} companies now?','هل تريد الآن تنزيل قائمة تضم {n} شركة؟'],hSorK:['Şimdi {n} e-posta adresini kopyalamak istiyor musunuz?','Copy {n} e-mail addresses now?','هل تريد الآن نسخ {n} من عناوين البريد؟'],hSorY:['Şimdi {n} firmalık listeyi yazdırmak istiyor musunuz?','Print the list of {n} companies now?','هل تريد الآن طباعة قائمة تضم {n} شركة؟'],
  hSuz:['Dikkat: yalnız şu an listede olan {n} firma alınır. Rehberin tamamı {t} firmadır.','Note: only the {n} companies listed now are included. The whole directory has {t}.','تنبيه: يشمل فقط {n} شركة المعروضة حالياً. الدليل كاملاً يضم {t} شركة.'],
  hEvetA:['⬇ Evet, indir (hakkımı kullan)','⬇ Yes, download (use my right)','⬇ نعم، نزّل (استخدم حقي)'],hEvetK:['Evet, kopyala (hakkımı kullan)','Yes, copy (use my right)','نعم، انسخ (استخدم حقي)'],hEvetY:['Evet, yazdır (hakkımı kullan)','Yes, print (use my right)','نعم، اطبع (استخدم حقي)'],hVazgec:['Vazgeç','Cancel','إلغاء'],
  hHazir:['Hazır ✓','Done ✓','تم ✓'],hOlduA:['Liste indirildi.','The list was downloaded.','تم تنزيل القائمة.'],hOlduK:['E-posta adresleri kopyalandı.','The e-mail addresses were copied.','تم نسخ عناوين البريد.'],hOlduY:['Yazdırma penceresi açıldı.','The print window was opened.','تم فتح نافذة الطباعة.'],
- hBitti:['Toplu indirme hakkınız kullanıldı.','Your bulk download has been used.','تم استخدام حقك في التنزيل الجماعي.'],hDevam:["Firma kartlarını ve tek tek PDF'leri görmeye devam edebilirsiniz.",'You can still view company cards and single PDFs.','يمكنك الاستمرار في عرض بطاقات الشركات وملفات PDF الفردية.'],
+ hBitti:['Bu bölümdeki bu hakkınız kullanıldı.','You have used this download in this section.','تم استخدام هذا الحق في هذا القسم.'],hDevam:["Firma kartlarını ve tek tek PDF'leri görmeye devam edebilirsiniz.",'You can still view company cards and single PDFs.','يمكنك الاستمرار في عرض بطاقات الشركات وملفات PDF الفردية.'],
  hTamam:['Tamam','OK','حسناً'],hHata:['Yapılamadı. İnternetinizi kontrol edip tekrar deneyin. Hakkınız kullanılmadı.','It did not work. Check your connection and try again. Your right was not used.','لم تنجح العملية. تحقق من الاتصال وحاول مجدداً. لم يُستخدم حقك.'],
- hYeniB:['Yeni indirme: 5 USD','New download: 5 USD','تنزيل جديد: 5 دولارات'],hYeniM:['Toplu indirme hakkınızı kullandınız. Yeni indirme için 5 USD ödeyin.','You have used your bulk download. Pay 5 USD for a new one.','لقد استخدمت حق التنزيل الجماعي. ادفع 5 دولارات لتنزيل جديد.'],
+ hYeniB:['Yeni indirme: 5 USD','New download: 5 USD','تنزيل جديد: 5 دولارات'],hYeniM:['Bu bölümdeki bu hakkınızı kullandınız. Tekrar indirmek için 5 USD ödeyin.','You have already used this download in this section. Pay 5 USD to download again.','لقد استخدمت هذا الحق في هذا القسم. ادفع 5 دولارات للتنزيل مرة أخرى.'],
  hDekont:['Dekontu e-posta ile gönder','Send the receipt by e-mail','أرسل الإيصال بالبريد'],hIste:['Ödedim, yeni indirme hakkı istiyorum','I have paid, I want a new download','دفعت، وأريد تنزيلاً جديداً'],
- hBekle:['İsteğiniz gönderildi. Ödemeniz onaylanınca 1 yeni hak tanımlanacak.','Request sent. One new download is added once your payment is confirmed.','تم إرسال طلبك. سيضاف تنزيل جديد بعد تأكيد الدفع.'],hGeldi:['Yeni indirme hakkınız tanımlandı.','Your new download is ready.','تمت إضافة تنزيل جديد لك.'],
+ hBekle:['İsteğiniz gönderildi. Ödemeniz onaylanınca haklarınız yenilenecek.','Request sent. Your downloads are renewed once your payment is confirmed.','تم إرسال طلبك. ستتجدد حقوقك بعد تأكيد الدفع.'],hGeldi:['İndirme haklarınız yenilendi.','Your downloads have been renewed.','تم تجديد حقوق التنزيل.'],
  gecersiz:['E-posta adresi geçersiz.','Invalid e-mail address.','البريد الإلكتروني غير صالح.'],cok:['Çok fazla deneme yapıldı. Biraz bekleyin.','Too many attempts. Please wait a moment.','محاولات كثيرة. انتظر قليلاً.'],
  gitti:['Şifre sıfırlama bağlantısı e-postanıza gönderildi.','A password reset link was sent to your e-mail.','تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك.'],once:['Önce e-posta adresinizi yazın.','Type your e-mail address first.','اكتب بريدك الإلكتروني أولاً.'],gonderildi:['Bağlantı gönderildi.','Link sent.','تم إرسال الرابط.']
 };
 const dn=()=>DIL==='en'?1:DIL==='ar'?2:0,m=k=>M[k][dn()];
-let acik=false,hak=0,odeme=null,istekVar=false,destek=null,auth,db,kullanici=null,ekran='yukleniyor',acildi=false,izle=null,mesaj=null,logoU='';
+let acik=false,inen=[],odeme=null,istekVar=false,destek=null,auth,db,kullanici=null,ekran='yukleniyor',acildi=false,izle=null,mesaj=null,logoU='';
 
 const css=document.createElement('style');css.textContent=`
 #uk{position:fixed;inset:0;z-index:100000;display:flex;background:#f1f5f6;color:#0d2b33;overflow:auto;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
@@ -1970,7 +1970,9 @@ function koru(eposta){
   const f=document.createElement('div');f.id='filigran';f.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';document.body.appendChild(f);
 }
 // ---- toplu indirme (Excel, e-posta kopyalama, liste yazdirma): odemis uyede 1 hak; yenisini yalniz yonetici verir ----
-const hakOku=d=>typeof d?.hak==='number'?d.hak:1;
+const inenOku=d=>Array.isArray(d?.inen)?d.inen:[];
+// hak anahtari: hangi dugme + hangi bolum (arama sonucu "tumu" sayilir)
+const hakAnahtar=d=>d.id+'|'+(aramada?'hepsi':[sayfa,grupF,musF,sehirF].filter(Boolean).join('/'));
 const TOPLU={aktar:['hSorA','hEvetA','hOlduA'],kopya:['hSorK','hEvetK','hOlduK'],yazdir:['hSorY','hEvetY','hOlduY']};
 let geciyor=false;
 function pencereAc(bas,govde,tikla,kapanir=()=>true){
@@ -1999,13 +2001,13 @@ function onayAc(dugme){
       try{
         // transaction: baglanti yoksa sonradan yazilmaz, iki sekme ayni hakki kullanamaz
         const ref=db.collection('fr_users').doc(kullanici.uid);
-        await db.runTransaction(async i=>{const h=hakOku((await i.get(ref)).data());if(h<1)throw Error('yok');i.update(ref,{hak:h-1,sonIndirme:zaman()});});
+        const k=hakAnahtar(dugme);await db.runTransaction(async i=>{const l=inenOku((await i.get(ref)).data());if(l.includes(k))throw Error('yok');i.update(ref,{inen:[...l,k],sonIndirme:zaman()});});inen=[...inen,k];
       }catch(h){
         mesgul=false;b.disabled=false;
-        if(h.message==='yok'){hak=0;return yeniHakAc();}
+        if(h.message==='yok')return yeniHakAc();
         b.insertAdjacentHTML('beforebegin','<div class="bk hata" role="alert">'+m('hHata')+'</div>');return;
       }
-      hak=0;mesgul=false;
+      mesgul=false;
       yap(dugme);sonucAc(dugme);
     },()=>!mesgul);
 }
@@ -2026,7 +2028,7 @@ function topluBekci(e){
   const b=e.target.closest?.('#aktar,#kopya,#yazdir');
   if(!b||!acik||geciyor)return;
   e.preventDefault();e.stopImmediatePropagation();
-  hak>0?onayAc(b):yeniHakAc();
+  inen.includes(hakAnahtar(b))?yeniHakAc():onayAc(b);
 }
 const POSTA='abdullah.baydogan@nscstr.com, info@nscstr.com';
 function destekKapat(){destek?.remove();destek=null;}
@@ -2152,7 +2154,7 @@ async function kilitAc(k64,prof,ek){
   const uyeMi=prof?.status==='approved';
   odeme=p.odeme?.iban||p.odeme?.usd?p.odeme:null;
   acik=uyeMi&&prof.ozellik===true;istekVar=!!prof?.istek;document.body.classList.toggle('acik',acik);
-  hak=acik?hakOku(prof):0;if(uyeMi)addEventListener('click',topluBekci,true);
+  inen=acik?inenOku(prof):[];if(uyeMi)addEventListener('click',topluBekci,true);
   window.rehberAc(p);kapi.remove();kapi=null;if(uyeMi)videoKapisi();
   ustDugme(uyeMi);if(uyeMi){koru(kullanici.email);pasifDugmeler();window.pasifKart=pasifKart;}
   coz2('logolar.sifreli',k).then(window.logoEkle).catch(()=>{});
@@ -2193,7 +2195,7 @@ async function dene0(){
   await kilitAc(anahtar,prof,ek);
   if(prof?.status==='approved'&&!ICERDE){window.FR_UYE={ad:prof.ad||'',firma:prof.firma||'',email:u.email||''};await oturumKur(ref,prof);}
   // uyeligi kapatilan kisinin acik sayfasi da kapanir
-  if(prof?.status==='approved'&&!ICERDE)izle=ref.onSnapshot(s=>{const d=s.data();if(d?.status!=='approved'||!!d.ozellik!==acik)return location.reload();if(oturumTamam&&d.oturum&&d.oturum.id&&d.oturum.id!==cid()){oturumTamam=false;try{alert(m('digerYer'));}catch(e){}return auth.signOut().then(()=>location.reload());}istekVar=!!d.istek;const h=acik?hakOku(d):0;if(h>hak&&destek?.dataset.yeni){destekKapat();bildir(m('hGeldi'));}hak=h;},()=>{});
+  if(prof?.status==='approved'&&!ICERDE)izle=ref.onSnapshot(s=>{const d=s.data();if(d?.status!=='approved'||!!d.ozellik!==acik)return location.reload();if(oturumTamam&&d.oturum&&d.oturum.id&&d.oturum.id!==cid()){oturumTamam=false;try{alert(m('digerYer'));}catch(e){}return auth.signOut().then(()=>location.reload());}istekVar=!!d.istek;const h=acik?inenOku(d):[];if(h.length<inen.length&&destek?.dataset.yeni){destekKapat();bildir(m('hGeldi'));}inen=h;},()=>{});
 }
 document.addEventListener('submit',e=>{if(e.target.id!=='uk_f')return;e.preventDefault();ekran==='uye'?uyeOl():girisYap();});
 document.addEventListener('click',async e=>{
