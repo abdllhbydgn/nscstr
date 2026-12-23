@@ -489,7 +489,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-23T00:18:34.663Z';
+const SURUM_ISO='2026-12-23T00:27:59.462Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1775,8 +1775,33 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
   if(!SOZLUK['Yönetici Paneli'])SOZLUK['Yönetici Paneli']=['Admin panel','لوحة المدير'];
   const yp=document.createElement('div');yp.id='yp';const yb=document.createElement('h6');yb.dataset.t='Yönetici Paneli';yb.textContent=T('Yönetici Paneli');$('#kilit').before(yp);const yn=document.createElement('button');yn.type='button';yn.className='btn';yn.id='y_yenile';const yz=()=>yn.textContent='🔄 '+T('Yenile');yz();yn.onclick=async()=>{yn.disabled=true;try{ana=await anaOku();tazele();bildir(T('Liste yenilendi.'));}catch(e){bildir('!');}yn.disabled=false;};yp.append(yb,$('#yeni'),yn,$('#tara'),cubuk);document.addEventListener('click',e=>{if(e.target.closest?.('[data-dil]'))setTimeout(yz);});
   document.addEventListener('click',e=>{if(e.target.closest?.('[data-dil]'))setTimeout(()=>yb.textContent=T('Yönetici Paneli'));});
+  /* üye istekleri (düzenle / sil): onaylanmadan hiçbir şey değişmez */
+  Object.assign(SOZLUK,{'Üye istekleri':['Member requests','طلبات الأعضاء'],'Bekleyen istek yok.':['No pending requests.','لا توجد طلبات.'],'Silinmesini istiyor':['Asks to delete','يطلب الحذف'],'Değiştirmek istiyor':['Asks to change','يطلب التعديل'],'Onayla':['Approve','موافقة'],'Reddet':['Reject','رفض'],'Onaylandı.':['Approved.','تمت الموافقة.'],'Reddedildi.':['Rejected.','تم الرفض.'],'Bu firma artık listede yok.':['This company is no longer listed.','هذه الشركة لم تعد في القائمة.'],'Silinsin mi? Bu firma listeden kaldırılacak.':['Delete? This company will be removed from the list.','حذف؟ ستُزال هذه الشركة من القائمة.'],'Boş':['Empty','فارغ']});
+  const IA={ad:'Firma adı',yetkili:'Yetkili',mailm:'E-posta',tel:'Telefon',web:'Web sitesi',adres:'Adres',isturu:'İş türü',urun:'Ürün grubu'};
+  let istekler=[],istekBirak=null,istekPen=null;
+  const istekBul=o=>{for(const l of LISTELER){const i=D[l].findIndex(f=>f.id===o.veri?.id);if(i>=0)return {l,i,f:D[l][i]};}return null;};
+  const istekEtiket=()=>{const b=$('#y_istek');if(b)b.innerHTML='📨 <span>'+T('Üye istekleri')+'</span> ('+istekler.length+')';};
+  const istekCiz=()=>{istekEtiket();if(!istekPen)return;
+    istekPen.querySelector('.k').innerHTML='<h2>'+T('Üye istekleri')+'</h2>'+(istekler.length?istekler.map(o=>{const b=istekBul(o);
+      const sat=o.tur==='sil'?'':Object.entries(IA).filter(([a])=>typeof o.veri?.[a]==='string').map(([a,ad])=>'<div class="df"><b>'+T(ad)+'</b><s>'+esc(b?.f[a]||T('Boş'))+'</s><span>'+esc(o.veri[a]||T('Boş'))+'</span></div>').join('');
+      return '<div class="is"><h3>'+esc(o.firma)+'</h3><small><bdi>'+esc(o.email)+'</bdi> · '+(o.at?.toDate?o.at.toDate().toLocaleString('tr-TR'):'')+'</small><p class="'+(o.tur==='sil'?'sl':'')+'">'+T(o.tur==='sil'?'Silinmesini istiyor':'Değiştirmek istiyor')+'</p>'+sat+(b?'':'<p class="sl">'+T('Bu firma artık listede yok.')+'</p>')+'<div class="dgm">'+(b?'<button type="button" class="ok" data-is="onay" data-id="'+esc(o.no)+'">✓ '+T('Onayla')+'</button>':'')+'<button type="button" data-is="red" data-id="'+esc(o.no)+'">✕ '+T('Reddet')+'</button></div></div>';}).join(''):'<p>'+T('Bekleyen istek yok.')+'</p>')+'<div class="dgm"><button type="button" data-is="kapat">'+T('Kapat')+'</button></div>';};
+  const istekAc=()=>{istekPen?.remove();istekPen=document.createElement('div');istekPen.id='isp';istekPen.innerHTML='<div class="k"></div>';document.body.appendChild(istekPen);
+    istekPen.onclick=async e=>{const t=e.target.closest('[data-is]');if(e.target===istekPen||t?.dataset.is==='kapat'){istekPen.remove();istekPen=null;return;}if(!t)return;
+      const o=istekler.find(x=>x.no===t.dataset.id);if(!o)return;const ref=fb.db.collection('fr_oneri').doc(o.no);t.disabled=true;
+      try{if(t.dataset.is==='red'){await ref.delete();return bildir(T('Reddedildi.'));}
+        const b=istekBul(o);if(!b){t.disabled=false;return bildir(T('Bu firma artık listede yok.'),true);}
+        const yeni={...D};for(const l of LISTELER)yeni[l]=D[l].slice();
+        if(o.tur==='sil'){if(!confirm(T('Silinsin mi? Bu firma listeden kaldırılacak.'))){t.disabled=false;return;}yeni[b.l].splice(b.i,1);}
+        else{const k={...b.f};for(const a in IA){const v=o.veri?.[a];if(typeof v==='string'&&(a!=='ad'||v.trim()))k[a]=v.trim().slice(0,600);}
+          if(typeof o.veri?.mailm==='string')k.mail=mailler(k.mailm)[0]||'';yeni[b.l][b.i]=k;}
+        await sakla(yeni);await ref.delete();secili=null;ciz();bildir(T('Onaylandı.'));
+      }catch(h){t.disabled=false;bildir(h.message||'!',true);}};
+    istekIzle();istekCiz();};
+  const istekIzle=()=>{if(istekBirak)return;if(!fb)return void sdk().then(istekIzle).catch(()=>{});istekBirak=fb.db.collection('fr_oneri').onSnapshot(q=>{istekler=[];q.forEach(d=>istekler.push({...d.data(),no:d.id}));istekCiz();},h=>{console.warn(h);istekBirak=null;});};
+  {const c=document.createElement('style');c.textContent="#isp{position:fixed;inset:0;z-index:100000;background:rgba(12,47,56,.55);display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto}#isp .k{background:#fff;color:#0d2b33;border-radius:16px;width:100%;max-width:640px;padding:20px}#isp h2{margin:0 0 12px;font-size:20px}#isp .is{border-top:1px solid #e2ecee;padding:12px 0;overflow-wrap:anywhere}#isp h3{margin:0;font-size:16px}#isp small{color:#6a868e}#isp p{margin:8px 0 4px;font-weight:700;font-size:14px}#isp p.sl{color:#b42318}#isp .df{display:flex;flex-direction:column;background:#f1f5f6;border-radius:9px;padding:8px 10px;margin-top:6px;font-size:13.5px}#isp .df b{font-size:11.5px;color:#6a868e}#isp .df s{color:#b42318}#isp .df span{color:#15803d;font-weight:700}#isp .dgm{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}#isp button{border:1px solid #cfdee2;background:#fff;color:#124e5c;border-radius:9px;padding:9px 16px;font:700 14px 'Segoe UI';cursor:pointer}#isp button.ok{background:#ff7f00;border-color:#ff7f00;color:#fff}";document.head.appendChild(c);}
   function cubukCiz(){
     cubuk.textContent='';
+    {const b=document.createElement('button');b.type='button';b.className='btn';b.id='y_istek';b.onclick=istekAc;cubuk.appendChild(b);istekIzle();istekEtiket();}
     const n=Object.values(deg).filter(e=>e.del).length;
     for(const [id,ad,once,sonra,is] of [['y_yedek','Yedek al','💾 ','',yedekAl],['y_geri_yukle','Yedekten geri yükle','♻ ','',geriYukle],['y_silinen','Silinenler','🗑 ',' ('+n+')',silinenler]]){
       const b=document.createElement('button');b.type='button';b.className='btn';b.id=id;const s=document.createElement('span');s.dataset.t=ad;s.textContent=T(ad);b.append(once,s,sonra);b.onclick=is;cubuk.appendChild(b);}

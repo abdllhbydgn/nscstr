@@ -489,7 +489,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-23T00:18:34.621Z';
+const SURUM_ISO='2026-12-23T00:27:59.413Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1764,6 +1764,7 @@ body.uye:not(.acik) .dugme .btn{cursor:pointer}body.uye .uk_yon{pointer-events:n
 body.uye .uk_duz{opacity:.35;filter:grayscale(1)}
 body.acik #kopya:not([style*="none"]),body.acik #aktar:not([style*="none"]),body.acik #yazdir:not([style*="none"]){display:inline-block!important}
 #uk_destek{position:fixed;inset:0;z-index:2147482000;background:rgba(9,34,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.on_l{display:block;text-align:start;font:700 12px 'Segoe UI';color:#6a868e;margin-top:8px}.on_l input{display:block;box-sizing:border-box;width:100%;margin-top:3px;border:1px solid #cfdee2;border-radius:9px;padding:9px 10px;font:400 16px 'Segoe UI';color:#0d2b33}
 #uk_destek .kt{width:100%;max-width:400px;margin:auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35);text-align:center;color:#0d2b33}
 #uk_destek .bs{background:linear-gradient(160deg,#124e5c,#0c3742);color:#fff;padding:22px 20px 18px;border-bottom:4px solid #ff7f00}
 #uk_destek .kl{width:52px;height:52px;border-radius:50%;background:#ff7f00;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:24px}
@@ -2030,6 +2031,27 @@ function topluBekci(e){
   e.preventDefault();e.stopImmediatePropagation();
   inen.includes(hakAnahtar(b))?yeniHakAc():onayAc(b);
 }
+// ---- duzenleme / silme istegi: yalniz odeyen uye; degisiklik yonetici onaylayinca uygulanir ----
+const OA=[['ad','Firma adı','Company name','اسم الشركة'],['yetkili','Yetkili','Contact person','المسؤول'],['mailm','E-posta','E-mail','البريد الإلكتروني'],['tel','Telefon','Phone','الهاتف'],['web','Web sitesi','Website','الموقع'],['adres','Adres','Address','العنوان'],['isturu','İş türü','Type of work','نوع العمل'],['urun','Ürün grubu','Products','المنتجات']];
+const OM={bas:['Kaydı düzenle','Edit record','تعديل السجل'],not:['Değişiklik yönetici onayından sonra yayınlanır.','The change is published after the administrator approves it.','يُنشر التغيير بعد موافقة المدير.'],gonder:['Onaya gönder','Send for approval','إرسال للموافقة'],sil:['Silinmesini iste','Request deletion','طلب الحذف'],silSor:['Emin misiniz? Tekrar basın','Are you sure? Press again','هل أنت متأكد؟ اضغط مرة أخرى'],yok:['Hiçbir şeyi değiştirmediniz.','You have not changed anything.','لم تغيّر أي شيء.'],tamam:['İsteğiniz yöneticiye gönderildi.','Your request was sent to the administrator.','تم إرسال طلبك إلى المدير.'],olmadi:['Gönderilemedi. Daha sonra deneyin.','Could not send. Try again later.','تعذر الإرسال. حاول لاحقاً.']};
+const om=k=>OM[k][dn()];
+function oneriAc(){
+  const f=secili;if(!f)return;
+  pencereAc(om('bas'),'<p>'+om('not')+'</p>'+OA.map(a=>'<label class="on_l">'+a[1+dn()]+'<input id="on_'+a[0]+'" autocomplete="off" maxlength="600" value="'+esc(String(f[a[0]]||'').replace(/[\r\n]+/g,', '))+'"></label>').join('')+'<div class="bk" id="on_uyari" role="status" hidden></div><button type="button" class="dg t" data-d="gonder">'+om('gonder')+'</button><button type="button" class="dg" data-d="sil">'+om('sil')+'</button><button type="button" class="kp" data-d="kapat">'+m('hVazgec')+'</button>',
+    async(d,dg,p)=>{
+      const uyar=t=>{const u=p.querySelector('#on_uyari');u.textContent=t;u.hidden=false;};
+      const veri={id:f.id,l:listeAdi(f)};
+      if(d==='sil'){if(!dg.dataset.emin){dg.dataset.emin=1;dg.textContent=om('silSor');return;}}
+      else if(d==='gonder'){for(const [a] of OA){const y=p.querySelector('#on_'+a).value.trim(),e=String(f[a]||'').replace(/[\r\n]+/g,', ').trim();if(y!==e)veri[a]=y;}
+        if(Object.keys(veri).length<3)return uyar(om('yok'));}
+      else return;
+      dg.disabled=true;
+      try{await db.collection('fr_oneri').add({uid:kullanici.uid,email:kullanici.email,tur:d==='sil'?'sil':'duzenle',firma:String(f.ad).slice(0,200),veri,at:zaman()});
+        destekKapat();pencereAc(om('bas'),'<div class="bk ok" role="status">'+om('tamam')+'</div><button type="button" class="dg i" data-d="kapat">'+m('hTamam')+'</button>',()=>{});
+      }catch(h){console.warn(h);dg.disabled=false;uyar(om('olmadi'));}
+    });
+}
+addEventListener('click',e=>{if(acik&&e.target.closest?.('#oneri_ac'))oneriAc();});
 const POSTA='abdullah.baydogan@nscstr.com, info@nscstr.com';
 function destekKapat(){destek?.remove();destek=null;}
 function destekAc(){
@@ -2063,8 +2085,8 @@ function pasifDugmeler(){
 }
 // firma kartindaki yonetici dugmeleri de uyede gorunur ama calismaz
 const KART=[['Kaynağı aç','Open source','فتح المصدر'],['PDF indir','Download PDF','تنزيل PDF'],['E-posta ile gönder','Send by e-mail','إرسال بالبريد'],['✎ Düzenle','✎ Edit','✎ تعديل']];
-const pasifKart=()=>KART.map((a,i)=>{const yon=i===0||i===3; // Kaynagi ac ve Duzenle yalniz yoneticinin
-  const ozellik=yon?' class="btn a uk_kp uk_yon'+' uk_duz" tabindex="-1" aria-disabled="true"':' class="btn a" id="'+(i===1?'pdf':'eposta')+'"';
+const pasifKart=()=>KART.map((a,i)=>{const yon=i===0||(i===3&&!acik); // Kaynagi ac yoneticinin; Duzenle odeyen uyede istek olarak
+  const ozellik=yon?' class="btn a uk_kp uk_yon'+' uk_duz" tabindex="-1" aria-disabled="true"':' class="btn a" id="'+(i===1?'pdf':i===2?'eposta':'oneri_ac')+'"';
   return '<button type="button"'+ozellik+'>'+a[dn()]+'</button>';}).join('');
 function ustDugme(uyeMi){
   // uyede cikis sol altta (yoneticideki gibi), digerlerinde ust cubukta
