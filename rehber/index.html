@@ -343,7 +343,7 @@ nav #menu{display:none}
 @media screen and (max-width:900px){
 nav #menu{display:flex;justify-content:center;font-size:21px;padding:8px 0}
 #app.menuacik main{grid-column:2}
-#app.menuacik nav{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(290px,84vw);z-index:15;box-shadow:0 0 0 100vmax #0c2f38aa;overflow:hidden}
+#app.menuacik nav{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(290px,84vw);z-index:9000;box-shadow:0 0 0 100vmax #0c2f38aa;overflow:hidden}
 #app.menuacik nav canvas,#app.menuacik nav h1{display:block;flex:none}
 #app.menuacik nav button em{display:inline}
 #app.menuacik nav>button{justify-content:flex-start;padding:9px 12px}
@@ -508,7 +508,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-23T01:00:40.145Z';
+const SURUM_ISO='2026-12-23T01:04:39.907Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
