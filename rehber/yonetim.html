@@ -509,7 +509,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-23T10:27:55.026Z';
+const SURUM_ISO='2026-12-24T10:30:05.685Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -2190,7 +2190,7 @@ const hakSatir=x=>{if(!odedi(x))return '';let t='';try{t=x.sonIndirme?x.sonIndir
 const suzOk=x=>suz==='all'||(suz==='paid'?odedi(x):x.status===suz);
 const tarihYaz=t=>{const p=String(t||'').slice(0,10).split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:'';};
 const odemeSatir=x=>odedi(x)?`<br><span class="pay">💰 ${x.odeme&&(x.odeme.tarih||x.odeme.tutar)?esc([tarihYaz(x.odeme.tarih),x.odeme.tutar].filter(Boolean).join(' · ')):m('odemeYok')}</span>`:'';
-const girisSatir=x=>{if(x.status!=='approved'||!Array.isArray(x.girisler)||!x.girisler.length)return '';const g=x.girisler,son=g[g.length-1],gun=Date.now()-864e5,cs=new Set(g.filter(z=>Date.parse(z.t)>gun).map(z=>z.c)).size;let t='';try{t=new Date(son.t).toLocaleString(DIL==='en'?'en-GB':DIL==='ar'?'ar-EG':'tr-TR',{dateStyle:'short',timeStyle:'short'});}catch(e){}return `<br><span class="gir">🕘 ${m('sonGiris')}: ${esc(t)} · ${esc(son.u||'')}${cs>1?` <b class="${cs>2?'kr':'uy'}">⚠ ${m('cihaz').replace('{n}',cs)}</b>`:''}</span>`;};
+const girisSatir=x=>{try{if(x.status!=='approved'||!Array.isArray(x.girisler))return '';const g=x.girisler.filter(z=>z&&typeof z.t==='string');if(!g.length)return '';const son=g[g.length-1],gun=Date.now()-864e5,cs=new Set(g.filter(z=>Date.parse(z.t)>gun).map(z=>z.c)).size;let t='';try{t=new Date(son.t).toLocaleString(DIL==='en'?'en-GB':DIL==='ar'?'ar-EG':'tr-TR',{dateStyle:'short',timeStyle:'short'});}catch(e){}return `<br><span class="gir">🕘 ${m('sonGiris')}: ${esc(t)} · ${esc(son.u||'')}${cs>1?` <b class="${cs>2?'kr':'uy'}">⚠ ${m('cihaz').replace('{n}',cs)}</b>`:''}</span>`;}catch(e){return '';}};
 const isteyen=x=>x.status==='approved'&&!!x.istek&&!x.ozellik;
 const etiket=()=>{if(dugme){const n=liste.filter(x=>x.status==='pending'||isteyen(x)||yeniHak(x)).length;dugme.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" style="flex:none;vertical-align:-4px;margin-inline-end:6px"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>'+m('uyeler')+'<span class=\"ul-n\">'+liste.length+'</span>'+(n?'<span class=\"ul-n k\">'+n+' '+m('yeni')+'</span>':'');dugme.classList.toggle('y',!!n);}};
 function ciz2(){
